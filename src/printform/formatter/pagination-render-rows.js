@@ -5,6 +5,7 @@ import { renderSpecialRow } from "./pagination-render-special.js";
 import { fitsWithinHeight } from "./pagination-fit.js";
 import { shouldMoveKeepWithNextGroup } from "./pagination-keep-next.js";
 import { renderColumnFlow } from "./column-flow.js";
+import { trySplitIntoPageRemainder, wantsRemainderSplit } from "./pagination-split-remainder.js";
 
 const ROW_HEIGHT_PREDICTION_SAFETY_MARGIN_PX = 50;
 
@@ -176,6 +177,23 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
     }
 
     if (clone && clone.parentNode === container) container.removeChild(clone);
+    // Opt-in (data-pf-split-row="true"): fill the page remainder with the first fragment
+    // instead of moving the whole row. Falls through to the normal page break if not possible.
+    if (wantsRemainderSplit(row)) {
+      const split = trySplitIntoPageRemainder(this, {
+        container, row, priorHeight, pageLimit: pageContext.limit,
+        repeatingHeight: pageContext.repeatingHeight, sections, heights, footerState, baseClass
+      });
+      if (split) {
+        sections.rows.splice(index + 1, 0, ...split.rest);
+        rowHeightCache.splice(index + 1, 0, ...split.rest.map((fragment) => DomHelpers.measureHeight(fragment)));
+        currentHeight = split.currentHeight;
+        if (logFn) logFn(`append ${baseClass || "prowitem"} ${index} (split into page remainder)`);
+        if (!isPtacRow) pageContext.isPtacPage = false;
+        if (!isPaddtRow) pageContext.isPaddtPage = false;
+        continue;
+      }
+    }
     if (this.debug) console.log(`[printform]   >> PAGE BREAK (overflow) at row[${index}]`);
     currentHeight = this.prepareNextPage(
       outputContainer, sections, logFn, pageContext.limit, priorHeight, footerState,
