@@ -28,18 +28,56 @@ function fits(row, height, width) {
     const owner = walker.currentNode.parentElement.closest("td,th") || row;
     const bounds = owner.getBoundingClientRect();
     if (Array.from(range.getClientRects()).some((text) => text.width > 0 &&
-      (text.left < bounds.left - 0.01 || text.right > bounds.right + 0.01))) return false;
+      (text.left < bounds.left - 0.01 || text.right > bounds.right + 0.01)) &&
+      hasVisibleTextOverflow(walker.currentNode, bounds, range)) return false;
   }
   return true;
 }
 
+// Browsers can place preserved wrapping spaces just outside a cell even when
+// all visible glyphs fit. Only perform this slower check after a range exceeds
+// the boundary, so actual clipped letters still fail the fit test.
+function hasVisibleTextOverflow(node, bounds, range) {
+  let offset = 0;
+  for (const character of node.nodeValue) {
+    const end = offset + character.length;
+    if (!/\s/u.test(character)) {
+      range.setStart(node, offset);
+      range.setEnd(node, end);
+      if (Array.from(range.getClientRects()).some((rect) => rect.width > 0 &&
+        (rect.left < bounds.left - 0.01 || rect.right > bounds.right + 0.01))) return true;
+    }
+    offset = end;
+  }
+  return false;
+}
+
+const LATIN_CHAR = /[A-Za-z0-9À-ɏ]/;
+
+// True when the boundary sits between two Latin letters/digits (inside a word).
+function insideLatinWord(point) {
+  const text = point.node.nodeType === 3 ? point.node.nodeValue : "";
+  return Boolean(point.inWord) && LATIN_CHAR.test(text[point.offset - 1] || "") && LATIN_CHAR.test(text[point.offset] || "");
+}
+
+// Prefer ending a fragment between words. Falls back to the exact fitting boundary when the
+// current word is the only content that fits (no earlier boundary after `cursor`), so progress
+// is never lost. Text without spaces (CJK etc.) is untouched: it never counts as a Latin word.
+function preferWordBoundary(points, cursor, end) {
+  let back = end;
+  while (back > cursor && insideLatinWord(points[back])) back -= 1;
+  return back > cursor ? back : end;
+}
+
 // Cells advance through the same DOM Range flow, including cells whose table
 // grid rectangle intersects several logical rows or physical continuations.
-export function fragmentMeasuredRow(row, { height, width, sourceId, maxWords = Infinity }) {
+// `firstHeight` (optional) is the budget of the FIRST fragment only: the space left on the
+// current page. Later fragments keep the full-page `height`. Omitted = old behaviour.
+export function fragmentMeasuredRow(row, { height, firstHeight = height, width, sourceId, maxWords = Infinity }) {
   const readabilitySplit = Number.isFinite(maxWords) && (row.textContent.match(/\S+/g) || []).length > maxWords;
   const keepTogether = isKeepTogetherContent(row);
-  if (DomHelpers.measureHeightRaw(row) <= height + 0.01 && (!readabilitySplit || keepTogether)) return [row];
-  if (!(height > 0) || keepTogether) fail(row, "atomic row or no body budget");
+  if (DomHelpers.measureHeightRaw(row) <= firstHeight + 0.01 && (!readabilitySplit || keepTogether)) return [row];
+  if (!(firstHeight > 0) || !(height > 0) || keepTogether) fail(row, "atomic row or no body budget");
   const layout = measuredCellLayout(row, width, fail);
   if ([row, ...layout.rows, ...layout.cells.map(cell => cell.source)].some(hasGeneratedContent)) {
     fail(row, "generated row/cell chrome cannot be duplicated across continuations");
@@ -55,6 +93,7 @@ export function fragmentMeasuredRow(row, { height, width, sourceId, maxWords = I
   const fragments = [];
   let startRow = 0;
   while (startRow < layout.rows.length) {
+    const budget = fragments.length === 0 ? firstHeight : height;
     let best = null;
     for (let endRow = startRow + 1; endRow <= layout.rows.length; endRow += 1) {
       const candidate = layout.slice(startRow, endRow, fragments.length === 0);
@@ -77,7 +116,7 @@ export function fragmentMeasuredRow(row, { height, width, sourceId, maxWords = I
             target.append(...Array.from(cell.source.childNodes, node => node.cloneNode(true)));
           }
         });
-        if (!fits(fragment, height, width)) {
+        if (!fits(fragment, budget, width)) {
           if (!best) fail(row, "atomic cell, row or table chrome cannot fit intact");
           break;
         }
@@ -91,9 +130,10 @@ export function fragmentMeasuredRow(row, { height, width, sourceId, maxWords = I
           while (low <= high) {
             const middle = Math.floor((low + high) / 2);
             target.replaceChildren(cloneContentRange(cell.source, flow.points, flow.cursor, middle));
-            if (fits(fragment, height, width)) { end = middle; low = middle + 1; }
+            if (fits(fragment, budget, width)) { end = middle; low = middle + 1; }
             else high = middle - 1;
           }
+          end = preferWordBoundary(flow.points, flow.cursor, end);
           target.replaceChildren(cloneContentRange(cell.source, flow.points, flow.cursor, end));
           ends.set(cell, end);
         });
