@@ -28,9 +28,28 @@ function fits(row, height, width) {
     const owner = walker.currentNode.parentElement.closest("td,th") || row;
     const bounds = owner.getBoundingClientRect();
     if (Array.from(range.getClientRects()).some((text) => text.width > 0 &&
-      (text.left < bounds.left - 0.01 || text.right > bounds.right + 0.01))) return false;
+      (text.left < bounds.left - 0.01 || text.right > bounds.right + 0.01)) &&
+      hasVisibleTextOverflow(walker.currentNode, bounds, range)) return false;
   }
   return true;
+}
+
+// Browsers can place preserved wrapping spaces just outside a cell even when
+// all visible glyphs fit. Only perform this slower check after a range exceeds
+// the boundary, so actual clipped letters still fail the fit test.
+function hasVisibleTextOverflow(node, bounds, range) {
+  let offset = 0;
+  for (const character of node.nodeValue) {
+    const end = offset + character.length;
+    if (!/\s/u.test(character)) {
+      range.setStart(node, offset);
+      range.setEnd(node, end);
+      if (Array.from(range.getClientRects()).some((rect) => rect.width > 0 &&
+        (rect.left < bounds.left - 0.01 || rect.right > bounds.right + 0.01))) return true;
+    }
+    offset = end;
+  }
+  return false;
 }
 
 const LATIN_CHAR = /[A-Za-z0-9À-ɏ]/;

@@ -3,6 +3,24 @@ import { cloneContentRange, contentBoundaries } from "../src/printform/text-rang
 import { wordCeilingEnd } from "../src/printform/text.js";
 
 describe("atomic content in Unicode ranges", () => {
+  it("preserves nested formatting when a range starts and ends within the same text", () => {
+    const root = document.createElement("div");
+    root.innerHTML = '<p class="paragraph"><strong class="emphasis">Alpha Beta Gamma</strong></p>';
+    const points = contentBoundaries(root);
+    const middle = cloneContentRange(root, points, 2, 7);
+    expect(middle.textContent).toBe("pha B");
+    expect(middle.querySelector("p.paragraph > strong.emphasis")?.textContent).toBe("pha B");
+  });
+  it("treats inline nowrap content as one indivisible range unit", () => {
+    const root = document.createElement("div");
+    root.innerHTML = 'Before <span style="white-space:nowrap;display:inline">NO BREAK</span> After';
+    document.body.append(root);
+    const points = contentBoundaries(root);
+    const fragments = points.slice(1).map((_point, index) => cloneContentRange(root, points, index, index + 1));
+    expect(fragments.map(node => node.textContent).join("")).toBe(root.textContent);
+    expect(fragments.filter(node => node.querySelector("span")).map(node => node.textContent)).toEqual(["NO BREAK"]);
+    root.remove();
+  });
   it("copies an authored asset and currency token once while retaining surrounding text", () => {
     const root = document.createElement("div");
     root.innerHTML = '前<!--note--><svg aria-label="authored icon"><title>Fixture</title></svg><span data-pf-format="currency">MYR 123.45</span>後';

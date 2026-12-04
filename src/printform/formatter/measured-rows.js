@@ -35,6 +35,9 @@ export function expandMeasuredRows(formatter, sections, heights, footerState) {
       columnFlowChildren(row);
       return [row]; // Its first fragment depends on the actual current-page remainder.
     }
+    // An opted-in terms block must be measured against the actual page remainder,
+    // not fragmented in advance using a continuation-page budget.
+    if (formatter.isPtacRow(row) && row.dataset.pfSplitRow === "true") return [row];
     // Totals/subtotal combinations retain their atomic business semantics.
     if (formatter.isSubtotalRow(row) || formatter.isFooterRow(row)) return [row];
     const height = continuationBudget(formatter, sections, heights, footerState, row);

@@ -32,13 +32,15 @@ export function trySplitIntoPageRemainder(formatter, ctx) {
   const { container, row, priorHeight, pageLimit, repeatingHeight, sections, heights, footerState, baseClass } = ctx;
   const remainder = pageLimit - priorHeight;
   const fullBudget = continuationBudget(formatter, sections, heights, footerState, row);
-  if (!(remainder > 0) || remainder >= fullBudget) return null;
+  if (!(remainder > 0) || !(fullBudget > 0) ||
+      (!formatter.isPtacRow(row) && remainder >= fullBudget)) return null;
   let fragments;
   try {
     fragments = fragmentMeasuredRow(row, {
-      height: fullBudget, firstHeight: remainder, width: formatter.config.papersizeWidth,
+      height: fullBudget, firstHeight: formatter.isPtacRow(row) ? remainder : Math.min(remainder, fullBudget),
+      width: formatter.config.papersizeWidth,
       sourceId: `pf-rem-${++remainderSequence}`,
-      maxWords: formatter.isPtacRow(row) ? DEFAULT_READABILITY_WORD_LIMIT : Infinity
+      maxWords: formatter.isPtacRow(row) && row.dataset.pfSplitRow !== "true" ? DEFAULT_READABILITY_WORD_LIMIT : Infinity
     });
   } catch (error) {
     if (error instanceof RangeError) return null; // does not fit intact: keep legacy behaviour

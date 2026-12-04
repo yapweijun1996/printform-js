@@ -31,7 +31,8 @@ export function isAtomicContent(node) {
   const view = node.ownerDocument.defaultView;
   const style = view?.getComputedStyle(node);
   if (!style) return false;
-  return /^(inline-block|inline-flex|inline-grid)$/.test(style.display) ||
+  return (style.whiteSpace === "nowrap" && style.display === "inline") ||
+    /^(inline-block|inline-flex|inline-grid)$/.test(style.display) ||
     /^(absolute|fixed)$/.test(style.position) || /avoid/.test(style.breakInside) || hasGeneratedContent(node);
 }
 
@@ -89,5 +90,19 @@ export function cloneContentRange(root, points, start, end) {
   const range = root.ownerDocument.createRange();
   range.setStart(points[start].node, points[start].offset);
   range.setEnd(points[end].node, points[end].offset);
-  return range.cloneContents();
+  const fragment = range.cloneContents();
+  if (range.collapsed) return fragment;
+  // cloneContents omits common ancestors, so restore their authored formatting
+  // when both boundaries fall inside the same nested element.
+  let ancestor = range.commonAncestorContainer;
+  if (ancestor.nodeType === 3) ancestor = ancestor.parentNode;
+  let content = fragment;
+  while (ancestor && ancestor !== root) {
+    const wrapper = ancestor.cloneNode(false);
+    wrapper.append(content);
+    content = wrapper;
+    ancestor = ancestor.parentNode;
+  }
+  if (content !== fragment) fragment.append(content);
+  return fragment;
 }
