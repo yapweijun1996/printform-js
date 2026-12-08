@@ -69,6 +69,7 @@ src/
 - `LOGIC_DIAGRAM.md` / `LOGIC_DIAGRAM.zh-CN.md`: flowchart
 - `AUTO_DOC_GENERATION_GUIDE.md`, `MAINTAINING_DOCS.md`: doc maintenance
 - `PAGINATION_ENGINE_RESEARCH_2026-12-08.md`: engine measurement points, Rust WASM assessment, pretext lessons, proposed ENG tasks
+- `PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md`: ENG-04 geometry-guided row split design and probe evidence (awaiting review)
 - `STUDIO_V2_INDEX.zh-CN.md`: authoritative v2 documentation entry and maturity matrix
 - `STUDIO_V2_PRODUCT_STRATEGY.zh-CN.md`: ERP-engineer product positioning and metrics
 - `STUDIO_V2_TRUST_AND_AGENT_MODEL.zh-CN.md`: Current Pilot limits, Agent Contract 4.0.0 and E14 UX trust constraints

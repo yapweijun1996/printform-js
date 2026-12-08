@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done locally** (see sections 4.1–4.4). ENG-03, ENG-04 and ENG-05 remain **Proposed** and have no implementation or test evidence.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 has a **design awaiting review** with probe evidence (section 4.5); its code has not changed. ENG-03 and ENG-05 remain **Proposed**.
 
 ---
 
@@ -88,7 +88,7 @@ Order follows risk and dependency. Each task needs its own acceptance evidence b
 | ENG-01 | Font readiness before formatting | Reproduce a wrong page break caused by a slow-loading web font. If reproduced, wait for `document.fonts.ready` (with a bounded timeout) before auto-format. Requires a failing-then-passing regression in Chromium, Firefox and WebKit, and unchanged output for pages without web fonts. | None | Done locally (section 4.1) |
 | ENG-02 | Measurement profile | Record performance traces for long fixtures (for example 500/1000 rows, long PTAC, keep-with-next, N-up). Attribute format time to `fits()`, `measureHeightRaw`, probes, filler and n-up validation. | None | Done locally (section 4.2) |
 | ENG-03 | Prediction-versus-layout harness | For a fixture corpus, record arithmetic predictions (fast path, continuation budget) next to real measured heights per engine. Report the spread and any engine-specific quirks. | ENG-02 | Proposed |
-| ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Proposed |
+| ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Design awaiting review (section 4.5) |
 | ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Done locally (section 4.3) |
 | ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Done locally (section 4.4) |
 | ENG-05 | DOM-free pure core | Move section 2's pure functions into a module with no DOM access, covered by unit tests. This is a prerequisite for any later server-side reuse or WASM reconsideration. | ENG-02 | Deferred (no current consumer) |
@@ -205,6 +205,17 @@ In the Chromium CPU profile, `applyNUpGeometry` fell from 20.7 to 0.7 ms (rows-5
 Ordinary row documents gain little, because their pages leave room for only one or two filler rows.
 
 **Limits.** All timings come from one Windows machine. The debug panel content itself was not compared.
+
+### 4.5 ENG-04 design (2026-12-08)
+
+The design is in [PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md](PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md). The proposed search makes one `fits()` check of the whole remaining window. When that fails, it estimates the cut from the line positions of that same layout, then makes a few real `fits()` checks next to the estimate. Edge cases fall back to today's binary search.
+
+A scratch probe simulated the search beside the real one on 11 documents (6 synthetic, 5 demos) in three engines:
+- cuts were identical in all 825 searches per engine;
+- `fits()` calls fell from 3,115 to 597;
+- search time fell by 64–75%.
+
+The engine code has not changed; implementation waits for review.
 
 ---
 
