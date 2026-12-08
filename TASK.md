@@ -1,6 +1,6 @@
 # TASK.md — 任务板
 
-> Studio v3 is the active structured-authoring Pilot. Current scope, architecture and acceptance: [docs/STUDIO_V3.md](docs/STUDIO_V3.md). The Studio v2 release ledger below records historical work on the retired editor. Pagination-engine tasks ENG-01..07 (2026-12-08) are owned by [the engine research note](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md). ENG-01 (wait for web fonts in `formatAll`) is done locally with failing-then-passing three-engine evidence. ENG-02 (three-engine profile via `scripts/profile-pagination.mjs`) is done locally: layout reads take 43–69% of format time. ENG-03..07 are Proposed.
+> Studio v3 is the active structured-authoring Pilot. Current scope, architecture and acceptance: [docs/STUDIO_V3.md](docs/STUDIO_V3.md). The Studio v2 release ledger below records historical work on the retired editor. Pagination-engine tasks ENG-01..07 (2026-12-08) are owned by [the engine research note](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md). ENG-01 (wait for web fonts in `formatAll`) is done locally with failing-then-passing three-engine evidence. ENG-02 (three-engine profile via `scripts/profile-pagination.mjs`) is done locally: layout reads take 43–69% of format time. ENG-06 (n-up marker reset touches only marked nodes) is done locally: about 10–20 ms saved per 1000-row document. ENG-03/04/05/07 are Proposed.
 
 ## Gallery SVG / Studio AI layout (2026-11-17)
 

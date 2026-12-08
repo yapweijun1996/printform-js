@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01 and ENG-02 are **done locally** (see sections 4.1 and 4.2). ENG-03..07 remain **Proposed** and have no implementation or test evidence.
+Status: ENG-01, ENG-02 and ENG-06 are **done locally** (see sections 4.1–4.3). ENG-03, ENG-04, ENG-05 and ENG-07 remain **Proposed** and have no implementation or test evidence.
 
 ---
 
@@ -89,7 +89,7 @@ Order follows risk and dependency. Each task needs its own acceptance evidence b
 | ENG-02 | Measurement profile | Record performance traces for long fixtures (for example 500/1000 rows, long PTAC, keep-with-next, N-up). Attribute format time to `fits()`, `measureHeightRaw`, probes, filler and n-up validation. | None | Done locally (section 4.2) |
 | ENG-03 | Prediction-versus-layout harness | For a fixture corpus, record arithmetic predictions (fast path, continuation budget) next to real measured heights per engine. Report the spread and any engine-specific quirks. | ENG-02 | Proposed |
 | ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Proposed |
-| ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Proposed |
+| ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Done locally (section 4.3) |
 | ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Proposed |
 | ENG-05 | DOM-free pure core | Move section 2's pure functions into a module with no DOM access, covered by unit tests. This is a prerequisite for any later server-side reuse or WASM reconsideration. | ENG-02 | Deferred (no current consumer) |
 
@@ -158,6 +158,30 @@ Chromium inclusive time per path, as a share of `formatBatch` samples:
 - `getComputedStyle` timing excludes the later style resolution when properties are read.
 - The fixtures are synthetic, and the profile does not cover column flow, PADDT, images or real ERP templates.
 - Small `offsetHeight` reads in `measureHeight` averaged 0.05–0.09 ms each in the row fixtures. That may mean layout is invalidated between batched reads; this has not been investigated.
+
+### 4.3 ENG-06 result (2026-12-08)
+
+**Change.** `applyNUpGeometry` now finds nodes with one attribute selector over the 16 imposition markers and clears only those nodes plus the output root. It no longer calls `removeAttribute` 16 times on every output node. The marker list is still the single source of both the selector and the attribute names.
+
+**Behaviour.** A new unit test checks that stale markers on nested nodes are cleared and that unrelated `data-pf-*` attributes (`data-pf-source-row`, `data-pf-keep-together`) are kept. It passes before and after the change. In a direct comparison on the same output, both the old and new loops leave zero markers behind.
+
+**Evidence.**
+- `tests/n-up-geometry.test.js`: 9/9 pass.
+- n-up, core-pagination and font-readiness e2e in Chromium, Firefox and WebKit: 31 passed, 0 failed, 2 skipped by the spec.
+- Profiler page counts are unchanged.
+- Full Vitest: no new failures. The two extra failures were 5 s timeouts under full-suite load and passed 33/33 in isolation.
+
+**Gain.** Measured on the same formatted 1000-row output (7,249 nodes), median of 15 runs:
+
+| Engine | Old loop | New loop |
+| --- | ---: | ---: |
+| Chromium | 10.7 ms | 1.2 ms |
+| Firefox | 19 ms | 2 ms |
+| WebKit | 21 ms | 1 ms |
+
+In the Chromium CPU profile, `applyNUpGeometry` fell from 20.7 to 0.7 ms (rows-500) and from 25.5 to 1.2 ms (rows-1000). This is roughly 5–10% of a 1000-row format.
+
+**Limits.** Wall-time medians of whole formats vary too much between runs to show the gain on their own, so the claim rests on the direct loop comparison above. The n-up imposition path for `nUp>1` was not changed beyond this reset step.
 
 ---
 

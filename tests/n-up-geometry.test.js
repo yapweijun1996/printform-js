@@ -73,6 +73,23 @@ describe("physical n-up imposition", () => {
     expect(page.dataset).toMatchObject({ pfLogicalPage: "1", pfPhysicalPage: "1", pfLogicalScale: "1" });
   });
 
+  it("clears stale imposition markers on nested nodes and keeps unrelated data-pf attributes", () => {
+    const root = output(2, 1);
+    const page = root.querySelector(".printform_page");
+    const nested = document.createElement("span");
+    nested.dataset.pfCellWidth = "120";
+    nested.dataset.pfNUpColumns = "2";
+    nested.dataset.pfSourceRow = "pf-1-0";
+    page.dataset.pfLogicalScale = "0.5";
+    page.dataset.pfKeepTogether = "true";
+    page.append(nested);
+    applyNUpGeometry(root, { ...config, nUp: 1 });
+    expect(nested.hasAttribute("data-pf-cell-width")).toBe(false);
+    expect(nested.hasAttribute("data-pf-n-up-columns")).toBe(false);
+    expect(nested.dataset.pfSourceRow).toBe("pf-1-0");
+    expect(page.dataset).toMatchObject({ pfLogicalScale: "1", pfKeepTogether: "true", pfLogicalPage: "1" });
+  });
+
   it("creates real grid cells, a uniform scale and named print paper without reordering nodes", () => {
     mockRectangles();
     const root = output();

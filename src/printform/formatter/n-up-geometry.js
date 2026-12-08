@@ -7,6 +7,8 @@ const PHYSICAL_MARKERS = [
   "physical-page", "physical-last", "physical-width", "physical-height",
   "logical-page", "logical-scale", "logical-width", "logical-height", "cell-width", "cell-height"
 ];
+const MARKER_ATTRIBUTES = PHYSICAL_MARKERS.map((marker) => `data-pf-${marker}`);
+const MARKER_SELECTOR = MARKER_ATTRIBUTES.map((name) => `[${name}]`).join(",");
 
 function fail(message) {
   throw new RangeError(`Printform n-up geometry: ${message}`);
@@ -110,8 +112,10 @@ export function applyNUpGeometry(outputContainer, config) {
   const nUp = Math.max(1, Math.floor(Number(config.nUp) || 1));
   const wrappers = Array.from(outputContainer.children)
     .filter((node) => node.classList.contains("physical_page_wrapper"));
-  for (const node of [outputContainer, ...outputContainer.querySelectorAll("*")]) {
-    for (const marker of PHYSICAL_MARKERS) node.removeAttribute(`data-pf-${marker}`);
+  // Reset stale markers only where they exist; visiting every output node dominated
+  // nUp=1 imposition time on long documents (ENG-06).
+  for (const node of [outputContainer, ...outputContainer.querySelectorAll(MARKER_SELECTOR)]) {
+    for (const name of MARKER_ATTRIBUTES) node.removeAttribute(name);
   }
   outputContainer.dataset.pfNUp = String(nUp);
   if (nUp === 1) {
