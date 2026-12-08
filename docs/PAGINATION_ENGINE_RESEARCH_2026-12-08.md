@@ -262,7 +262,19 @@ The system stopped the second run for low memory after 317 runs. The missing run
 - The documents that split rows are demo001, demo002 and index013, 014, 017, 019 and 020.
 - The other documents never split a row, so ENG-04 leaves their work almost unchanged. Their differences (−2% to +4%) are within the noise of a single sample.
 
-**Existing problem found.** `index021.html` (a delivery note) fails to paginate in Chromium and WebKit ("1 print form(s) failed to paginate"). It fails with every bundle tested, including `a68259e` from before this work. Firefox paginates it into 2 pages. Not investigated yet.
+**Existing problem found.** `index021.html` (a delivery note) fails to paginate in Chromium and WebKit ("1 print form(s) failed to paginate"). It fails with every bundle tested, including `a68259e` from before this work. Firefox paginates it into 2 pages.
+
+*Root cause (confirmed, not fixed yet):*
+- On the last page, dummy-row fill leaves a 1.375px gap, so `finalizePageHeight` inserts the page's custom spacer at that height.
+- The spacer cannot shrink below 5px. The page CSS `td { padding: 2px }` plus a 1px border sets its minimum.
+- So the page grows to 1053.625px, over its 1050px height, and the strict height check added in `adc5f46` throws.
+- In Firefox the gap is 14.333px, so the spacer fits.
+
+*Proof:*
+- The spacer renders 5px for requested heights of 0.5, 1.375 and 3px in all three engines.
+- With `.dummy_spacer td { padding: 0 }` added to a copy of the page, all three engines paginate it.
+
+*Engine gap:* `finalizePageHeight` never measures the inserted spacer. Any custom spacer with a minimum height fails when the gap is smaller than that minimum.
 
 **Limits.**
 - The gallery documents are designed samples with fictional data, not production ERP output.
