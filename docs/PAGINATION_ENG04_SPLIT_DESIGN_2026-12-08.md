@@ -1,6 +1,6 @@
 # ENG-04 Design: Geometry-Guided Row Split (2026-12-08)
 
-> Design for [ENG-04](PAGINATION_ENGINE_RESEARCH_2026-12-08.md#4-proposed-tasks) in the engine research note. **Status: proposed and awaiting review.** No engine code has changed. The evidence in section 4 comes from a scratch probe, not from a shipped implementation.
+> Design for [ENG-04](PAGINATION_ENGINE_RESEARCH_2026-12-08.md#4-proposed-tasks) in the engine research note. **Status: implemented locally** in `src/printform/formatter/split-search.js` (section 7). Sections 1–6 are the design as reviewed. Section 4 is evidence from a scratch probe; section 7 is evidence from the implementation.
 
 ---
 
@@ -131,8 +131,48 @@ The steps:
 4. Browser test: the old and new bundles must produce byte-identical output on all demos, the probe corpus and the ENG-02 fixtures, in three engines. This is the ENG-07 method.
 5. Measure the gain with `scripts/profile-pagination.mjs` and a paired timing that alternates the old and new bundles. Accept only with 0 output differences.
 
-**Open questions for the reviewer.**
-- Is "largest fitting candidate under monotone `fits`" an acceptable definition of identical? The alternative is to replay the exact probe sequence of the binary search.
-- ENG-03 (real ERP templates) is still open. Should it run before implementation, to confirm the waste pattern on real documents?
+**Review decisions (2026-12-08, owner chose the proposed defaults).**
+- **Definition of identical.** The new search must give the same final cut as the binary search whenever `fits` is monotone. It does not have to replay the binary search's probe sequence. Outside the fast path (ineligible styles, no estimate) the old probe sequence is kept exactly.
+- **ENG-03 timing.** ENG-03 (real ERP templates) runs after implementation.
+
+## 7. Implementation result (2026-12-08)
+
+**Code.**
+- `split-search.js` holds the search, which has no DOM access, plus two layout helpers:
+  - `binarySearchEnd`: the previous loop, unchanged.
+  - `findFittingEnd`: steps 1, 3 and 4 of section 2.
+  - `geometryEligible`: step 5's style checks.
+  - `estimateFromLineGeometry`: step 2.
+- The estimate reads the rect of the one grapheme before each boundary. It scans back at most 16 boundaries past collapsed whitespace. This replaces the probe's prefix-range read, as planned in section 6.
+- The local search gives up after 3 steps in either direction and falls back to the binary search, so the worst case is the old cost plus about 5 checks.
+- `fragment-row.js` only swaps its inner loop for `findFittingEnd`. `fits()`, `preferWordBoundary`, cell policies and fragment metadata are unchanged.
+
+**Behaviour evidence.**
+- `tests/split-search.test.js`, with a fixed seed:
+  - 20,000 random monotone cases (window size, cursor, start, ceiling, threshold, candidate density, and good, poor and missing estimates): the final cut is the same as the binary search in every case. The new search uses fewer checks in 6,520 of them.
+  - The whole-window case takes 1 check, against 12.
+  - An exact estimate takes 3 checks, against 13.
+  - Ineligible styles and a missing estimate keep the old probe sequence.
+  - A single word wider than the budget still gets an exact grapheme cut.
+- Old and new bundles produced byte-identical output in Chromium, Firefox and WebKit:
+  - 21 demos plus the 6 probe documents: 81/81 runs;
+  - the 7 ENG-07 documents, including dummy fill, 500 rows and special footers: 21/21 runs.
+- The 11 engine e2e specs had 199 passed and the same 25 known pre-existing failures. Full Vitest had no new failures.
+
+**Gain.**
+
+| Measure | Chromium | Firefox | WebKit |
+| --- | ---: | ---: | ---: |
+| long-descriptions, paired median (7 alternating rounds) | 472 → 327 ms | 616 → 533 ms | 1,656 → 885 ms |
+| long-terms, profiler median (5 runs) | 133 → 68 ms | 164 → 94 ms | 323 → 157 ms |
+| `getBoundingClientRect` calls, long-descriptions | 6,931 → 2,999 | 6,931 → 2,803 | 6,903 → 2,803 |
+| `getBoundingClientRect` calls, long-terms | 2,346 → 512 | 2,346 → 512 | 2,346 → 512 |
+
+In the Chromium CPU profile on long-descriptions, `fits()` time fell from 246 to 74 ms. Documents that need no fragmentation (rows-500) are unchanged.
+
+**Limits.**
+- All measurements come from one Windows machine.
+- Equivalence rests on monotone `fits`.
+- Real ERP templates are still to be checked (ENG-03).
 
 **Last updated:** 2026-12-08

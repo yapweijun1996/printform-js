@@ -2,6 +2,7 @@ import { DomHelpers } from "../dom.js";
 import { cloneContentRange, contentBoundaries, hasGeneratedContent, isKeepTogetherContent } from "../text-ranges.js";
 import { wordCeilingEnd } from "../text.js";
 import { measuredCellLayout } from "./fragment-table.js";
+import { estimateFromLineGeometry, findFittingEnd, geometryEligible } from "./split-search.js";
 
 const POLICIES = new Set(["split", "first", "last", "repeat"]);
 
@@ -124,15 +125,17 @@ export function fragmentMeasuredRow(row, { height, firstHeight = height, width, 
         targets.forEach((target, cell) => {
           const flow = flows.get(cell);
           if (flow.policy !== "split") return;
-          let end = best?.ends.get(cell) ?? flow.cursor;
-          let low = end + 1;
-          let high = wordCeilingEnd(flow.points, flow.cursor, maxWords);
-          while (low <= high) {
-            const middle = Math.floor((low + high) / 2);
-            target.replaceChildren(cloneContentRange(cell.source, flow.points, flow.cursor, middle));
-            if (fits(fragment, budget, width)) { end = middle; low = middle + 1; }
-            else high = middle - 1;
-          }
+          const start = best?.ends.get(cell) ?? flow.cursor;
+          const high = wordCeilingEnd(flow.points, flow.cursor, maxWords);
+          const fitsAt = (index) => {
+            target.replaceChildren(cloneContentRange(cell.source, flow.points, flow.cursor, index));
+            return fits(fragment, budget, width);
+          };
+          let end = findFittingEnd({
+            fitsAt, end: start, high, eligible: geometryEligible(target),
+            isCandidate: (index) => !insideLatinWord(flow.points[index]),
+            estimate: () => estimateFromLineGeometry({ target, fragment, budget, cursor: flow.cursor, end: start, high })
+          });
           end = preferWordBoundary(flow.points, flow.cursor, end);
           target.replaceChildren(cloneContentRange(cell.source, flow.points, flow.cursor, end));
           ends.set(cell, end);

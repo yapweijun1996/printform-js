@@ -64,7 +64,7 @@ Row header repeat logic respects:
 
 Measurement points (current code):
 - row heights are read once before the loop; a row is appended without re-measuring when it fits with a 50px margin, otherwise the page is re-measured
-- oversized rows are pre-fragmented (`measured-rows.js` -> `fragment-row.js`) by binary search; every step re-measures real layout
+- oversized rows are pre-fragmented (`measured-rows.js` -> `fragment-row.js` -> `split-search.js`). Each split cell first tries its whole remaining window. If that fails, the cut is estimated from that layout's line positions and confirmed by a few real-layout checks, with binary search as the fallback.
 - keep-with-next, `data-pf-split-row`, two-column flow, final footers, dummy fill and n-up validation each measure and roll back on failure
 
 Every verdict comes from real browser layout. See the

@@ -32,7 +32,8 @@ src/
         ├── segments-ptac.js             # PTAC registration only
         ├── segments-paddt.js            # PADDT registration only
         ├── measured-rows.js             # [mixed] continuationBudget + pre-fragment oversized rows
-        ├── fragment-row.js              # [DOM] Measured row fragmentation (binary search with fits())
+        ├── fragment-row.js              # [DOM] Measured row fragmentation (cut search with fits())
+        ├── split-search.js              # [mixed] ENG-04 cut search [pure]; line-geometry estimate [DOM]
         ├── fragment-table.js            # [mixed] Table grid window, rowspan/colspan occupancy, column widths
         ├── pagination-context.js        # [mixed] Page limit, repeating height, measureContentHeight
         ├── pagination-render.js         # Attaches renderRows/renderEmptyDocument
@@ -69,7 +70,7 @@ src/
 - `LOGIC_DIAGRAM.md` / `LOGIC_DIAGRAM.zh-CN.md`: flowchart
 - `AUTO_DOC_GENERATION_GUIDE.md`, `MAINTAINING_DOCS.md`: doc maintenance
 - `PAGINATION_ENGINE_RESEARCH_2026-12-08.md`: engine measurement points, Rust WASM assessment, pretext lessons, proposed ENG tasks
-- `PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md`: ENG-04 geometry-guided row split design and probe evidence (awaiting review)
+- `PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md`: ENG-04 geometry-guided row split design, probe and implementation evidence
 - `STUDIO_V2_INDEX.zh-CN.md`: authoritative v2 documentation entry and maturity matrix
 - `STUDIO_V2_PRODUCT_STRATEGY.zh-CN.md`: ERP-engineer product positioning and metrics
 - `STUDIO_V2_TRUST_AND_AGENT_MODEL.zh-CN.md`: Current Pilot limits, Agent Contract 4.0.0 and E14 UX trust constraints

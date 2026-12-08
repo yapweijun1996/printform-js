@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 has a **design awaiting review** with probe evidence (section 4.5); its code has not changed. ENG-03 and ENG-05 remain **Proposed**.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). ENG-03 and ENG-05 remain **Proposed**.
 
 ---
 
@@ -14,7 +14,7 @@ Every pagination decision is made by the browser's real layout. The engine appen
 | --- | --- | --- |
 | Section and row heights | `formatter/sections.js`, `formatter/pagination-render-rows.js` | Row heights are read in one batch before the loop (`rowHeightCache`). This avoids reads interleaved with appends. |
 | Arithmetic fast path | `formatter/pagination-render-rows.js` | A row is appended without re-measuring when `current + rowHeight + 50px <= limit`. Otherwise the page is re-measured. |
-| Measured row fragmentation | `formatter/fragment-row.js` | Binary search over content boundaries. Each step replaces fragment content and calls `fits()`. `fits()` reads `getBoundingClientRect`, walks the cells, and calls `Range.getClientRects` for each text node. |
+| Measured row fragmentation | `formatter/fragment-row.js`, `formatter/split-search.js` | Each split cell first checks whether its whole remaining window fits. If not, the cut is estimated from that layout's line positions and confirmed by a few `fits()` checks; edge cases use a binary search (ENG-04). Every check replaces the fragment content and calls `fits()`, which reads `getBoundingClientRect`, walks the cells, and calls `Range.getClientRects` for each text node. |
 | Content boundaries | `text-ranges.js` | `Intl.Segmenter` graphemes mapped back to DOM Range points; `getComputedStyle` decides which content is atomic. |
 | Keep-with-next probe | `formatter/pagination-keep-next.js` | Clones the group into the current or a hidden next page, measures it, then rolls back. |
 | Two-column flow | `formatter/column-flow.js` | Greedy lane packing plus a balance search. Every trial is measured. |
@@ -52,7 +52,7 @@ Reasons:
 
 ### DOM-bound logic (must stay in JavaScript)
 
-`dom.js` measurement, `fits()` and the binary search in `fragment-row.js`, Range cloning in `text-ranges.js`, the keep-with-next probe, column-flow packing, dummy-row and spacer fill, page and chrome cloning, page-number writes, and n-up style application and validation.
+`dom.js` measurement, `fits()` and the cut search in `fragment-row.js` / `split-search.js`, Range cloning in `text-ranges.js`, the keep-with-next probe, column-flow packing, dummy-row and spacer fill, page and chrome cloning, page-number writes, and n-up style application and validation.
 
 ---
 
@@ -88,7 +88,7 @@ Order follows risk and dependency. Each task needs its own acceptance evidence b
 | ENG-01 | Font readiness before formatting | Reproduce a wrong page break caused by a slow-loading web font. If reproduced, wait for `document.fonts.ready` (with a bounded timeout) before auto-format. Requires a failing-then-passing regression in Chromium, Firefox and WebKit, and unchanged output for pages without web fonts. | None | Done locally (section 4.1) |
 | ENG-02 | Measurement profile | Record performance traces for long fixtures (for example 500/1000 rows, long PTAC, keep-with-next, N-up). Attribute format time to `fits()`, `measureHeightRaw`, probes, filler and n-up validation. | None | Done locally (section 4.2) |
 | ENG-03 | Prediction-versus-layout harness | For a fixture corpus, record arithmetic predictions (fast path, continuation budget) next to real measured heights per engine. Report the spread and any engine-specific quirks. | ENG-02 | Proposed |
-| ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Design awaiting review (section 4.5) |
+| ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Done locally (section 4.5) |
 | ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Done locally (section 4.3) |
 | ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Done locally (section 4.4) |
 | ENG-05 | DOM-free pure core | Move section 2's pure functions into a module with no DOM access, covered by unit tests. This is a prerequisite for any later server-side reuse or WASM reconsideration. | ENG-02 | Deferred (no current consumer) |
@@ -206,16 +206,30 @@ Ordinary row documents gain little, because their pages leave room for only one 
 
 **Limits.** All timings come from one Windows machine. The debug panel content itself was not compared.
 
-### 4.5 ENG-04 design (2026-12-08)
+### 4.5 ENG-04 result (2026-12-08)
 
-The design is in [PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md](PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md). The proposed search makes one `fits()` check of the whole remaining window. When that fails, it estimates the cut from the line positions of that same layout, then makes a few real `fits()` checks next to the estimate. Edge cases fall back to today's binary search.
+The design and its probe are in [PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md](PAGINATION_ENG04_SPLIT_DESIGN_2026-12-08.md); section 7 there holds the full implementation evidence.
 
-A scratch probe simulated the search beside the real one on 11 documents (6 synthetic, 5 demos) in three engines:
-- cuts were identical in all 825 searches per engine;
-- `fits()` calls fell from 3,115 to 597;
-- search time fell by 64–75%.
+**Change.** `formatter/split-search.js` replaces the per-cell binary search in `fragment-row.js`. Each split cell first checks whether its whole remaining window fits. If it does not, the cut is estimated from that layout's line positions and confirmed by real `fits()` checks next to the estimate. In every other case the search falls back to the unchanged binary search.
 
-The engine code has not changed; implementation waits for review.
+**Behaviour evidence.**
+- A seeded test compares the new search with the old binary search over 20,000 random cases: identical final cuts.
+- Old and new bundles produced byte-identical output for 102 runs: 21 demos plus 13 synthetic documents (including CJK, RTL, rowspan and dummy fill), in three engines.
+- Engine e2e and full Vitest show no new failures.
+
+**Gain.** On long-descriptions, layout reads fell from about 6,900 to about 2,900. Paired median format time:
+
+| Engine | Old | New |
+| --- | ---: | ---: |
+| Chromium | 472 ms | 327 ms |
+| Firefox | 616 ms | 533 ms |
+| WebKit | 1,656 ms | 885 ms |
+
+On long-terms, profiler medians fell from 133 to 68 ms (Chromium), 164 to 94 ms (Firefox) and 323 to 157 ms (WebKit).
+
+**Limits.**
+- The search assumes that adding content never makes a fragment fit again (monotone `fits`).
+- Real ERP templates are still to be checked (ENG-03).
 
 ---
 
