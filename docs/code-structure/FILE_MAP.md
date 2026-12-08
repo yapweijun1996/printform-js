@@ -58,6 +58,7 @@ src/
 - `run-vite.js`: start Vite dev server / build / preview
 - `generate-config-docs.js`: generate docs from config descriptors
 - `postbuild-generate-preview.js`: copy demo HTML + README to `dist/`
+- `profile-pagination.mjs`: ENG-02 three-engine pagination profile (wall time, layout-read counters, Chromium CPU profile) of `dist/printform.js`
 
 ---
 

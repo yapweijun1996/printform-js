@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01 is **done locally** (see section 4.1). ENG-02..05 remain **Proposed** and have no implementation or test evidence.
+Status: ENG-01 and ENG-02 are **done locally** (see sections 4.1 and 4.2). ENG-03..07 remain **Proposed** and have no implementation or test evidence.
 
 ---
 
@@ -21,13 +21,13 @@ Every pagination decision is made by the browser's real layout. The engine appen
 | Final footers and filler | `formatter/pagination-finalize.js`, `formatter/pagination-spacing.js`, `dummy.js` | Final footers are measured at output width. Dummy rows and spacers are added one at a time and re-measured. |
 | N-up imposition | `formatter/n-up-geometry.js` | Validates every logical page's child and text rects, then checks the imposed sheet geometry. |
 
-Root constraint: CSS layout (fonts, tables, borders, margins, line wrapping) is only known after the browser lays out the content. The cost of these points is layout and reflow, not JavaScript arithmetic. This is inferred from the code structure; no performance profile exists yet (see ENG-02).
+Root constraint: CSS layout (fonts, tables, borders, margins, line wrapping) is only known after the browser lays out the content. The cost of these points is layout and reflow, not JavaScript arithmetic. ENG-02 measured this: layout reads took 43–69% of format time in every engine (section 4.2).
 
 ---
 
 ## 2. Rust WASM assessment
 
-**Decision D1:** do not port the engine, or parts of it, to Rust WASM now. Revisit only if an ENG-02 profile shows that pure computation, not layout, is a significant share of format time.
+**Decision D1:** do not port the engine, or parts of it, to Rust WASM now. Revisit only if an ENG-02 profile shows that pure computation, not layout, is a significant share of format time. ENG-02 (section 4.2) did not show this: in every Chromium profile the biggest self-time item was `getBoundingClientRect`, and no arithmetic helper appeared in the top items.
 
 Reasons:
 
@@ -86,9 +86,11 @@ Order follows risk and dependency. Each task needs its own acceptance evidence b
 | ID | Work | Acceptance | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | ENG-01 | Font readiness before formatting | Reproduce a wrong page break caused by a slow-loading web font. If reproduced, wait for `document.fonts.ready` (with a bounded timeout) before auto-format. Requires a failing-then-passing regression in Chromium, Firefox and WebKit, and unchanged output for pages without web fonts. | None | Done locally (section 4.1) |
-| ENG-02 | Measurement profile | Record performance traces for long fixtures (for example 500/1000 rows, long PTAC, keep-with-next, N-up). Attribute format time to `fits()`, `measureHeightRaw`, probes, filler and n-up validation. | None | Proposed |
+| ENG-02 | Measurement profile | Record performance traces for long fixtures (for example 500/1000 rows, long PTAC, keep-with-next, N-up). Attribute format time to `fits()`, `measureHeightRaw`, probes, filler and n-up validation. | None | Done locally (section 4.2) |
 | ENG-03 | Prediction-versus-layout harness | For a fixture corpus, record arithmetic predictions (fast path, continuation budget) next to real measured heights per engine. Report the spread and any engine-specific quirks. | ENG-02 | Proposed |
 | ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Proposed |
+| ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Proposed |
+| ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Proposed |
 | ENG-05 | DOM-free pure core | Move section 2's pure functions into a module with no DOM access, covered by unit tests. This is a prerequisite for any later server-side reuse or WASM reconsideration. | ENG-02 | Deferred (no current consumer) |
 
 Invariants for all ENG work: preserve the real-layout verdict before committing a page, fail-closed `RangeError` paths, row order, money and keep-together semantics, page-number accuracy and the zero-dependency single-file build.
@@ -114,12 +116,55 @@ Invariants for all ENG work: preserve the real-layout verdict before committing 
 
 **Limits.** The tests ran on local Windows only. They do not cover real printers, mobile devices, fonts whose loading is never triggered by layout, or slow image loads.
 
+### 4.2 ENG-02 result (2026-12-08)
+
+**Method.** Run `npm run build:assets`, then `node scripts/profile-pagination.mjs --runs=3 [--engines=...] [--out=result.json]`. The script profiles the shipped, unminified `dist/printform.js` on six fictional fixtures (750×1050 px paper, Arial). For each fixture and engine it records:
+- the median of 3 uninstrumented `formatAll()` timings;
+- one instrumented run that counts layout-reading calls (`getBoundingClientRect`, `getClientRects`, `offsetHeight`, `scrollWidth`, `clientWidth`, `getComputedStyle`) and their time;
+- in Chromium only, a 100 µs CDP sampling profile that gives the inclusive time of named engine functions.
+
+Every engine produced the same page counts.
+
+| Fixture | Pages | Chromium | Firefox | WebKit |
+| --- | ---: | ---: | ---: | ---: |
+| rows-500 | 12 | 145 ms (52%) | 192 ms (63%) | 159 ms (54%) |
+| rows-1000 | 23 | 334 ms (61%) | 242 ms (66%) | 429 ms (65%) |
+| long-descriptions (60 rows, 150–1050 words) | 84 | 1244 ms (69%) | 826 ms (60%) | 2475 ms (68%) |
+| long-terms (20 rows + 60-paragraph PTAC) | 11 | 216 ms (55%) | 275 ms (53%) | 370 ms (43%) |
+| keep-with-next (300 rows, groups of 3) | 7 | 137 ms (59%) | 217 ms (67%) | 282 ms (63%) |
+| n-up-2 (300 rows) | 7 | 169 ms (58%) | 123 ms (66%) | 325 ms (64%) |
+
+Each cell gives the median format time, then in brackets the share of the instrumented run spent inside layout-reading calls.
+
+Chromium inclusive time per path, as a share of `formatBatch` samples:
+
+| Fixture | Top cost |
+| --- | --- |
+| rows-500 / rows-1000 | `renderRows` 39–43%; `measureSections` 19%; `applyNUpGeometry` 12–15% at `nUp=1` (mostly `removeAttribute`); deferred dummy fill 8–11% |
+| long-descriptions | `fragmentMeasuredRow` 57% (`fits()` 39%); deferred dummy fill 22%; 8,118 `getBoundingClientRect` calls |
+| long-terms | `fragmentMeasuredRow` 74% (`fits()` 50%) |
+| keep-with-next | `shouldMoveKeepWithNextGroup` probe 55% |
+| n-up-2 | `applyNUpGeometry` 42% (`measureLogicalPage` validation 9%) |
+
+**Findings.**
+1. Layout reads dominate in every engine. Arithmetic helpers do not appear among the top self-time items. This confirms D1 and points to measuring less often, not computing faster.
+2. Measured fragmentation is the most expensive path, and WebKit is the slowest engine on it (2.5 s for 84 pages). ENG-04 targets the `fits()` binary search.
+3. There are two cheap, low-risk savings: N-up marker cleanup even when `nUp=1` (ENG-06) and per-insertion dummy measurement (ENG-07).
+4. Ordinary row documents already finish 1000 rows in about 0.25–0.45 s, so the arithmetic fast path is working.
+
+**Limits.**
+- Each figure comes from one Windows machine with 3 runs; wall times varied by about ±30% between runs.
+- The instrumented and profiled runs carry their own overhead. Use their numbers as shares, not absolute times.
+- `getComputedStyle` timing excludes the later style resolution when properties are read.
+- The fixtures are synthetic, and the profile does not cover column flow, PADDT, images or real ERP templates.
+- Small `offsetHeight` reads in `measureHeight` averaged 0.05–0.09 ms each in the row fixtures. That may mean layout is invalidated between batched reads; this has not been investigated.
+
 ---
 
 ## 5. Evidence limits
 
 - The findings come from reading the code. No tests, builds or browser runs were done for this note.
-- The hot-spot ranking in section 1 is a hypothesis until ENG-02 is done.
+- The hot-spot ranking in section 1 is now backed by ENG-02's synthetic-fixture profile (section 4.2). Real ERP templates may rank differently.
 - ENG-01's risk is a code-level observation. A wrong page break has not been reproduced.
 
 **Last updated:** 2026-12-08
