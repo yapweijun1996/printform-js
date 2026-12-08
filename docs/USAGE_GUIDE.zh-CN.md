@@ -143,6 +143,12 @@ PADDT（`.paddt`）：
 - 可用以下方式自定义页面填充 spacer（必须单一根元素，高度自动填充）：
   - `data-custom-dummy-spacer-content`
   - `<template class="custom-dummy-spacer-content">...</template>`
+- 自定义 spacer 必须能缩到接近 0px：不要给它的单元格加 padding、固定高度或文字。
+  原因：spacer 要填满页面剩下的空隙，这个空隙可能只有 1px。
+  表格单元格最矮也有 padding 加边框那么高，而页面全局 CSS（例如 `td { padding: 2px }`）也会作用到 spacer 的单元格。
+  spacer 缩不下时，页面会超过 `data-papersize-height`，整份单据报错 "logical page exceeds configured height"。
+  解决：加上 `.dummy_spacer td { padding: 0; }`，线条只用 border 画。
+  例子见 `index021.html`（引擎研究笔记 4.6 节）。
 
 ---
 

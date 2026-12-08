@@ -143,6 +143,16 @@ PADDT (`.paddt`):
 - You can override the page-height spacer via (single root element; height auto-filled):
   - `data-custom-dummy-spacer-content`, or
   - `<template class="custom-dummy-spacer-content">...</template>`
+- Keep the custom spacer able to shrink to almost 0px. Do not give it cells with padding, a fixed
+  height or text content.
+  - Why: the spacer fills whatever gap is left on the page, and that gap can be as small as 1px.
+    A table cell cannot be shorter than its padding plus its borders. Page-wide CSS such as
+    `td { padding: 2px }` also applies to the spacer's cells.
+  - What happens otherwise: when the spacer cannot shrink to the gap, the page grows past
+    `data-papersize-height` and the whole document fails with "logical page exceeds configured
+    height".
+  - Fix: add `.dummy_spacer td { padding: 0; }`. Draw lines with a border only.
+  - Example: `index021.html` (see the engine research note, section 4.6).
 
 ---
 

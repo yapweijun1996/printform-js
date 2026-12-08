@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). Section 4.6 holds the check of this work on real business documents. ENG-03 and ENG-05 remain **Proposed**.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). Section 4.6 holds the check of this work on real business documents, plus the root cause of the existing `index021.html` failure (not fixed yet). ENG-03 remains **Proposed**; ENG-05 is **Deferred**.
 
 ---
 
