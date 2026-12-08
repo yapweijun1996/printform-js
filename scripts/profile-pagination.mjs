@@ -9,45 +9,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "@playwright/test";
+import { FIXTURES, HOST } from "./pagination-fixtures.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(process.argv.slice(2).map((arg) => arg.replace(/^--/, "").split("=")));
 const ORIGIN = "http://printform-profile.test";
 const bundle = fs.readFileSync(path.join(root, "dist/printform.js"));
 
-// Fictional, deterministic content. Word counts vary so rows wrap differently.
-const VOCAB = "alpha bravo cedar delta ember fjord granite harbor island juniper kestrel lantern meadow nickel orchard pewter quartz river saffron timber umber valley willow xenon yarrow zephyr".split(" ");
-const text = (count, seed) => Array.from({ length: count }, (_, i) => VOCAB[(seed * 7 + i * 3) % VOCAB.length]).join(" ");
-const money = (i) => ((i * 7919) % 100000 / 100).toFixed(2);
-const row = (i, words, attrs = "") => `<table class="prowitem" ${attrs} style="width:100%;border-collapse:collapse;table-layout:fixed"><tr>` +
-  `<td style="width:55%">${i + 1}. ${text(words, i)}</td><td style="text-align:right">${(i % 9) + 1}</td>` +
-  `<td style="text-align:right">${money(i)}</td><td style="text-align:right">${money(i * 3)}</td></tr></table>`;
-const rows = (count, words, attrs = () => "") => Array.from({ length: count }, (_, i) =>
-  row(i, typeof words === "function" ? words(i) : words, attrs(i))).join("");
-const terms = (paragraphs, words) => `<table class="ptac" style="width:100%"><tr><td>` +
-  Array.from({ length: paragraphs }, (_, i) => `<p style="margin:0 0 8px">${text(words, i + 101)}</p>`).join("") + `</td></tr></table>`;
-const form = (body, attrs = "") => `<div class="printform" data-papersize-width="750" data-papersize-height="1050" ${attrs}>` +
-  `<div class="pheader" style="height:60px">Fictional Supplies Ltd</div><div class="pdocinfo" style="height:50px">Invoice INV-0001</div>` +
-  `<table class="prowheader" style="width:100%;table-layout:fixed"><tr><td style="width:55%">Description</td><td>Qty</td><td>Price</td><td>Amount</td></tr></table>` +
-  `${body}<div class="pfooter" style="height:40px">Total</div></div>`;
-
-const FIXTURES = {
-  "rows-500": () => form(rows(500, 8)),
-  "rows-1000": () => form(rows(1000, 8)),
-  "long-descriptions": () => form(rows(60, (i) => 150 + (i * 53) % 900)),
-  "long-terms": () => form(rows(20, 8) + terms(60, 110)),
-  "keep-with-next": () => form(rows(300, 8, (i) => (i % 3 !== 2 ? 'data-pf-keep-with-next="true"' : ""))),
-  "n-up-2": () => form(rows(300, 8), 'data-n-up="2"')
-};
 // Engine functions whose inclusive time is reported (names as emitted in dist/printform.js).
 const FUNCTIONS = ["formatBatch", "collectSections", "measureSections", "expandMeasuredRows", "fragmentMeasuredRow", "fits",
   "contentBoundaries", "cloneContentRange", "renderRows", "renderSpecialRow", "shouldMoveKeepWithNextGroup",
   "trySplitIntoPageRemainder", "prepareNextPage", "finalizeDocument", "applyDeferredRemainderSpacing",
   "appendMeasuredDummyRows", "finalizePageHeight", "applyNUpGeometry", "measureLogicalPage", "measureHeight", "measureHeightRaw"];
-
-const HOST = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pagination profile</title>
-<style>body{margin:0;font:13px/16px Arial,sans-serif}td{padding:2px 4px;vertical-align:top}</style>
-<script src="/dist/printform.js"></script></head><body></body></html>`;
 
 // Wraps layout-reading APIs; time covers the call (and any layout it forces), not later style reads.
 function installCounters() {

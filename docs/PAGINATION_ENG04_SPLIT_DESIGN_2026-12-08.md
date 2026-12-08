@@ -133,7 +133,7 @@ The steps:
 
 **Review decisions (2026-12-08, owner chose the proposed defaults).**
 - **Definition of identical.** The new search must give the same final cut as the binary search whenever `fits` is monotone. It does not have to replay the binary search's probe sequence. Outside the fast path (ineligible styles, no estimate) the old probe sequence is kept exactly.
-- **ENG-03 timing.** ENG-03 (real ERP templates) runs after implementation.
+- **Real-document check.** A check on real business documents runs after implementation; the result is in research note section 4.6. The original question called this check ENG-03, which was wrong: ENG-03 is the prediction-versus-layout harness, and it is still Proposed.
 
 ## 7. Implementation result (2026-12-08)
 
@@ -173,6 +173,6 @@ In the Chromium CPU profile on long-descriptions, `fits()` time fell from 246 to
 **Limits.**
 - All measurements come from one Windows machine.
 - Equivalence rests on monotone `fits`.
-- Real ERP templates are still to be checked (ENG-03).
+- For the results on real business documents (demos and gallery), see research note section 4.6.
 
 **Last updated:** 2026-12-08

@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). ENG-03 and ENG-05 remain **Proposed**.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). Section 4.6 holds the check of this work on real business documents. ENG-03 and ENG-05 remain **Proposed**.
 
 ---
 
@@ -229,7 +229,45 @@ On long-terms, profiler medians fell from 133 to 68 ms (Chromium), 164 to 94 ms 
 
 **Limits.**
 - The search assumes that adding content never makes a fragment fit again (monotone `fits`).
-- Real ERP templates are still to be checked (ENG-03).
+- For the results on the repository's business documents, see section 4.6.
+
+### 4.6 Real-document validation (2026-12-08)
+
+This section checks the ENG work on the repository's own business documents. It is **not** ENG-03: ENG-03 is the prediction-versus-layout harness and is still Proposed.
+
+**Method.** `scripts/compare-bundles.mjs` formats each document twice, once with an old bundle and once with the new one, in Chromium, Firefox and WebKit. It then compares the formatted HTML byte for byte, leaving out the debug panel.
+- The corpus holds 106 documents:
+  - 27 root demos (demo001, demo002, the delivery order, the subtotal test and index001–021);
+  - 64 gallery business documents (invoices, statements, receipts, pick lists and school invoices);
+  - 15 synthetic documents from `scripts/pagination-fixtures.mjs`: the 6 profile fixtures plus edge cases for filler, CJK, RTL, paragraph cells and rowspan.
+- A control run compared one bundle with itself in Chromium: 106 of 106 were identical. Once the debug panel is left out, no document changes from one load to the next.
+
+**Output.**
+
+| Comparison | Runs (documents × engines) | Identical | Different |
+| --- | ---: | ---: | ---: |
+| ENG-04 only (main `0aaabb6` → ENG-04) | 318 | 318 | 0 |
+| All work of this date (`a68259e`, before ENG-01 → ENG-04) | 318 | 318 | 0 |
+
+The system stopped the second run for low memory after 317 runs. The missing run, WebKit `index021.html`, had already been compared on its own: identical.
+
+**Speed (ENG-04 only).** The run measured one sample per document and bundle, one document at a time. It timed each format with the engine's own `__printFormProcessing` flag.
+
+| Engine | 7 documents that split rows | Documents that do not split rows |
+| --- | ---: | ---: |
+| Chromium | 1,194 → 895 ms (−25%) | 2,445 → 2,392 ms (83 documents) |
+| Firefox | 1,274 → 1,100 ms (−14%) | 4,328 → 4,498 ms (84 documents) |
+| WebKit | 1,616 → 1,090 ms (−33%) | 8,002 → 7,927 ms (83 documents) |
+
+- The documents that split rows are demo001, demo002 and index013, 014, 017, 019 and 020.
+- The other documents never split a row, so ENG-04 leaves their work almost unchanged. Their differences (−2% to +4%) are within the noise of a single sample.
+
+**Existing problem found.** `index021.html` (a delivery note) fails to paginate in Chromium and WebKit ("1 print form(s) failed to paginate"). It fails with every bundle tested, including `a68259e` from before this work. Firefox paginates it into 2 pages. Not investigated yet.
+
+**Limits.**
+- The gallery documents are designed samples with fictional data, not production ERP output.
+- There is one timing sample per document. Paired timing lives in section 4.5.
+- Re-run after any engine change: `node scripts/compare-bundles.mjs --baseline=<old dist/printform.js>`. It exits with code 1 if any document differs. Lower `--concurrency` when memory is short.
 
 ---
 

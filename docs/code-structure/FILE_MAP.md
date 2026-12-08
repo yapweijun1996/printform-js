@@ -60,6 +60,8 @@ src/
 - `generate-config-docs.js`: generate docs from config descriptors
 - `postbuild-generate-preview.js`: copy demo HTML + README to `dist/`
 - `profile-pagination.mjs`: ENG-02 three-engine pagination profile (wall time, layout-read counters, Chromium CPU profile) of `dist/printform.js`
+- `compare-bundles.mjs`: proves an engine change keeps output. It formats synthetic fixtures, root demos and gallery documents with a baseline bundle and `dist/printform.js` in three engines, compares the HTML byte for byte and records per-document format time. It also offers paired timing (`--time`) and a self-control mode (`--control`).
+- `pagination-fixtures.mjs`: shared synthetic documents for both scripts. It holds the profile fixtures plus edge cases for filler, CJK, RTL, paragraph cells and rowspan.
 
 ---
 
