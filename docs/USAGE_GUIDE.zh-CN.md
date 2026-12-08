@@ -157,7 +157,7 @@ PADDT（`.paddt`）：
 ## 9) 移动端与字体加载建议
 
 - 保持 `text-size-adjust: 100%`，避免移动端字体自动缩放。
-- 若字体/图片会改变布局，请等待资源加载后再格式化。
+- `formatAll()`（含自动执行）测量前会等待未加载完的网页字体，最长 3000ms。直接调用 `format(formEl)` 时需自行等待 `document.fonts.ready`。会改变布局的图片仍需加载完成后再格式化。
 - 动态更新后记得 `PrintForm.formatAll({ force: true })`。
 
 ---

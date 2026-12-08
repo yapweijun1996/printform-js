@@ -40,6 +40,26 @@ function pauseInMilliseconds(time) {
   });
 }
 
+// Measuring while a web font is still loading paginates with fallback metrics; the pages then
+// overflow once the font swaps in. The window load event does not cover fonts first requested
+// by content inserted after load (reproduced in Chromium and WebKit). Bounded so a stalled
+// font server cannot block printing; on timeout pagination uses the current metrics.
+const FONT_READY_TIMEOUT_MS = 3000;
+
+async function waitForFontsReady(doc, forms) {
+  const fonts = doc && doc.fonts;
+  if (!fonts || !fonts.ready || typeof fonts.ready.then !== "function") return;
+  // Style and layout request the web fonts that newly inserted content uses.
+  forms.forEach((formEl) => formEl.getBoundingClientRect());
+  let timer;
+  const timedOut = await Promise.race([
+    fonts.ready.then(() => false, () => false),
+    new Promise((resolve) => { timer = setTimeout(() => resolve(true), FONT_READY_TIMEOUT_MS); })
+  ]);
+  clearTimeout(timer);
+  if (timedOut) console.warn(`[printform] web fonts still loading after ${FONT_READY_TIMEOUT_MS}ms; paginating with current font metrics`);
+}
+
 let pendingFormat = null;
 
 function formatAllPrintForms(overrides = {}) {
@@ -59,6 +79,7 @@ async function formatBatch(globalScope, overrides) {
   const errors = [];
   const report = { formattedCount: 0, failedCount: 0 };
   globalScope.__printFormProcessed = false;
+  if (forms.length) await waitForFontsReady(doc, forms);
   for (let index = 0; index < forms.length; index += 1) {
     const formEl = forms[index];
     const perFormOverrides = { ...overrides };

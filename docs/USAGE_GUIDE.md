@@ -158,7 +158,7 @@ legacy HTML-to-PDF engines.
 ## 9) Mobile and font loading tips
 
 - Keep `text-size-adjust: 100%` to avoid mobile autosizing.
-- Wait for fonts/images to load before formatting if layout shifts are expected.
+- `formatAll()` (including auto-init) waits for pending web fonts, up to 3000ms, before measuring. Direct `format(formEl)` callers must await `document.fonts.ready` themselves. Images that change layout still need to finish loading before formatting.
 - Re-run `PrintForm.formatAll({ force: true })` after dynamic updates.
 
 ---

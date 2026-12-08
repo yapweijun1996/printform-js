@@ -95,6 +95,7 @@ E13-SERVER 接受测试位于 `tests/studio-v2/server-transaction.test.js`，覆
 |---|---|
 | 自动执行 | 脚本加载时若文档已就绪立即排版，否则等 `load` + 延迟（移动端 150ms / 桌面 50ms） |
 | 批次完成与防重入 | `formatAll()` 处理当前源单据（含后来追加）；并发共享 Promise。成功返回 `{formattedCount,failedCount:0}`；失败抛 `AggregateError` 与 `error.report`，失败源单据保留 |
+| 网页字体就绪 | `formatAll()`（含自动执行）测量前先触发源单据布局，再等待 `document.fonts.ready`，最长 3000ms；超时则 `console.warn` 并按当前字体度量排版。无 `document.fonts` 的环境不等待。同步 `format(formEl)` 不等待，调用方需自行等待字体 |
 | 行级换页 | `tb_page_break_before` 强制该行前换页；PTAC/PADDT 长文切分出的克隆段**不继承**该 class |
 | 小计+页脚组合 | 同一 table ID 的 `prowitem_subtotal` 后紧跟 `prowitem_footer` 时按组合高度整体测试，放不下整组下移；不同 table 不合并 |
 | 行头跳过 | `without_prowheader`/`tb_without_rowheader` 行级豁免；PTAC/PADDT 有独立 `repeat_*_rowheader` 开关 |
