@@ -25,6 +25,7 @@
 - `studio-v2/ui/render-controller.js` - Candidate/committed preview lifecycle; derived output, not project SSOT
 - `studio-v2/ui/agent-panel-runtime.js` - Chat/Review orchestration; shared apply policy remains pending
 - `docs/STUDIO_V2_PRODUCTION_PLAN.md` - Current evidence and PROD acceptance criteria; TASK owns execution status
+- `docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md` - Engine measurement points, pure vs DOM-bound logic, Rust WASM and pretext decisions
 
 ---
 

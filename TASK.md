@@ -1,6 +1,6 @@
 # TASK.md — 任务板
 
-> Studio v3 is the active structured-authoring Pilot. Current scope, architecture and acceptance: [docs/STUDIO_V3.md](docs/STUDIO_V3.md). The Studio v2 release ledger below records historical work on the retired editor.
+> Studio v3 is the active structured-authoring Pilot. Current scope, architecture and acceptance: [docs/STUDIO_V3.md](docs/STUDIO_V3.md). The Studio v2 release ledger below records historical work on the retired editor. Pagination-engine research tasks ENG-01..05 (Proposed, 2026-12-08; no code changed) are owned by [the engine research note](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md).
 
 ## Gallery SVG / Studio AI layout (2026-11-17)
 

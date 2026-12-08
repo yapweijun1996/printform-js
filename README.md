@@ -32,7 +32,7 @@ Its core function is: **automatically splitting a long HTML container (`.printfo
 
 | I want to... | Read this |
 |--------------|-----------|
-| **Understand the code structure** | [Code Structure](CODE_STRUCTURE.md) - File organization, data flow |
+| **Understand the code structure** | [Code Structure](CODE_STRUCTURE.md) - File organization, data flow · [Engine research](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md) - measurement cost, Rust WASM and pretext findings |
 | **Develop and extend** | [Developer Handbook](DEVELOPER_BOOK.md) · [Node24 CI](docs/CI_RUNTIME_COMPATIBILITY.zh-CN.md) · [Dependency advisory remediation](docs/DEPENDENCY_SECURITY_REMEDIATION.zh-CN.md) |
 | **Learn about auto-docs** | [Auto Documentation Guide](docs/AUTO_DOC_GENERATION_GUIDE.md) - How docs are generated |
 

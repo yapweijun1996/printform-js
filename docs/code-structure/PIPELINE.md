@@ -62,6 +62,14 @@ Row header repeat logic respects:
 - per-row overrides (`without_prowheader`, `tb_without_rowheader`)
 - PTAC/PADDT-specific toggles
 
+Measurement points (current code):
+- row heights are read once before the loop; a row is appended without re-measuring when it fits with a 50px margin, otherwise the page is re-measured
+- oversized rows are pre-fragmented (`measured-rows.js` -> `fragment-row.js`) by binary search; every step re-measures real layout
+- keep-with-next, `data-pf-split-row`, two-column flow, final footers, dummy fill and n-up validation each measure and roll back on failure
+
+Every verdict comes from real browser layout. See the
+[engine research](../PAGINATION_ENGINE_RESEARCH_2026-12-08.md) for cost, Rust WASM and pretext findings.
+
 ---
 
 ## 6) Finalization

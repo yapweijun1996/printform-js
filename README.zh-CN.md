@@ -13,6 +13,7 @@
 - 完整使用指南: [docs/USAGE_GUIDE.zh-CN.md](docs/USAGE_GUIDE.zh-CN.md)
 - 配置参考: [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
 - 代码结构: [CODE_STRUCTURE.md](CODE_STRUCTURE.md)
+- 分页引擎研究(测量开销、Rust WASM、pretext): [PAGINATION_ENGINE_RESEARCH_2026-12-08.md](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md)
 - 架构、规格与任务状态: [DESIGN.md](DESIGN.md) · [SPEC.md](SPEC.md) · [EPIC.md](EPIC.md) · [ROADMAP.md](ROADMAP.md) · [TASK.md](TASK.md)
 - 变更记录: [CHANGELOG.md](CHANGELOG.md)（英文）
 - 版本与兼容矩阵: [docs/COMPATIBILITY_MATRIX.zh-CN.md](docs/COMPATIBILITY_MATRIX.zh-CN.md) · [Node24 / 固定 runner CI 契约](docs/CI_RUNTIME_COMPATIBILITY.zh-CN.md) · [依赖安全修复](docs/DEPENDENCY_SECURITY_REMEDIATION.zh-CN.md)
