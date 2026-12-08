@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02 and ENG-06 are **done locally** (see sections 4.1–4.3). ENG-03, ENG-04, ENG-05 and ENG-07 remain **Proposed** and have no implementation or test evidence.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done locally** (see sections 4.1–4.4). ENG-03, ENG-04 and ENG-05 remain **Proposed** and have no implementation or test evidence.
 
 ---
 
@@ -18,7 +18,7 @@ Every pagination decision is made by the browser's real layout. The engine appen
 | Content boundaries | `text-ranges.js` | `Intl.Segmenter` graphemes mapped back to DOM Range points; `getComputedStyle` decides which content is atomic. |
 | Keep-with-next probe | `formatter/pagination-keep-next.js` | Clones the group into the current or a hidden next page, measures it, then rolls back. |
 | Two-column flow | `formatter/column-flow.js` | Greedy lane packing plus a balance search. Every trial is measured. |
-| Final footers and filler | `formatter/pagination-finalize.js`, `formatter/pagination-spacing.js`, `dummy.js` | Final footers are measured at output width. Dummy rows and spacers are added one at a time and re-measured. |
+| Final footers and filler | `formatter/pagination-finalize.js`, `formatter/pagination-spacing.js`, `dummy.js` | Final footers are measured at output width. Spacers are measured after insertion. Dummy rows are measured once for the first row, then once for the whole batch, with a per-row fallback (ENG-07). |
 | N-up imposition | `formatter/n-up-geometry.js` | Validates every logical page's child and text rects, then checks the imposed sheet geometry. |
 
 Root constraint: CSS layout (fonts, tables, borders, margins, line wrapping) is only known after the browser lays out the content. The cost of these points is layout and reflow, not JavaScript arithmetic. ENG-02 measured this: layout reads took 43–69% of format time in every engine (section 4.2).
@@ -90,7 +90,7 @@ Order follows risk and dependency. Each task needs its own acceptance evidence b
 | ENG-03 | Prediction-versus-layout harness | For a fixture corpus, record arithmetic predictions (fast path, continuation budget) next to real measured heights per engine. Report the spread and any engine-specific quirks. | ENG-02 | Proposed |
 | ENG-04 | Line-rect split design | Design note only: read line rects of a laid-out row once, pick the cut arithmetically, and verify the final fragment with real layout. Must define behaviour for tables, atomic content and RTL text. No code until reviewed. | ENG-02, ENG-03 | Proposed |
 | ENG-06 | N-up marker cleanup cost | `applyNUpGeometry` removes 16 `data-pf-*` markers from every output node before checking `nUp`. With `nUp=1` this took 12–15% of Chromium format time for 500/1000 rows. Touch only nodes that carry a marker. Page output and marker reset must stay identical (unit test + n-up e2e). | ENG-02 | Done locally (section 4.3) |
-| ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Proposed |
+| ENG-07 | Dummy fill measurement count | `appendMeasuredDummyRows` re-measures the page after every inserted dummy row. This took 6–22% of Chromium format time. Measure fewer times, but keep the real-layout check on the final fill. | ENG-02 | Done locally (section 4.4) |
 | ENG-05 | DOM-free pure core | Move section 2's pure functions into a module with no DOM access, covered by unit tests. This is a prerequisite for any later server-side reuse or WASM reconsideration. | ENG-02 | Deferred (no current consumer) |
 
 Invariants for all ENG work: preserve the real-layout verdict before committing a page, fail-closed `RangeError` paths, row order, money and keep-together semantics, page-number accuracy and the zero-dependency single-file build.
@@ -183,12 +183,35 @@ In the Chromium CPU profile, `applyNUpGeometry` fell from 20.7 to 0.7 ms (rows-5
 
 **Limits.** Wall-time medians of whole formats vary too much between runs to show the gain on their own, so the claim rests on the direct loop comparison above. The n-up imposition path for `nUp>1` was not changed beyond this reset step.
 
+### 4.4 ENG-07 result (2026-12-08)
+
+**Change.** `appendMeasuredDummyRows` (`dummy.js`) still measures the first clone to find the row increment and the row count. It then inserts the remaining clones together and measures once. It keeps the batch only when the batch stays within the budget and adds the expected height (row count × increment) to within half an increment. Otherwise it removes the batch and runs the previous per-row loop. That loop measures after each clone and stops at a clone that adds no height or overflows. For uniform rows the fill takes 3 measurements instead of one per row plus one.
+
+**Assumption.** Clones of one dummy template are not styled by their position, for example through `:nth-child`. If such styling makes one clone add no height and another clone add extra height, so that the total still matches, the batch is kept even though the per-row loop would have stopped earlier.
+
+**Behaviour evidence.**
+- `tests/dummy-fill.test.js` keeps the pre-ENG-07 loop as a reference. It requires the same height, the same node order and no more than one extra measurement across 10 layout shapes: uniform rows, a full budget, sub-pixel rows that fit or overflow, a zero-height clone, a taller clone, a shrinking clone, a single row, a too-tall first row and a zero-height first row. Before the change, its measurement-count test failed with 21 calls against the expected 3.
+- Old and new bundles formatted the 23 `index*.html` demos and 7 synthetic documents (default, fractional, custom and footer-spacer dummies, a special footer row, 500 rows and long descriptions) in Chromium, Firefox and WebKit. All 84 outputs are byte-identical; 73 of them contain dummy rows. The debug log panel was excluded because it holds wall-clock timestamps. A control run of the old bundle against itself confirmed that the panel was the only difference.
+- Tests: unit `pagination-dummy` + `dummy-fill` 18/18. The 11 engine e2e specs had 199 passed, 4 skipped and 25 failed, and all 25 also fail with the old bundle: 13 are the known baseline and 12 are `erp-business-scenarios` sample-picker cases. Full Vitest showed no new failures; the variable ones are 5 s timeouts.
+
+**Gain.** Layout reads (`getBoundingClientRect`) on long-descriptions fell from 8,118 to 6,931. Chromium CPU time in the fill fell from 256 to 35 ms on long-descriptions and from 14 to 3 ms on long-terms. A paired run alternated the old and new bundle 7 times per engine on long-descriptions. Median format time:
+
+| Engine | Old | New |
+| --- | ---: | ---: |
+| Chromium | 532 ms | 473 ms |
+| Firefox | 704 ms | 577 ms |
+| WebKit | 3425 ms | 1990 ms |
+
+Ordinary row documents gain little, because their pages leave room for only one or two filler rows.
+
+**Limits.** All timings come from one Windows machine. The debug panel content itself was not compared.
+
 ---
 
 ## 5. Evidence limits
 
-- The findings come from reading the code. No tests, builds or browser runs were done for this note.
+- Sections 1–3 come from reading the code. Section 4 records the browser and test evidence for each completed ENG task.
 - The hot-spot ranking in section 1 is now backed by ENG-02's synthetic-fixture profile (section 4.2). Real ERP templates may rank differently.
-- ENG-01's risk is a code-level observation. A wrong page break has not been reproduced.
+- ENG-01 was reproduced in three engines before it was fixed (section 4.1).
 
 **Last updated:** 2026-12-08

@@ -35,25 +35,39 @@ export function createDummyRowItem(config) {
   return node;
 }
 
-// Measure at the actual output width. Each insertion is checked against the
-// remaining budget; zero-height or shrinking layout stops without a fake height.
+// Measure at the actual output width. The first clone sets the row increment and
+// the row count; the other clones go in together and are checked by one layout.
+// A batch that leaves the budget or does not add one increment per clone (within
+// half an increment) is rolled back and filled one clone at a time, re-measuring
+// each, so zero-height or shrinking layout still stops without a fake height.
 export function appendMeasuredDummyRows(config, target, availableHeight, measure, before = null) {
   if (!config.insertDummyRowItemWhileFormatTable || availableHeight <= 0) return 0;
   const initialHeight = measure(target);
-  let usedHeight = 0;
   const template = createDummyRowItem(config);
-  let maxRows = 1;
-  for (let index = 0; index < maxRows; index += 1) {
-    const node = template.cloneNode(true);
-    target.insertBefore(node, before);
+  const insert = () => target.insertBefore(template.cloneNode(true), before);
+  const first = insert();
+  const increment = measure(target) - initialHeight;
+  if (increment <= 0 || increment > availableHeight) {
+    first.remove();
+    return 0;
+  }
+  const maxRows = Math.floor(availableHeight / increment);
+  const batch = Array.from({ length: maxRows - 1 }, insert);
+  if (!batch.length) return increment;
+  const batchHeight = measure(target) - initialHeight;
+  if (batchHeight <= availableHeight && Math.abs(batchHeight - maxRows * increment) <= increment / 2) {
+    return batchHeight;
+  }
+  batch.forEach((node) => node.remove());
+  let usedHeight = increment;
+  for (let index = 1; index < maxRows; index += 1) {
+    const node = insert();
     const nextHeight = measure(target) - initialHeight;
-    const increment = nextHeight - usedHeight;
-    if (increment <= 0 || nextHeight > availableHeight) {
+    if (nextHeight - usedHeight <= 0 || nextHeight > availableHeight) {
       node.remove();
       break;
     }
     usedHeight = nextHeight;
-    if (index === 0) maxRows = Math.floor(availableHeight / increment);
   }
   return usedHeight;
 }
