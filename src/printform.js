@@ -63,7 +63,12 @@ async function waitForFontsReady(doc, forms) {
 let pendingFormat = null;
 
 function formatAllPrintForms(overrides = {}) {
-  if (pendingFormat) return pendingFormat;
+  if (pendingFormat) {
+    if (overrides && Object.keys(overrides).length) {
+      console.warn("[printform] formatAll() is already running; its pending Promise is shared and these overrides are ignored");
+    }
+    return pendingFormat;
+  }
   const globalScope = typeof window !== "undefined" ? window : globalThis;
   globalScope.__printFormProcessing = true;
   pendingFormat = formatBatch(globalScope, overrides).finally(() => {

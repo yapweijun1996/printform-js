@@ -63,4 +63,21 @@ describe('web font readiness before pagination', () => {
     expect(await api.formatAll()).toEqual({ formattedCount: 1, failedCount: 0 });
     expect(warn).not.toHaveBeenCalled();
   });
+
+  it('warns when a call made while a format is pending carries overrides that cannot apply', async () => {
+    let release;
+    setFonts(new Promise((resolve) => { release = resolve; }));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    addForm('SHARED-PROMISE-INVOICE');
+    const first = api.formatAll();
+    const second = api.formatAll();
+    expect(warn).not.toHaveBeenCalled();
+    const third = api.formatAll({ debug: true });
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('overrides are ignored'));
+    expect(second).toBe(first);
+    expect(third).toBe(first);
+    release();
+    expect(await first).toEqual({ formattedCount: 1, failedCount: 0 });
+  });
 });
