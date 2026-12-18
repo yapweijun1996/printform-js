@@ -1,5 +1,8 @@
+import { languages } from "./i18n.js";
+
+// Every design title and style must carry a non-empty string for each supported language, so a gap fails loudly here.
 function validEntry(entry) {
-  const localized = (value) => value && typeof value.en === "string" && typeof value.zh === "string";
+  const localized = (value) => value && languages.every(({ code }) => typeof value[code] === "string" && value[code].trim() !== "");
   return entry && typeof entry.id === "string" && /^PF-\d{3}$/.test(entry.no)
     && localized(entry.title) && localized(entry.style)
     && typeof entry.type === "string" && typeof entry.paper === "string"

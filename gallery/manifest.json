@@ -4,11 +4,19 @@
     "no": "PF-001",
     "style": {
       "en": "Blue",
-      "zh": "蓝色"
+      "zh": "蓝色",
+      "ms": "Biru",
+      "ja": "ブルー",
+      "ko": "블루",
+      "vi": "Xanh dương"
     },
     "title": {
       "en": "Northstar Sales Invoice",
-      "zh": "北辰销售发票"
+      "zh": "北辰销售发票",
+      "ms": "Invois Jualan Northstar",
+      "ja": "Northstar 販売請求書",
+      "ko": "Northstar 판매 청구서",
+      "vi": "Hóa đơn bán hàng Northstar"
     },
     "type": "Invoice",
     "paper": "A4",
@@ -28,11 +36,19 @@
     "no": "PF-002",
     "style": {
       "en": "Red",
-      "zh": "红色"
+      "zh": "红色",
+      "ms": "Merah",
+      "ja": "レッド",
+      "ko": "레드",
+      "vi": "Đỏ"
     },
     "title": {
       "en": "Redwood Purchase Order",
-      "zh": "红木采购订单"
+      "zh": "红木采购订单",
+      "ms": "Pesanan Belian Redwood",
+      "ja": "Redwood 発注書",
+      "ko": "Redwood 발주서",
+      "vi": "Đơn mua hàng Redwood"
     },
     "type": "Purchase Order",
     "paper": "LETTER",
@@ -52,11 +68,19 @@
     "no": "PF-003",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Fieldway Delivery Note",
-      "zh": "田野配送单"
+      "zh": "田野配送单",
+      "ms": "Nota Penghantaran Fieldway",
+      "ja": "Fieldway 納品書",
+      "ko": "Fieldway 납품서",
+      "vi": "Phiếu giao hàng Fieldway"
     },
     "type": "Delivery Note",
     "paper": "A5",
@@ -76,11 +100,19 @@
     "no": "PF-004",
     "style": {
       "en": "Blue",
-      "zh": "蓝色"
+      "zh": "蓝色",
+      "ms": "Biru",
+      "ja": "ブルー",
+      "ko": "블루",
+      "vi": "Xanh dương"
     },
     "title": {
       "en": "Studio Quotation + Terms",
-      "zh": "工作室报价单与条款"
+      "zh": "工作室报价单与条款",
+      "ms": "Sebut Harga Studio + Terma",
+      "ja": "スタジオ見積書＋取引条件",
+      "ko": "스튜디오 견적서 + 약관",
+      "vi": "Báo giá Studio + Điều khoản"
     },
     "type": "Quotation",
     "paper": "A4",
@@ -100,11 +132,19 @@
     "no": "PF-005",
     "style": {
       "en": "Orange",
-      "zh": "橙色"
+      "zh": "橙色",
+      "ms": "Oren",
+      "ja": "オレンジ",
+      "ko": "오렌지",
+      "vi": "Cam"
     },
     "title": {
       "en": "Cedar Packing List",
-      "zh": "雪松装箱单"
+      "zh": "雪松装箱单",
+      "ms": "Senarai Pembungkusan Cedar",
+      "ja": "Cedar 梱包明細書",
+      "ko": "Cedar 포장 명세서",
+      "vi": "Phiếu đóng gói Cedar"
     },
     "type": "Packing List",
     "paper": "LETTER",
@@ -124,11 +164,19 @@
     "no": "PF-006",
     "style": {
       "en": "Monochrome",
-      "zh": "黑白单色"
+      "zh": "黑白单色",
+      "ms": "Monokrom",
+      "ja": "モノクロ",
+      "ko": "모노크롬",
+      "vi": "Đơn sắc"
     },
     "title": {
       "en": "Mono Credit Receipt",
-      "zh": "黑白退款收据"
+      "zh": "黑白退款收据",
+      "ms": "Resit Kredit Mono",
+      "ja": "Mono クレジット領収書",
+      "ko": "Mono 크레디트 영수증",
+      "vi": "Biên nhận ghi có Mono"
     },
     "type": "Credit Note",
     "paper": "A5",
@@ -149,11 +197,19 @@
     "no": "PF-007",
     "style": {
       "en": "Violet",
-      "zh": "紫罗兰"
+      "zh": "紫罗兰",
+      "ms": "Ungu",
+      "ja": "バイオレット",
+      "ko": "바이올렛",
+      "vi": "Tím"
     },
     "title": {
       "en": "Violet Pro Invoice",
-      "zh": "紫罗兰专业发票"
+      "zh": "紫罗兰专业发票",
+      "ms": "Invois Violet Pro",
+      "ja": "Violet Pro 請求書",
+      "ko": "Violet Pro 청구서",
+      "vi": "Hóa đơn Violet Pro"
     },
     "type": "Invoice",
     "paper": "A4",
@@ -173,11 +229,19 @@
     "no": "PF-008",
     "style": {
       "en": "Green",
-      "zh": "绿色"
+      "zh": "绿色",
+      "ms": "Hijau",
+      "ja": "グリーン",
+      "ko": "그린",
+      "vi": "Xanh lá"
     },
     "title": {
       "en": "Field Notes Expense Report",
-      "zh": "田野员工报销单"
+      "zh": "田野员工报销单",
+      "ms": "Laporan Perbelanjaan Field Notes",
+      "ja": "Field Notes 経費精算書",
+      "ko": "Field Notes 경비 정산서",
+      "vi": "Báo cáo chi phí Field Notes"
     },
     "type": "Expense Report",
     "paper": "LETTER",
@@ -197,11 +261,19 @@
     "no": "PF-009",
     "style": {
       "en": "Amber gold",
-      "zh": "琥珀金"
+      "zh": "琥珀金",
+      "ms": "Emas ambar",
+      "ja": "アンバーゴールド",
+      "ko": "앰버 골드",
+      "vi": "Vàng hổ phách"
     },
     "title": {
       "en": "Ledger House Account Statement",
-      "zh": "账簿屋账户对账单"
+      "zh": "账簿屋账户对账单",
+      "ms": "Penyata Akaun Ledger House",
+      "ja": "Ledger House 勘定明細書",
+      "ko": "Ledger House 계정 거래 내역서",
+      "vi": "Sao kê tài khoản Ledger House"
     },
     "type": "Statement",
     "paper": "A4",
@@ -221,11 +293,19 @@
     "no": "PF-010",
     "style": {
       "en": "Orange",
-      "zh": "橙色"
+      "zh": "橙色",
+      "ms": "Oren",
+      "ja": "オレンジ",
+      "ko": "오렌지",
+      "vi": "Cam"
     },
     "title": {
       "en": "Cinder Service Work Order",
-      "zh": "烬火维修工作单"
+      "zh": "烬火维修工作单",
+      "ms": "Perintah Kerja Servis Cinder",
+      "ja": "Cinder サービス作業指示書",
+      "ko": "Cinder 서비스 작업 지시서",
+      "vi": "Lệnh công việc bảo trì Cinder"
     },
     "type": "Work Order",
     "paper": "A5",
@@ -245,11 +325,19 @@
     "no": "PF-011",
     "style": {
       "en": "Navy blue",
-      "zh": "海军蓝"
+      "zh": "海军蓝",
+      "ms": "Biru tua",
+      "ja": "ネイビーブルー",
+      "ko": "네이비 블루",
+      "vi": "Xanh navy"
     },
     "title": {
       "en": "Blue Peak Weekly Timesheet",
-      "zh": "蓝峰每周工时表"
+      "zh": "蓝峰每周工时表",
+      "ms": "Kad Waktu Mingguan Blue Peak",
+      "ja": "Blue Peak 週間勤務表",
+      "ko": "Blue Peak 주간 근무 시간표",
+      "vi": "Bảng chấm công tuần Blue Peak"
     },
     "type": "Timesheet",
     "paper": "LETTER",
@@ -269,11 +357,19 @@
     "no": "PF-012",
     "style": {
       "en": "Red",
-      "zh": "红色"
+      "zh": "红色",
+      "ms": "Merah",
+      "ja": "レッド",
+      "ko": "레드",
+      "vi": "Đỏ"
     },
     "title": {
       "en": "Rosewood Custom Order Form",
-      "zh": "玫瑰木定制订单"
+      "zh": "玫瑰木定制订单",
+      "ms": "Borang Pesanan Tersuai Rosewood",
+      "ja": "Rosewood カスタム注文書",
+      "ko": "Rosewood 맞춤 주문서",
+      "vi": "Phiếu đặt hàng theo yêu cầu Rosewood"
     },
     "type": "Order Form",
     "paper": "A4",
@@ -293,11 +389,19 @@
     "no": "PF-013",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Request for Quotation",
-      "zh": "采购询价单"
+      "zh": "采购询价单",
+      "ms": "Permintaan Sebut Harga",
+      "ja": "見積依頼書",
+      "ko": "견적 요청서",
+      "vi": "Yêu cầu báo giá"
     },
     "type": "RFQ",
     "paper": "A4",
@@ -317,11 +421,19 @@
     "no": "PF-014",
     "style": {
       "en": "Olive green",
-      "zh": "橄榄绿"
+      "zh": "橄榄绿",
+      "ms": "Hijau zaitun",
+      "ja": "オリーブグリーン",
+      "ko": "올리브 그린",
+      "vi": "Xanh ô liu"
     },
     "title": {
       "en": "Goods Receipt Note",
-      "zh": "采购收货单"
+      "zh": "采购收货单",
+      "ms": "Resit Penerimaan Barang",
+      "ja": "入荷伝票",
+      "ko": "입고 확인서",
+      "vi": "Phiếu nhập hàng"
     },
     "type": "Goods Receipt",
     "paper": "A4",
@@ -341,11 +453,19 @@
     "no": "PF-015",
     "style": {
       "en": "Brown",
-      "zh": "棕色"
+      "zh": "棕色",
+      "ms": "Coklat",
+      "ja": "ブラウン",
+      "ko": "브라운",
+      "vi": "Nâu"
     },
     "title": {
       "en": "Supplier Invoice",
-      "zh": "供应商发票"
+      "zh": "供应商发票",
+      "ms": "Invois Pembekal",
+      "ja": "仕入先請求書",
+      "ko": "공급업체 청구서",
+      "vi": "Hóa đơn nhà cung cấp"
     },
     "type": "Supplier Invoice",
     "paper": "LETTER",
@@ -365,11 +485,19 @@
     "no": "PF-016",
     "style": {
       "en": "Mauve",
-      "zh": "淡紫红"
+      "zh": "淡紫红",
+      "ms": "Ungu kemerahan",
+      "ja": "モーブ",
+      "ko": "모브",
+      "vi": "Tím hồng nhạt"
     },
     "title": {
       "en": "Purchase Return Note",
-      "zh": "采购退货单"
+      "zh": "采购退货单",
+      "ms": "Nota Pemulangan Pembelian",
+      "ja": "仕入返品伝票",
+      "ko": "구매 반품서",
+      "vi": "Phiếu trả hàng mua"
     },
     "type": "Purchase Return",
     "paper": "A4",
@@ -389,11 +517,19 @@
     "no": "PF-017",
     "style": {
       "en": "Slate grey",
-      "zh": "石板灰"
+      "zh": "石板灰",
+      "ms": "Kelabu batu tulis",
+      "ja": "スレートグレー",
+      "ko": "슬레이트 그레이",
+      "vi": "Xám đá phiến"
     },
     "title": {
       "en": "Vendor Statement",
-      "zh": "供应商往来对账单"
+      "zh": "供应商往来对账单",
+      "ms": "Penyata Vendor",
+      "ja": "仕入先残高明細書",
+      "ko": "공급업체 거래 내역서",
+      "vi": "Sao kê nhà cung cấp"
     },
     "type": "Vendor Statement",
     "paper": "LETTER",
@@ -413,11 +549,19 @@
     "no": "PF-018",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Sales Order",
-      "zh": "销售订单"
+      "zh": "销售订单",
+      "ms": "Pesanan Jualan",
+      "ja": "受注書",
+      "ko": "판매 주문서",
+      "vi": "Đơn bán hàng"
     },
     "type": "Sales Order",
     "paper": "A4",
@@ -437,11 +581,19 @@
     "no": "PF-019",
     "style": {
       "en": "Lavender",
-      "zh": "薰衣草紫"
+      "zh": "薰衣草紫",
+      "ms": "Ungu lavender",
+      "ja": "ラベンダー",
+      "ko": "라벤더",
+      "vi": "Tím oải hương"
     },
     "title": {
       "en": "Proforma Invoice",
-      "zh": "形式发票"
+      "zh": "形式发票",
+      "ms": "Invois Proforma",
+      "ja": "プロフォーマインボイス",
+      "ko": "프로포마 송장",
+      "vi": "Hóa đơn chiếu lệ"
     },
     "type": "Proforma",
     "paper": "A4",
@@ -461,11 +613,19 @@
     "no": "PF-020",
     "style": {
       "en": "Rose",
-      "zh": "玫瑰色"
+      "zh": "玫瑰色",
+      "ms": "Mawar",
+      "ja": "ローズ",
+      "ko": "로즈",
+      "vi": "Hồng"
     },
     "title": {
       "en": "Order Confirmation",
-      "zh": "订单确认单"
+      "zh": "订单确认单",
+      "ms": "Pengesahan Pesanan",
+      "ja": "注文確認書",
+      "ko": "주문 확인서",
+      "vi": "Xác nhận đơn hàng"
     },
     "type": "Confirmation",
     "paper": "A5",
@@ -485,11 +645,19 @@
     "no": "PF-021",
     "style": {
       "en": "Orange",
-      "zh": "橙色"
+      "zh": "橙色",
+      "ms": "Oren",
+      "ja": "オレンジ",
+      "ko": "오렌지",
+      "vi": "Cam"
     },
     "title": {
       "en": "Sales Return Authorization",
-      "zh": "销售退货授权单"
+      "zh": "销售退货授权单",
+      "ms": "Kebenaran Pemulangan Jualan",
+      "ja": "販売返品承認書",
+      "ko": "판매 반품 승인서",
+      "vi": "Phê duyệt trả hàng bán"
     },
     "type": "RMA",
     "paper": "A4",
@@ -509,11 +677,19 @@
     "no": "PF-022",
     "style": {
       "en": "Olive gold",
-      "zh": "橄榄金"
+      "zh": "橄榄金",
+      "ms": "Emas zaitun",
+      "ja": "オリーブゴールド",
+      "ko": "올리브 골드",
+      "vi": "Vàng ô liu"
     },
     "title": {
       "en": "Commission Statement",
-      "zh": "销售佣金结算单"
+      "zh": "销售佣金结算单",
+      "ms": "Penyata Komisen Jualan",
+      "ja": "販売コミッション明細書",
+      "ko": "판매 수수료 정산서",
+      "vi": "Bảng kê hoa hồng bán hàng"
     },
     "type": "Commission",
     "paper": "LETTER",
@@ -533,11 +709,19 @@
     "no": "PF-023",
     "style": {
       "en": "Blue grey",
-      "zh": "蓝灰色"
+      "zh": "蓝灰色",
+      "ms": "Biru kelabu",
+      "ja": "ブルーグレー",
+      "ko": "블루 그레이",
+      "vi": "Xám xanh"
     },
     "title": {
       "en": "Stock Master List",
-      "zh": "库存商品主清单"
+      "zh": "库存商品主清单",
+      "ms": "Senarai Induk Stok",
+      "ja": "在庫マスター一覧",
+      "ko": "재고 마스터 목록",
+      "vi": "Danh mục tồn kho chính"
     },
     "type": "Stock List",
     "paper": "A4",
@@ -557,11 +741,19 @@
     "no": "PF-024",
     "style": {
       "en": "Brown",
-      "zh": "棕色"
+      "zh": "棕色",
+      "ms": "Coklat",
+      "ja": "ブラウン",
+      "ko": "브라운",
+      "vi": "Nâu"
     },
     "title": {
       "en": "Stock Take Sheet",
-      "zh": "库存盘点表"
+      "zh": "库存盘点表",
+      "ms": "Helaian Pengambilan Stok",
+      "ja": "棚卸表",
+      "ko": "재고 실사표",
+      "vi": "Phiếu kiểm kê kho"
     },
     "type": "Stock Count",
     "paper": "A4",
@@ -581,11 +773,19 @@
     "no": "PF-025",
     "style": {
       "en": "Olive green",
-      "zh": "橄榄绿"
+      "zh": "橄榄绿",
+      "ms": "Hijau zaitun",
+      "ja": "オリーブグリーン",
+      "ko": "올리브 그린",
+      "vi": "Xanh ô liu"
     },
     "title": {
       "en": "Stock Transfer Note",
-      "zh": "库存调拨单"
+      "zh": "库存调拨单",
+      "ms": "Nota Pindahan Stok",
+      "ja": "在庫移動伝票",
+      "ko": "재고 이동서",
+      "vi": "Phiếu chuyển kho"
     },
     "type": "Stock Transfer",
     "paper": "A4",
@@ -605,11 +805,19 @@
     "no": "PF-026",
     "style": {
       "en": "Mauve",
-      "zh": "淡紫红"
+      "zh": "淡紫红",
+      "ms": "Ungu kemerahan",
+      "ja": "モーブ",
+      "ko": "모브",
+      "vi": "Tím hồng nhạt"
     },
     "title": {
       "en": "Stock Adjustment Note",
-      "zh": "库存调整单"
+      "zh": "库存调整单",
+      "ms": "Nota Pelarasan Stok",
+      "ja": "在庫調整伝票",
+      "ko": "재고 조정서",
+      "vi": "Phiếu điều chỉnh kho"
     },
     "type": "Adjustment",
     "paper": "A4",
@@ -629,11 +837,19 @@
     "no": "PF-027",
     "style": {
       "en": "Amber",
-      "zh": "琥珀色"
+      "zh": "琥珀色",
+      "ms": "Ambar",
+      "ja": "アンバー",
+      "ko": "앰버",
+      "vi": "Hổ phách"
     },
     "title": {
       "en": "Low-Stock Reorder Report",
-      "zh": "低库存补货清单"
+      "zh": "低库存补货清单",
+      "ms": "Laporan Pesanan Semula Stok Rendah",
+      "ja": "低在庫再発注レポート",
+      "ko": "저재고 재주문 보고서",
+      "vi": "Báo cáo đặt lại hàng tồn thấp"
     },
     "type": "Reorder Report",
     "paper": "LETTER",
@@ -653,11 +869,19 @@
     "no": "PF-028",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Bin Location Label Sheet",
-      "zh": "仓库库位标签页"
+      "zh": "仓库库位标签页",
+      "ms": "Helaian Label Lokasi Bin",
+      "ja": "棚ロケーションラベル用紙",
+      "ko": "보관 위치 라벨 시트",
+      "vi": "Tờ nhãn vị trí kệ"
     },
     "type": "Bin Labels",
     "paper": "A4",
@@ -677,11 +901,19 @@
     "no": "PF-029",
     "style": {
       "en": "Lavender",
-      "zh": "薰衣草紫"
+      "zh": "薰衣草紫",
+      "ms": "Ungu lavender",
+      "ja": "ラベンダー",
+      "ko": "라벤더",
+      "vi": "Tím oải hương"
     },
     "title": {
       "en": "Batch and Serial Register",
-      "zh": "批次与序列号登记表"
+      "zh": "批次与序列号登记表",
+      "ms": "Daftar Kelompok dan Siri",
+      "ja": "ロット・シリアル台帳",
+      "ko": "로트 및 시리얼 대장",
+      "vi": "Sổ đăng ký lô và số sê-ri"
     },
     "type": "Traceability",
     "paper": "A4",
@@ -701,11 +933,19 @@
     "no": "PF-030",
     "style": {
       "en": "Terracotta",
-      "zh": "陶土色"
+      "zh": "陶土色",
+      "ms": "Terakota",
+      "ja": "テラコッタ",
+      "ko": "테라코타",
+      "vi": "Đất nung"
     },
     "title": {
       "en": "Cash Receipt",
-      "zh": "现金收款单"
+      "zh": "现金收款单",
+      "ms": "Resit Tunai",
+      "ja": "現金領収書",
+      "ko": "현금 영수증",
+      "vi": "Phiếu thu tiền mặt"
     },
     "type": "Cash Receipt",
     "paper": "A5",
@@ -725,11 +965,19 @@
     "no": "PF-031",
     "style": {
       "en": "Olive green",
-      "zh": "橄榄绿"
+      "zh": "橄榄绿",
+      "ms": "Hijau zaitun",
+      "ja": "オリーブグリーン",
+      "ko": "올리브 그린",
+      "vi": "Xanh ô liu"
     },
     "title": {
       "en": "Payment Voucher",
-      "zh": "付款凭单"
+      "zh": "付款凭单",
+      "ms": "Baucar Bayaran",
+      "ja": "支払伝票",
+      "ko": "지급 전표",
+      "vi": "Phiếu chi"
     },
     "type": "Payment Voucher",
     "paper": "A4",
@@ -749,11 +997,19 @@
     "no": "PF-032",
     "style": {
       "en": "Slate grey",
-      "zh": "石板灰"
+      "zh": "石板灰",
+      "ms": "Kelabu batu tulis",
+      "ja": "スレートグレー",
+      "ko": "슬레이트 그레이",
+      "vi": "Xám đá phiến"
     },
     "title": {
       "en": "Official Receipt",
-      "zh": "正式收据"
+      "zh": "正式收据",
+      "ms": "Resit Rasmi",
+      "ja": "正式領収書",
+      "ko": "공식 영수증",
+      "vi": "Biên lai chính thức"
     },
     "type": "Official Receipt",
     "paper": "A5",
@@ -773,11 +1029,19 @@
     "no": "PF-033",
     "style": {
       "en": "Rose",
-      "zh": "玫瑰色"
+      "zh": "玫瑰色",
+      "ms": "Mawar",
+      "ja": "ローズ",
+      "ko": "로즈",
+      "vi": "Hồng"
     },
     "title": {
       "en": "Refund Slip",
-      "zh": "退款凭条"
+      "zh": "退款凭条",
+      "ms": "Slip Bayaran Balik",
+      "ja": "返金伝票",
+      "ko": "환불 전표",
+      "vi": "Phiếu hoàn tiền"
     },
     "type": "Refund",
     "paper": "A5",
@@ -797,11 +1061,19 @@
     "no": "PF-034",
     "style": {
       "en": "Sage green",
-      "zh": "鼠尾草绿"
+      "zh": "鼠尾草绿",
+      "ms": "Hijau sage",
+      "ja": "セージグリーン",
+      "ko": "세이지 그린",
+      "vi": "Xanh xô thơm"
     },
     "title": {
       "en": "POS Receipt",
-      "zh": "收银小票"
+      "zh": "收银小票",
+      "ms": "Resit POS",
+      "ja": "POSレシート",
+      "ko": "POS 영수증",
+      "vi": "Biên lai POS"
     },
     "type": "POS Receipt",
     "paper": "A5",
@@ -821,11 +1093,19 @@
     "no": "PF-035",
     "style": {
       "en": "Mauve",
-      "zh": "淡紫红"
+      "zh": "淡紫红",
+      "ms": "Ungu kemerahan",
+      "ja": "モーブ",
+      "ko": "모브",
+      "vi": "Tím hồng nhạt"
     },
     "title": {
       "en": "Gift Receipt",
-      "zh": "礼品收据"
+      "zh": "礼品收据",
+      "ms": "Resit Hadiah",
+      "ja": "ギフトレシート",
+      "ko": "선물 영수증",
+      "vi": "Biên lai quà tặng"
     },
     "type": "Gift Receipt",
     "paper": "A5",
@@ -845,11 +1125,19 @@
     "no": "PF-036",
     "style": {
       "en": "Slate blue",
-      "zh": "石板蓝"
+      "zh": "石板蓝",
+      "ms": "Biru batu tulis",
+      "ja": "スレートブルー",
+      "ko": "슬레이트 블루",
+      "vi": "Xanh đá phiến"
     },
     "title": {
       "en": "Shift Closing Report",
-      "zh": "收银交班结算表"
+      "zh": "收银交班结算表",
+      "ms": "Laporan Penutupan Syif",
+      "ja": "シフト締めレポート",
+      "ko": "교대 마감 보고서",
+      "vi": "Báo cáo chốt ca"
     },
     "type": "Shift Closing",
     "paper": "A4",
@@ -869,11 +1157,19 @@
     "no": "PF-037",
     "style": {
       "en": "Orange",
-      "zh": "橙色"
+      "zh": "橙色",
+      "ms": "Oren",
+      "ja": "オレンジ",
+      "ko": "오렌지",
+      "vi": "Cam"
     },
     "title": {
       "en": "Retail Price List",
-      "zh": "零售商品价目表"
+      "zh": "零售商品价目表",
+      "ms": "Senarai Harga Runcit",
+      "ja": "小売価格表",
+      "ko": "소매 가격표",
+      "vi": "Bảng giá bán lẻ"
     },
     "type": "Price List",
     "paper": "LETTER",
@@ -893,11 +1189,19 @@
     "no": "PF-038",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "E-Commerce Order Summary",
-      "zh": "电商订单明细"
+      "zh": "电商订单明细",
+      "ms": "Ringkasan Pesanan E-Dagang",
+      "ja": "EC注文サマリー",
+      "ko": "전자상거래 주문 요약",
+      "vi": "Tóm tắt đơn hàng thương mại điện tử"
     },
     "type": "Order Summary",
     "paper": "A4",
@@ -917,11 +1221,19 @@
     "no": "PF-039",
     "style": {
       "en": "Khaki",
-      "zh": "卡其色"
+      "zh": "卡其色",
+      "ms": "Kaki",
+      "ja": "カーキ",
+      "ko": "카키",
+      "vi": "Kaki"
     },
     "title": {
       "en": "Shipping Label and Waybill",
-      "zh": "快递面单与运单"
+      "zh": "快递面单与运单",
+      "ms": "Label Penghantaran dan Waybill",
+      "ja": "配送ラベル・送り状",
+      "ko": "배송 라벨 및 운송장",
+      "vi": "Nhãn giao hàng và vận đơn"
     },
     "type": "Waybill",
     "paper": "A5",
@@ -941,11 +1253,19 @@
     "no": "PF-040",
     "style": {
       "en": "Ochre",
-      "zh": "赭黄色"
+      "zh": "赭黄色",
+      "ms": "Oker",
+      "ja": "オーカー",
+      "ko": "오커",
+      "vi": "Vàng đất"
     },
     "title": {
       "en": "Return Shipping Label",
-      "zh": "退货寄件标签"
+      "zh": "退货寄件标签",
+      "ms": "Label Penghantaran Pemulangan",
+      "ja": "返品用配送ラベル",
+      "ko": "반품 배송 라벨",
+      "vi": "Nhãn gửi trả hàng"
     },
     "type": "Return Label",
     "paper": "A5",
@@ -965,11 +1285,19 @@
     "no": "PF-041",
     "style": {
       "en": "Sage green",
-      "zh": "鼠尾草绿"
+      "zh": "鼠尾草绿",
+      "ms": "Hijau sage",
+      "ja": "セージグリーン",
+      "ko": "세이지 그린",
+      "vi": "Xanh xô thơm"
     },
     "title": {
       "en": "Order Pick List",
-      "zh": "订单拣货单"
+      "zh": "订单拣货单",
+      "ms": "Senarai Ambilan Pesanan",
+      "ja": "注文ピッキングリスト",
+      "ko": "주문 피킹 리스트",
+      "vi": "Phiếu lấy hàng theo đơn"
     },
     "type": "Pick List",
     "paper": "A4",
@@ -989,11 +1317,19 @@
     "no": "PF-042",
     "style": {
       "en": "Mauve",
-      "zh": "淡紫红"
+      "zh": "淡紫红",
+      "ms": "Ungu kemerahan",
+      "ja": "モーブ",
+      "ko": "모브",
+      "vi": "Tím hồng nhạt"
     },
     "title": {
       "en": "Marketplace Settlement",
-      "zh": "电商平台结算单"
+      "zh": "电商平台结算单",
+      "ms": "Penyelesaian Marketplace",
+      "ja": "マーケットプレイス精算書",
+      "ko": "마켓플레이스 정산서",
+      "vi": "Đối soát sàn thương mại điện tử"
     },
     "type": "Settlement",
     "paper": "LETTER",
@@ -1013,11 +1349,19 @@
     "no": "PF-043",
     "style": {
       "en": "Steel blue",
-      "zh": "钢蓝色"
+      "zh": "钢蓝色",
+      "ms": "Biru keluli",
+      "ja": "スチールブルー",
+      "ko": "스틸 블루",
+      "vi": "Xanh thép"
     },
     "title": {
       "en": "Customer Profile Card",
-      "zh": "客户资料卡"
+      "zh": "客户资料卡",
+      "ms": "Kad Profil Pelanggan",
+      "ja": "顧客プロフィールカード",
+      "ko": "고객 정보 카드",
+      "vi": "Thẻ hồ sơ khách hàng"
     },
     "type": "Customer Profile",
     "paper": "A5",
@@ -1037,11 +1381,19 @@
     "no": "PF-044",
     "style": {
       "en": "Rose",
-      "zh": "玫瑰色"
+      "zh": "玫瑰色",
+      "ms": "Mawar",
+      "ja": "ローズ",
+      "ko": "로즈",
+      "vi": "Hồng"
     },
     "title": {
       "en": "Lead and Opportunity Sheet",
-      "zh": "销售线索与商机跟进表"
+      "zh": "销售线索与商机跟进表",
+      "ms": "Helaian Prospek dan Peluang",
+      "ja": "見込み客・商談管理シート",
+      "ko": "리드 및 영업 기회 시트",
+      "vi": "Phiếu khách tiềm năng và cơ hội"
     },
     "type": "Opportunity",
     "paper": "A4",
@@ -1061,11 +1413,19 @@
     "no": "PF-045",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Service Ticket",
-      "zh": "客户服务工单"
+      "zh": "客户服务工单",
+      "ms": "Tiket Perkhidmatan",
+      "ja": "サービスチケット",
+      "ko": "서비스 티켓",
+      "vi": "Phiếu yêu cầu dịch vụ"
     },
     "type": "Service Ticket",
     "paper": "A4",
@@ -1085,11 +1445,19 @@
     "no": "PF-046",
     "style": {
       "en": "Olive sage",
-      "zh": "橄榄灰绿"
+      "zh": "橄榄灰绿",
+      "ms": "Zaitun sage",
+      "ja": "オリーブセージ",
+      "ko": "올리브 세이지",
+      "vi": "Xô thơm ô liu"
     },
     "title": {
       "en": "Customer Open-Item Statement",
-      "zh": "客户未结款项对账单"
+      "zh": "客户未结款项对账单",
+      "ms": "Penyata Item Belum Selesai Pelanggan",
+      "ja": "顧客未決済明細書",
+      "ko": "고객 미결제 내역서",
+      "vi": "Sao kê khoản chưa thanh toán của khách"
     },
     "type": "Customer Statement",
     "paper": "A4",
@@ -1109,11 +1477,19 @@
     "no": "PF-047",
     "style": {
       "en": "Mauve",
-      "zh": "淡紫红"
+      "zh": "淡紫红",
+      "ms": "Ungu kemerahan",
+      "ja": "モーブ",
+      "ko": "모브",
+      "vi": "Tím hồng nhạt"
     },
     "title": {
       "en": "Loyalty Points Statement",
-      "zh": "会员积分明细单"
+      "zh": "会员积分明细单",
+      "ms": "Penyata Mata Kesetiaan",
+      "ja": "ポイント利用明細書",
+      "ko": "포인트 내역서",
+      "vi": "Sao kê điểm thưởng"
     },
     "type": "Loyalty Statement",
     "paper": "LETTER",
@@ -1133,11 +1509,19 @@
     "no": "PF-048",
     "style": {
       "en": "Sage green",
-      "zh": "鼠尾草绿"
+      "zh": "鼠尾草绿",
+      "ms": "Hijau sage",
+      "ja": "セージグリーン",
+      "ko": "세이지 그린",
+      "vi": "Xanh xô thơm"
     },
     "title": {
       "en": "Business Contact List",
-      "zh": "业务联系人名录"
+      "zh": "业务联系人名录",
+      "ms": "Senarai Kenalan Perniagaan",
+      "ja": "取引先連絡先一覧",
+      "ko": "업무 연락처 목록",
+      "vi": "Danh bạ liên hệ kinh doanh"
     },
     "type": "Contact List",
     "paper": "LETTER",
@@ -1157,11 +1541,19 @@
     "no": "PF-049",
     "style": {
       "en": "Lavender",
-      "zh": "薰衣草紫"
+      "zh": "薰衣草紫",
+      "ms": "Ungu lavender",
+      "ja": "ラベンダー",
+      "ko": "라벤더",
+      "vi": "Tím oải hương"
     },
     "title": {
       "en": "Employee Payslip",
-      "zh": "员工工资单"
+      "zh": "员工工资单",
+      "ms": "Slip Gaji Pekerja",
+      "ja": "従業員給与明細書",
+      "ko": "직원 급여명세서",
+      "vi": "Phiếu lương nhân viên"
     },
     "type": "Payslip",
     "paper": "A5",
@@ -1181,11 +1573,19 @@
     "no": "PF-050",
     "style": {
       "en": "Teal",
-      "zh": "青绿色"
+      "zh": "青绿色",
+      "ms": "Hijau kebiruan",
+      "ja": "ティール",
+      "ko": "틸",
+      "vi": "Xanh mòng két"
     },
     "title": {
       "en": "Credit Note",
-      "zh": "贷项通知单"
+      "zh": "贷项通知单",
+      "ms": "Nota Kredit",
+      "ja": "貸方票",
+      "ko": "대변 전표",
+      "vi": "Phiếu ghi có"
     },
     "type": "Credit Note",
     "paper": "A4",
@@ -1205,11 +1605,19 @@
     "no": "PF-051",
     "style": {
       "en": "Orange",
-      "zh": "橙色"
+      "zh": "橙色",
+      "ms": "Oren",
+      "ja": "オレンジ",
+      "ko": "오렌지",
+      "vi": "Cam"
     },
     "title": {
       "en": "Debit Note",
-      "zh": "借项通知单"
+      "zh": "借项通知单",
+      "ms": "Nota Debit",
+      "ja": "借方票",
+      "ko": "차변 전표",
+      "vi": "Phiếu ghi nợ"
     },
     "type": "Debit Note",
     "paper": "A4",
@@ -1229,11 +1637,19 @@
     "no": "PF-052",
     "style": {
       "en": "Slate grey",
-      "zh": "石板灰"
+      "zh": "石板灰",
+      "ms": "Kelabu batu tulis",
+      "ja": "スレートグレー",
+      "ko": "슬레이트 그레이",
+      "vi": "Xám đá phiến"
     },
     "title": {
       "en": "Bank Reconciliation",
-      "zh": "银行存款余额调节表"
+      "zh": "银行存款余额调节表",
+      "ms": "Penyesuaian Bank",
+      "ja": "銀行勘定調整表",
+      "ko": "은행 계정 조정표",
+      "vi": "Đối chiếu ngân hàng"
     },
     "type": "Reconciliation",
     "paper": "A4",
@@ -1253,11 +1669,19 @@
     "no": "PF-053",
     "style": {
       "en": "Green",
-      "zh": "绿色"
+      "zh": "绿色",
+      "ms": "Hijau",
+      "ja": "グリーン",
+      "ko": "그린",
+      "vi": "Xanh lá"
     },
     "title": {
       "en": "SANYO Singapore Sales Quotation",
-      "zh": "SANYO 新加坡销售报价单"
+      "zh": "SANYO 新加坡销售报价单",
+      "ms": "Sebut Harga Jualan SANYO Singapura",
+      "ja": "SANYO シンガポール販売見積書",
+      "ko": "SANYO 싱가포르 판매 견적서",
+      "vi": "Báo giá bán hàng SANYO Singapore"
     },
     "type": "Quotation",
     "paper": "A4",
@@ -1281,11 +1705,19 @@
     "no": "PF-054",
     "style": {
       "en": "Navy Blue",
-      "zh": "深蓝色"
+      "zh": "深蓝色",
+      "ms": "Biru tua",
+      "ja": "ネイビーブルー",
+      "ko": "네이비 블루",
+      "vi": "Xanh navy"
     },
     "title": {
       "en": "SANYO Singapore Sales Quotation - Five Pages",
-      "zh": "SANYO 新加坡销售报价单 - 五页版"
+      "zh": "SANYO 新加坡销售报价单 - 五页版",
+      "ms": "Sebut Harga Jualan SANYO Singapura - Lima Halaman",
+      "ja": "SANYO シンガポール販売見積書 - 5ページ版",
+      "ko": "SANYO 싱가포르 판매 견적서 - 5페이지",
+      "vi": "Báo giá bán hàng SANYO Singapore - 5 trang"
     },
     "type": "Quotation",
     "paper": "A4",
@@ -1309,8 +1741,8 @@
   {
     "id": "corporate-insurance-proposal-agreement",
     "no": "PF-055",
-    "style": { "en": "Rose Assurance Sample", "zh": "Rose Assurance Sample" },
-    "title": { "en": "Corporate Insurance Proposal and Agreement", "zh": "企业保险方案及协议" },
+    "style": { "en": "Rose Assurance Sample", "zh": "Rose Assurance Sample", "ms": "Contoh Rose Assurance", "ja": "Rose Assurance サンプル", "ko": "Rose Assurance 샘플", "vi": "Mẫu Rose Assurance" },
+    "title": { "en": "Corporate Insurance Proposal and Agreement", "zh": "企业保险方案及协议", "ms": "Cadangan dan Perjanjian Insurans Korporat", "ja": "法人保険の提案書・契約書", "ko": "법인 보험 제안서 및 계약서", "vi": "Đề xuất và hợp đồng bảo hiểm doanh nghiệp" },
     "type": "Proposal and Agreement",
     "paper": "A4",
     "pages": 20,
@@ -1323,8 +1755,8 @@
   {
     "id": "demobank-fourpage-statement",
     "no": "PF-056",
-    "style": { "en": "DemoBank Condensed Sample", "zh": "DemoBank 窄体示例" },
-    "title": { "en": "DemoBank Fictional Four-page Statement", "zh": "DemoBank 虚构四页账单" },
+    "style": { "en": "DemoBank Condensed Sample", "zh": "DemoBank 窄体示例", "ms": "Contoh sempit DemoBank", "ja": "DemoBank 狭幅サンプル", "ko": "DemoBank 좁은 폭 샘플", "vi": "Mẫu khổ hẹp DemoBank" },
+    "title": { "en": "DemoBank Fictional Four-page Statement", "zh": "DemoBank 虚构四页账单", "ms": "Penyata Fiksyen Empat Halaman DemoBank", "ja": "DemoBank 架空の4ページ明細書", "ko": "DemoBank 가상 4페이지 명세서", "vi": "Sao kê hư cấu 4 trang DemoBank" },
     "type": "Bank Statement",
     "paper": "A4",
     "pages": 4,
@@ -1337,8 +1769,8 @@
   {
     "id": "demobank-bilingual-financing-placemat",
     "no": "PF-057",
-    "style": { "en": "DemoBank Teal Illustration", "zh": "DemoBank 青绿插画" },
-    "title": { "en": "DemoBank Bilingual Financing Placemat", "zh": "DemoBank 英马双语融资宣传单" },
+    "style": { "en": "DemoBank Teal Illustration", "zh": "DemoBank 青绿插画", "ms": "Ilustrasi hijau kebiruan DemoBank", "ja": "DemoBank ティールのイラスト", "ko": "DemoBank 틸 일러스트", "vi": "Minh họa xanh mòng két DemoBank" },
+    "title": { "en": "DemoBank Bilingual Financing Placemat", "zh": "DemoBank 英马双语融资宣传单", "ms": "Placemat Pembiayaan Dwibahasa DemoBank", "ja": "DemoBank バイリンガル融資案内プレースマット", "ko": "DemoBank 이중 언어 금융 플레이스매트", "vi": "Placemat tài chính song ngữ DemoBank" },
     "type": "Financing Placemat",
     "paper": "A4",
     "pages": 2,
@@ -1350,80 +1782,80 @@
   },
   {
     "id": "modern-school-invoice", "no": "PF-058",
-    "style": { "en": "Blue / shield", "zh": "蓝色 / 盾形校徽" },
-    "title": { "en": "Modern School Invoice", "zh": "蓝色现代学校发票" },
+    "style": { "en": "Blue / shield", "zh": "蓝色 / 盾形校徽", "ms": "Biru / perisai", "ja": "ブルー / シールド", "ko": "블루 / 방패", "vi": "Xanh dương / khiên" },
+    "title": { "en": "Modern School Invoice", "zh": "蓝色现代学校发票", "ms": "Invois Sekolah Moden", "ja": "モダンな学校請求書", "ko": "모던 학교 청구서", "vi": "Hóa đơn trường học hiện đại" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "education", "invoice", "blue", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/modern-school-invoice.html", "thumb": "thumbs/modern-school-invoice.png", "width": 794, "height": 1123
   },
   {
     "id": "preschool-childcare-invoice", "no": "PF-059",
-    "style": { "en": "Green / nature", "zh": "绿色 / 自然插画" },
-    "title": { "en": "Preschool & Childcare Invoice", "zh": "绿色幼儿园托育发票" },
+    "style": { "en": "Green / nature", "zh": "绿色 / 自然插画", "ms": "Hijau / alam semula jadi", "ja": "グリーン / 自然", "ko": "그린 / 자연", "vi": "Xanh lá / thiên nhiên" },
+    "title": { "en": "Preschool & Childcare Invoice", "zh": "绿色幼儿园托育发票", "ms": "Invois Prasekolah & Taska", "ja": "幼稚園・保育園請求書", "ko": "유치원·어린이집 청구서", "vi": "Hóa đơn mầm non & chăm sóc trẻ" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "preschool", "childcare", "green", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/preschool-childcare-invoice.html", "thumb": "thumbs/preschool-childcare-invoice.png", "width": 794, "height": 1123
   },
   {
     "id": "school-fee-statement", "no": "PF-060",
-    "style": { "en": "Monochrome / formal", "zh": "黑白 / 正式账单" },
-    "title": { "en": "School Fee Statement", "zh": "黑白学校费用账单" },
+    "style": { "en": "Monochrome / formal", "zh": "黑白 / 正式账单", "ms": "Monokrom / rasmi", "ja": "モノクロ / フォーマル", "ko": "모노크롬 / 공식", "vi": "Đơn sắc / trang trọng" },
+    "title": { "en": "School Fee Statement", "zh": "黑白学校费用账单", "ms": "Penyata Yuran Sekolah", "ja": "学費明細書", "ko": "학비 명세서", "vi": "Bảng kê học phí" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "fees", "statement", "monochrome", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/school-fee-statement.html", "thumb": "thumbs/school-fee-statement.png", "width": 794, "height": 1123
   },
   {
     "id": "tuition-enrichment-invoice", "no": "PF-061",
-    "style": { "en": "Coral / open book", "zh": "珊瑚色 / 书本标志" },
-    "title": { "en": "Tuition & Enrichment Invoice", "zh": "珊瑚色学费与拓展课程发票" },
+    "style": { "en": "Coral / open book", "zh": "珊瑚色 / 书本标志", "ms": "Karang / buku terbuka", "ja": "コーラル / 開いた本", "ko": "코랄 / 펼친 책", "vi": "San hô / sách mở" },
+    "title": { "en": "Tuition & Enrichment Invoice", "zh": "珊瑚色学费与拓展课程发票", "ms": "Invois Yuran & Pengayaan", "ja": "授業料・特別講座請求書", "ko": "수강료 및 특강 청구서", "vi": "Hóa đơn học phí & lớp bổ trợ" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "tuition", "enrichment", "coral", "sessions", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/tuition-enrichment-invoice.html", "thumb": "thumbs/tuition-enrichment-invoice.png", "width": 794, "height": 1123
   },
   {
     "id": "premium-international-school-invoice", "no": "PF-062",
-    "style": { "en": "Navy / gold", "zh": "海军蓝 / 金色" },
-    "title": { "en": "Premium International School Invoice", "zh": "海军蓝金色国际学校发票" },
+    "style": { "en": "Navy / gold", "zh": "海军蓝 / 金色", "ms": "Biru tua / emas", "ja": "ネイビー / ゴールド", "ko": "네이비 / 골드", "vi": "Xanh navy / vàng kim" },
+    "title": { "en": "Premium International School Invoice", "zh": "海军蓝金色国际学校发票", "ms": "Invois Sekolah Antarabangsa Premium", "ja": "プレミアムインターナショナルスクール請求書", "ko": "프리미엄 국제학교 청구서", "vi": "Hóa đơn trường quốc tế cao cấp" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "international", "premium", "navy", "gold", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/premium-international-school-invoice.html", "thumb": "thumbs/premium-international-school-invoice.png", "width": 794, "height": 1123
   },
   {
     "id": "bilingual-academy-invoice", "no": "PF-063",
-    "style": { "en": "Plum / rose", "zh": "梅紫 / 玫瑰色" },
-    "title": { "en": "Bilingual Academy Invoice", "zh": "梅紫色中英双语学校发票" },
+    "style": { "en": "Plum / rose", "zh": "梅紫 / 玫瑰色", "ms": "Plum / mawar", "ja": "プラム / ローズ", "ko": "플럼 / 로즈", "vi": "Tím mận / hồng" },
+    "title": { "en": "Bilingual Academy Invoice", "zh": "梅紫色中英双语学校发票", "ms": "Invois Akademi Dwibahasa", "ja": "バイリンガルアカデミー請求書", "ko": "이중 언어 아카데미 청구서", "vi": "Hóa đơn học viện song ngữ" },
     "type": "Invoice", "paper": "A4", "pages": 1,
     "tags": ["sales", "school", "bilingual", "Chinese", "English", "中英双语", "plum", "rose", "A5", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/bilingual-academy-invoice.html", "thumb": "thumbs/bilingual-academy-invoice.png", "width": 794, "height": 1123
   },
   {
     "id": "meridian-enterprise-purchase-order", "no": "PF-064",
-    "style": { "en": "Blue / gray", "zh": "蓝色 / 灰色" },
-    "title": { "en": "Meridian Enterprise Purchase Order", "zh": "Meridian 企业采购订单" },
+    "style": { "en": "Blue / gray", "zh": "蓝色 / 灰色", "ms": "Biru / kelabu", "ja": "ブルー / グレー", "ko": "블루 / 그레이", "vi": "Xanh dương / xám" },
+    "title": { "en": "Meridian Enterprise Purchase Order", "zh": "Meridian 企业采购订单", "ms": "Pesanan Belian Korporat Meridian", "ja": "Meridian エンタープライズ発注書", "ko": "Meridian 엔터프라이즈 발주서", "vi": "Đơn mua hàng doanh nghiệp Meridian" },
     "type": "Purchase Order", "paper": "A4", "pages": 2,
     "tags": ["purchasing", "enterprise", "editable", "JSON", "barcode", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/meridian-enterprise-purchase-order.html", "thumb": "thumbs/meridian-enterprise-purchase-order.png", "width": 794, "height": 1123
   },
   {
     "id": "aster-three-way-match-review-pack", "no": "PF-065",
-    "style": { "en": "Midnight / copper", "zh": "午夜蓝 / 铜色" },
-    "title": { "en": "Aster Three-Way Match Review Pack", "zh": "Aster 三单匹配复核资料包" },
+    "style": { "en": "Midnight / copper", "zh": "午夜蓝 / 铜色", "ms": "Tengah malam / tembaga", "ja": "ミッドナイト / カッパー", "ko": "미드나잇 / 코퍼", "vi": "Xanh đêm / đồng" },
+    "title": { "en": "Aster Three-Way Match Review Pack", "zh": "Aster 三单匹配复核资料包", "ms": "Pek Semakan Padanan Tiga Hala Aster", "ja": "Aster 三者照合レビュー資料", "ko": "Aster 3-Way 매칭 검토 자료집", "vi": "Bộ hồ sơ rà soát đối chiếu ba bên Aster" },
     "type": "Procurement Review", "paper": "A4", "pages": 8,
     "tags": ["purchasing", "reconciliation", "landscape", "integer-cents", "bilingual", "editable", "JSON", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/aster-three-way-match-review-pack.html", "thumb": "thumbs/aster-three-way-match-review-pack.png", "width": 1123, "height": 794
   },
   {
     "id": "atlas-landed-cost-dossier", "no": "PF-066",
-    "style": { "en": "Ocean teal / sand", "zh": "海洋青 / 沙色" },
-    "title": { "en": "Atlas Landed Cost Dossier", "zh": "Atlas 到岸成本资料册" },
+    "style": { "en": "Ocean teal / sand", "zh": "海洋青 / 沙色", "ms": "Hijau kebiruan laut / pasir", "ja": "オーシャンティール / サンド", "ko": "오션 틸 / 샌드", "vi": "Xanh mòng két đại dương / cát" },
+    "title": { "en": "Atlas Landed Cost Dossier", "zh": "Atlas 到岸成本资料册", "ms": "Dosier Kos Mendarat Atlas", "ja": "Atlas 着荷原価資料集", "ko": "Atlas 도착 원가 자료집", "vi": "Hồ sơ giá thành hàng nhập Atlas" },
     "type": "Landed Cost Dossier", "paper": "A4", "pages": 10,
     "tags": ["inventory-logistics", "allocation", "landscape", "integer-cents", "bilingual", "editable", "JSON", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/atlas-landed-cost-dossier.html", "thumb": "thumbs/atlas-landed-cost-dossier.png", "width": 1123, "height": 794
   },
   {
     "id": "lumen-learning-progress-portfolio", "no": "PF-067",
-    "style": { "en": "Forest / ivory / apricot", "zh": "森林绿 / 象牙白 / 杏色" },
-    "title": { "en": "Lumen Learning Progress Portfolio", "zh": "Lumen 学习成长档案" },
+    "style": { "en": "Forest / ivory / apricot", "zh": "森林绿 / 象牙白 / 杏色", "ms": "Hutan / gading / aprikot", "ja": "フォレスト / アイボリー / アプリコット", "ko": "포레스트 / 아이보리 / 살구색", "vi": "Xanh rừng / trắng ngà / mơ" },
+    "title": { "en": "Lumen Learning Progress Portfolio", "zh": "Lumen 学习成长档案", "ms": "Portfolio Kemajuan Pembelajaran Lumen", "ja": "Lumen 学習進捗ポートフォリオ", "ko": "Lumen 학습 성장 포트폴리오", "vi": "Hồ sơ tiến bộ học tập Lumen" },
     "type": "Learning Portfolio", "paper": "A4", "pages": 9,
     "tags": ["education", "learning", "portfolio", "teacher-authored", "counts-not-scores", "bilingual", "JSON", "multi-page", "fictional", "sample", "offline"],
     "file": "designs/lumen-learning-progress-portfolio.html", "thumb": "thumbs/lumen-learning-progress-portfolio.png", "width": 794, "height": 1123
@@ -1433,11 +1865,19 @@
     "no": "PF-068",
     "style": {
       "en": "Slate / construction",
-      "zh": "石板灰 / 工程"
+      "zh": "石板灰 / 工程",
+      "ms": "Batu tulis / pembinaan",
+      "ja": "スレート / 建設",
+      "ko": "슬레이트 / 건설",
+      "vi": "Đá phiến / xây dựng"
     },
     "title": {
       "en": "Subcontractor Progress Payment Certificate",
-      "zh": "分包商工程进度付款证书"
+      "zh": "分包商工程进度付款证书",
+      "ms": "Perakuan Bayaran Kemajuan Subkontraktor",
+      "ja": "下請業者向け出来高支払証明書",
+      "ko": "하도급업체 기성 대금 지급 확인서",
+      "vi": "Chứng nhận thanh toán tiến độ nhà thầu phụ"
     },
     "type": "Payment Certificate",
     "paper": "A4",

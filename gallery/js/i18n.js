@@ -5,7 +5,7 @@ import ja from "./locales/ja.js";
 import ko from "./locales/ko.js";
 import vi from "./locales/vi.js";
 
-// One locale file per language under ./locales; English is the fallback for any missing key or design field.
+// One locale file per language under ./locales; English is the fallback for any missing UI key.
 export const translations = { en, zh, ms, ja, ko, vi };
 // `lang` is the BCP 47 tag written to <html lang>; `name` is shown in the language menu in its own language.
 export const languages = [
@@ -21,7 +21,7 @@ let language = "en";
 export function currentLanguage() { return language; }
 export function normalizeLanguage(value) { return translations[value] ? value : "en"; }
 export function text(key) { return translations[language][key] ?? translations.en[key]; }
-// Per-design data (title, style) only carries en/zh in manifest.json; other languages fall back to English.
+// Per-design data (title, style) carries all six languages in manifest.json (the loader enforces it); English is only a last-resort fallback.
 export function localized(value) { return value?.[language] || value?.en; }
 
 export function setLanguage(next) {

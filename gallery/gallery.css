@@ -1,5 +1,7 @@
 /* Gallery index layout. Every colour comes from a token in themes.css. Order: header, masthead, toolbar, cards, then overlays. */
 * { box-sizing: border-box; }
+/* Korean separates words with spaces: keep a word whole on a line (overflow-wrap rules below still stop overflow). */
+html[lang="ko"] { word-break: keep-all; }
 :root {
   --gallery-control-min-size: 44px; --gallery-input-font-size: 16px; --gallery-icon-size: 20px; --gallery-icon-radius: 8px;
   --page-max: 1680px; --gutter: clamp(16px, 3.2vw, 48px);

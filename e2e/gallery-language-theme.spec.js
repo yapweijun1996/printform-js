@@ -43,12 +43,12 @@ test.describe("language menu", () => {
       expect(clipped).toEqual([]);
     });
   }
-  test("viewer chrome follows the language and falls back to English design titles", async ({ page }) => {
+  test("viewer chrome and design titles follow the language", async ({ page }) => {
     await open(page);
     await page.locator("#language-select").selectOption("ja");
     await page.locator("#search").fill("PF-064");
     await expect(page.locator(".gallery-card")).toHaveCount(1);
-    await expect(page.locator(".gallery-card h2")).toHaveText("Meridian Enterprise Purchase Order");
+    await expect(page.locator(".gallery-card h2")).toHaveText("Meridian エンタープライズ発注書");
     await page.locator(".gallery-card").click();
     await expect(page.locator("[data-close]")).toHaveAccessibleName(translations.ja.close);
     await expect(page.locator("[data-print]")).toContainText(translations.ja.printDesign);

@@ -7,7 +7,8 @@ export function filterDesigns(designs, { category = "all", type = "all", paper =
     if (type !== "all" && design.type !== type) return false;
     if (paper !== "all" && design.paper !== paper) return false;
     if (!needle) return true;
-    const searchable = [design.no, design.id, design.title.en, design.title.zh, design.style?.en, design.style?.zh, design.type, design.paper, ...design.tags].join(" ").toLocaleLowerCase();
+    // Titles and styles of every language are searchable, so a design can be found in any of them.
+    const searchable = [design.no, design.id, ...Object.values(design.title), ...Object.values(design.style ?? {}), design.type, design.paper, ...design.tags].join(" ").toLocaleLowerCase();
     return searchable.includes(needle);
   });
 }
