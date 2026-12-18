@@ -4,5 +4,1181 @@
   "release": "97a7d92ea74b137c7a8cb5bd49fb1eab5cf07751",
   "packageHash": "c9bb6a17f55ac76b7fe8bf0d049eae795c336053543d7f0d0723a5ee2cf698b9"
  },
- "dispositions": []
+ "dispositions": [
+  {
+   "entries": {
+    "printform.agent.get_capabilities": "9ca697f1e5ac481c981700c83122f0faacf31e34aa1c0e7db6aa86300caa1d1c"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.read_skill": "1601b21056a0b6c1bd9fd7155872a0f0540dedb0c5b17ed4168b1767affce40a"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.get_context": "95d7f820571ec1b8bc500f632edb75795105c60de8e1215d0d1483ed9002a1c9"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.apply_operations": "d868d15c4eef4fd2f787b21658c2a8672ed3e2cdec9aebdb4c502e47a8aa68c1"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-column-width-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-column-width-parity.spec.js",
+     "e2e/studio-v3-element-style-parity.spec.js",
+     "e2e/studio-v3-global-style-parity.spec.js",
+     "e2e/studio-v3-heading-text-parity.spec.js",
+     "e2e/studio-v3-logo-reference-parity.spec.js",
+     "e2e/studio-v3-native-preview.js",
+     "e2e/studio-v3-page-geometry-parity.spec.js",
+     "e2e/studio-v3-row-fill-parity.spec.js",
+     "e2e/studio-v3-section-order-parity.spec.js",
+     "e2e/studio-v3-section-properties-parity.spec.js",
+     "e2e/studio-v3-table-style.spec.js",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-column-width-parity.test.js",
+     "tests/studio-v3-element-style-parity.test.js",
+     "tests/studio-v3-global-style-parity.test.js",
+     "tests/studio-v3-heading-text-parity.test.js",
+     "tests/studio-v3-logo-reference-parity.test.js",
+     "tests/studio-v3-page-geometry-parity.test.js",
+     "tests/studio-v3-row-fill-parity.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-section-order-parity.test.js",
+     "tests/studio-v3-section-properties-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.inspect_draft": "2856444da1a5e8523c27af4fcccbf495ac877ddc1f18ef84444039495f9161a5"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-observation-receipt.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-observation-receipt.spec.js",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-observation-records.test.js",
+     "tests/studio-v3-observation-tools.test.js",
+     "tests/studio-v3-observation-wire.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.observe_context": "bb4e638eb1aeef1ee895de6ce0d9a7cf728be1bcb0a48a4267f8d860e9f2c698"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-semantic-observation.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-semantic-observation.spec.js",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-observation-authorization-ui.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-semantic-observation.test.js",
+     "tests/studio-v3-semantic-wire.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.retrieve_page": "ad80f0c60183c3cbed3a9e428ddb4f68844e4dc7f798d08cb04d030de984fd04"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-observation-composer.spec.js"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-observation-composer.spec.js",
+     "e2e/studio-v3-pixel-observation.spec.js",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-pixel-authorization-ui.test.js",
+     "tests/studio-v3-pixel-observation.test.js",
+     "tests/studio-v3-pixel-wire.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.validate_scenarios": "77e45a7385f0a8fbc4880fc9a4009ae4a21d61afa686ec76d9fd95018f28508b"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-scenario-matrix.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.undo_step": "2f2b60aa375b2d64e090d38be0d89ad56442cef54c278ad208cff2f8279222f2"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.take_notes": "668689c8d78e542da6cda527c10773e9266cba90c1d8ddc95510ac3cbdde1c8d"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.finish": "4969d4d3503ac74f64d05b1c557d3c31d81249bb2cd8fe1d5c33469a34a5539f"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-observation-tools.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.finish_answer": "d142c738bc63c1f0087a4d5437a362170840da19821d035a4f4341f1f43c0ede"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-observation-comparison.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-observation-comparison.spec.js",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-draft-diff-recovery.test.js",
+     "tests/studio-v3-draft-grant-boundary.test.js",
+     "tests/studio-v3-draft-outcome-panel.test.js",
+     "tests/studio-v3-draft-outcome.test.js",
+     "tests/studio-v3-observation-comparison.test.js",
+     "tests/studio-v3-observation-completion.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/support/observation-comparison.js",
+     "tests/support/static-observation-fixture.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.report_blocked": "efb9aa3d86409e965bc156558bf0cec8110bc0d6a2176c164d48020445ff5b8a"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "tests/studio-v3-agent-arguments.test.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-blocked-reason-panel.test.js",
+     "tests/studio-v3-blocked-reason.test.js",
+     "tests/studio-v3-run-grants.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_list": "0a679106b027459e35e7946ba4a35146e6165c450cf51dd2f23c0ae38692b452"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_read": "af0a6bd8d278fc0a7395ab5ed23d633c078ee7da1147c01626347dcb1434a402"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_search": "0ff7a2831aba29c585a865ebf97c6636e5ba085ee71a0b9dd01314718acc2e10"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_write": "2d80d70381ec4ac7b768cd5840e0c12742ee80c00ebb53ce84f5c656c318eaa6"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_patch": "f03c0a08807aec4a160aa2ee2e543c0f55e772d07edbbc35fb6ceca685da3c2b"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_run": "39031e220fa695ec381a65a39e9cd37a6d32badbd1bb6688dfa290138f99a7f7"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_diff": "cc436e3a50f2b85ee33b8d87b2ccbc0db4d69d750b816022ac1d15ed21041874"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.workspace_artifacts": "1364cc5e145a3ef16be11f2903314b57dc8d147980b3fbf6edb9194aea36476a"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.agent.import_artifact": "4b10d12b867727f63574bcf85c8dfce5da2ba9f2e14f481b65097553a81b43f5"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring",
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-agent-arguments.test.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-loop.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-run-grants.test.js",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_element_style": "16a8a9f2f668c47a4dde431e4b5cf9df9810a2b5dac498fd34312a05ab7248b1"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-element-style-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-element-style-parity.spec.js",
+     "e2e/studio-v3-native-preview.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-element-style-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_style": "602cc0873fbebec879703e10b6ff5ee03cf9ed69969aa26c2301ca4686343c11"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-global-style-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-global-style-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-global-style-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_table_style": "73ef2160d0f6433983c21fd490f1f53198294198dbd53081cb01c85007fa604b"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-column-width-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-column-width-parity.spec.js",
+     "e2e/studio-v3-native-preview.js",
+     "e2e/studio-v3-row-fill-parity.spec.js",
+     "e2e/studio-v3-table-style.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-column-width-parity.test.js",
+     "tests/studio-v3-row-fill-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_field": "a49b7a27788cbbde69e6d1115fec658a190227dec635b0b1222d21af251b4f08"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-column-width-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-column-width-parity.spec.js",
+     "e2e/studio-v3-field-binding-parity.spec.js",
+     "e2e/studio-v3-field-properties-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-column-width-parity.test.js",
+     "tests/studio-v3-field-binding-parity.test.js",
+     "tests/studio-v3-field-properties-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.add_field": "4396822182d2558801df25bbb6eebb65dbc550eea4d1130769759cb9677abcc8"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-field-collection-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-field-collection-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-field-collection-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.remove_field": "d6ca534a2266f3717e26e1786fd851c9e3f3644c9f3515d341ebba7ce6337455"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-field-collection-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-field-collection-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-field-collection-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.reorder_fields": "b8fcbda2cca1dca8a03cc1e950dc8bf82271a4fc8851ed9115bebc0c382cec57"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-field-collection-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-field-collection-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-field-collection-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_section": "fdb78d7b48868fb4e4d9dc8ad69b98f0aab10687da126945f97557eedc83fe92"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-section-properties-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-section-properties-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-section-properties-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.reorder_sections": "71a012907a6a7e2c5ff9263066251e216d1b3caed7e8ac8e0c197af6adc67d41"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-section-order-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-section-order-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-section-order-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_page": "b8ab3d86cb03ccf7e54e1668da66612e5b1095ac69184a81d5689d1db682d799"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-page-geometry-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-page-geometry-parity.spec.js",
+     "e2e/studio-v3-special-media.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-agent-special-media.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-page-geometry-parity.test.js",
+     "tests/studio-v3-special-media.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_logo": "0f34cbb638512b41f8a85ba4a64d4123072f8677f24b104cd25817dff43057cf"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-logo-reference-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-logo-reference-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-logo-reference-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_collection": "cdd6b0a2db41dd2febedb5988facf5aec7a7938580dec1dd1a3207ab557c70de"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-field-collection-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-field-collection-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-field-collection-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.authoring.set_heading": "d15e6cfbe220fd763c8cc0b93ca521f4f73abe8cf3101997117340d158baf1e9"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-heading-text-parity.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-heading-text-parity.spec.js",
+     "tests/studio-v3-agent-contracts.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-heading-text-parity.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.knowledge.form-authoring": "f75788f2e31010cda843ee9cc80c30a1e096282cff7596caebee008d90547707"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) removed the PDF visual-pages mode and one pixel limit and reworded the PDF reference errors in studio-v3/reference-limits.js. Agent tool contracts and guides never describe the removed mode, and agent-knowledge.js already documents PDF references as text and positions only; the cited evaluation passes.",
+   "evidence": [
+    "e2e/studio-v3-agent-registry.spec.js"
+   ],
+   "causes": [
+    "studio-v3/reference-limits.js"
+   ],
+   "impacts": {
+    "guides": [
+     "form-authoring"
+    ],
+    "evaluations": [
+     "e2e/studio-v3-agent-registry.spec.js",
+     "e2e/studio-v3-semantic-observation.spec.js",
+     "tests/studio-v3-agent-binding-invariants.test.js",
+     "tests/studio-v3-agent-registry.test.js",
+     "tests/studio-v3-agent-special-media.test.js",
+     "tests/studio-v3-ai-authoring.test.js",
+     "tests/studio-v3-blocked-reason-panel.test.js",
+     "tests/studio-v3-blocked-reason.test.js",
+     "tests/studio-v3-business-industry-fields.test.js",
+     "tests/studio-v3-draft-diff-recovery.test.js",
+     "tests/studio-v3-draft-grant-boundary.test.js",
+     "tests/studio-v3-draft-outcome-panel.test.js",
+     "tests/studio-v3-draft-outcome.test.js",
+     "tests/studio-v3-inspection-handover.test.js",
+     "tests/studio-v3-observation-authorization-ui.test.js",
+     "tests/studio-v3-semantic-observation.test.js",
+     "tests/studio-v3-semantic-wire.test.js",
+     "tests/studio-v3-service-logistics.test.js"
+    ]
+   }
+  },
+  {
+   "entries": {
+    "printform.knowledge.source-workspace": "bc656f5cefed2366e789641f4111c772e3a17894354755721a607d2ffc112323"
+   },
+   "disposition": "no-impact",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "evidence": [
+    "coding-runner/docker.integration.test.mjs"
+   ],
+   "causes": [
+    "studio-v3/ai-reference-files.js",
+    "studio-v3/reference-files.js",
+    "studio-v3/reference-limits.js",
+    "studio-v3/reference-pdf-errors.js",
+    "studio-v3/reference-pdf.js",
+    "studio-v3/reference-sharing.js"
+   ],
+   "impacts": {
+    "guides": [
+     "source-workspace"
+    ],
+    "evaluations": [
+     "coding-runner/docker.integration.test.mjs",
+     "coding-runner/docker.test.mjs",
+     "coding-runner/early-cancel.test.mjs",
+     "coding-runner/identity.test.mjs",
+     "coding-runner/policy.test.mjs",
+     "e2e/studio-v3-source-artifact.spec.mjs",
+     "tests/studio-v3-source-admission.test.js",
+     "tests/studio-v3-source-artifact-consumer.test.js",
+     "tests/studio-v3-source-authority.test.js",
+     "tests/studio-v3-source-lifecycle.test.js",
+     "tests/studio-v3-source-network-permission.test.js",
+     "tests/support/source-runner-browser.mjs"
+    ]
+   }
+  }
+ ]
 }
