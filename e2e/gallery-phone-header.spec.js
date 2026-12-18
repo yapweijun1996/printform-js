@@ -32,6 +32,22 @@ for (const width of [360, 390, 430]) {
   });
 }
 
+// Tablets: a long update status must be cut with an ellipsis instead of wrapping the header.
+for (const width of [701, 768, 1024]) {
+  test(`tablet header is one row at ${width}px in all six languages`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/gallery/");
+    await expect(page.locator(".gallery-card").first()).toBeVisible();
+    for (const { code } of languages) {
+      await page.locator("#language-select").selectOption(code);
+      const metrics = await header(page);
+      expect(metrics.height, code).toBeLessThan(72);
+      expect(Math.max(...metrics.tops) - Math.min(...metrics.tops), code).toBeLessThanOrEqual(4);
+      expect(metrics.overflow).toBe(false);
+    }
+  });
+}
+
 test("language select changes language from the keyboard", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit needs Alt+Arrow or the picker to change a closed select");
   await page.setViewportSize({ width: 390, height: 844 });
