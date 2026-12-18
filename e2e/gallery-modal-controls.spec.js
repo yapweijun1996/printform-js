@@ -41,7 +41,7 @@ for (const width of [320, 390, 1440]) for (const colorScheme of ["light", "dark"
     await page.screenshot({ path: info.outputPath("keyboard.png") });
     await page.keyboard.press("Escape");
     await expect(card).toBeFocused();
-    await page.locator('[data-language="zh"]').click();
+    await page.locator('#language-select').selectOption('zh');
     await card.click();
     await expect(close).toHaveAccessibleName("关闭预览");
     for (const thirdAction of [false, true]) {

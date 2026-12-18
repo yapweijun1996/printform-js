@@ -1,10 +1,8 @@
 import { icon } from './icons.js';
 import { adaptEmbeddedPreview } from './embedded-preview.js';
+import { text } from './i18n.js';
 
-const labels = {
-  en: ['Preview', 'Settings', 'Fit width', 'Zoom out', 'Zoom in', 'Zoom percentage', 'Previous page', 'Next page', 'Page', 'Document viewport', 'Settings change the source layout; zoom only changes the view.'],
-  zh: ['预览', '设置', '适合宽度', '缩小', '放大', '缩放百分比', '上一页', '下一页', '页码', '文档阅读区', '设置会重新排版源文档；缩放只改变阅读比例。']
-};
+const viewerKeys = ['vPreview', 'vSettings', 'vFit', 'vZoomOut', 'vZoomIn', 'vZoomPct', 'vPrev', 'vNext', 'vPage', 'vViewport', 'vHint'];
 
 export function createDocumentViewer(dialog) {
   const viewport = dialog.querySelector('.frame-wrap');
@@ -179,21 +177,21 @@ export function createDocumentViewer(dialog) {
   const outerResize = new ResizeObserver(schedule);
   outerResize.observe(viewport);
   return {
-    localize(language) {
-      const words = labels[language] || labels.en;
+    localize() {
+      const words = viewerKeys.map(text);
       for (const [index, selector] of ['[data-preview]', '[data-settings]', '[data-fit]', '[data-out]', '[data-in]', '[data-zoom]', '[data-prev]', '[data-next]', '[data-page]'].entries()) {
         const node = query(selector);
         node.setAttribute('aria-label', words[index]);
-        if (index === 0) node.textContent = language === 'zh' ? '返回预览' : 'Back to Preview';
+        if (index === 0) node.textContent = text('backToPreview');
         if (index === 2) node.textContent = words[index];
       }
       viewport.setAttribute('aria-label', words[9]);
       hint.textContent = words[10];
-      query('[data-read]').textContent = language === 'zh' ? '阅读' : 'Read';
-      query('[data-read]').setAttribute('aria-label', language === 'zh' ? '放大阅读' : 'Read');
-      query('[data-preview]').setAttribute('aria-label', language === 'zh' ? '返回预览' : 'Back to Preview');
-      query('[data-presets]').setAttribute('aria-label', language === 'zh' ? '缩放预设' : 'Zoom Presets');
-      readingHint.textContent = language === 'zh' ? '平移和滚动以阅读' : 'Pan and scroll to read';
+      query('[data-read]').textContent = text('read');
+      query('[data-read]').setAttribute('aria-label', text('readAria'));
+      query('[data-preview]').setAttribute('aria-label', text('backToPreview'));
+      query('[data-presets]').setAttribute('aria-label', text('zoomPresets'));
+      readingHint.textContent = text('panHint');
     },
     reset() {
       observer?.disconnect(); resize?.disconnect(); cancelAnimationFrame(scheduled); clearTimeout(hintTimer); closePresets();

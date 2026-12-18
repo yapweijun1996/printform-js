@@ -54,7 +54,7 @@ for (const language of ['en', 'zh']) {
   test(`localized compact preview ${language}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 667 });
     await page.goto('/gallery/index.html?q=PF-061');
-    if (language === 'zh') await page.locator('[data-language="zh"]').click();
+    if (language === 'zh') await page.locator('#language-select').selectOption('zh');
     await page.locator('.gallery-card').click();
     await expect(page.locator('[data-print]')).toBeEnabled();
     await expect(page.locator('[data-read]')).toHaveAccessibleName(language === 'zh' ? '放大阅读' : 'Read');

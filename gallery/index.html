@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="paper" data-theme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,24 +16,41 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="./themes.css">
   <link rel="stylesheet" href="./gallery.css">
   <link rel="stylesheet" href="./shared/dialog.css">
+  <script src="./js/prefs-early.js"></script>
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html" aria-label="PrintForm home">PrintForm <span>Gallery</span></a>
-    <div class="language" aria-label="Language">
-      <button type="button" data-language="en" aria-pressed="true">EN</button>
-      <button type="button" data-language="zh" aria-pressed="false">中文</button>
+    <a class="brand" href="../index.html" aria-label="PrintForm home" data-i18n-aria="brandHome">PrintForm <span>Gallery</span></a>
+    <div class="topbar-tools">
+      <label class="language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span class="sr-only" data-i18n="language">Language</span><select id="language-select"></select></label>
+      <details class="topbar-menu appearance">
+        <summary aria-label="Appearance" title="Appearance" data-i18n-aria="appearance" data-i18n-title="appearance"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.4-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4-4-7.8-9-7.8Z"/><circle cx="7.5" cy="11" r="1" class="dot"/><circle cx="10.5" cy="7.5" r="1" class="dot"/><circle cx="15" cy="7.5" r="1" class="dot"/></svg></summary>
+        <div class="menu-panel">
+          <fieldset class="theme-options"><legend data-i18n="themeLabel">Theme</legend>
+            <label><input type="radio" name="theme" value="system" checked><span data-i18n="themeSystem">System</span></label>
+            <label><input type="radio" name="theme" value="light"><span data-i18n="themeLight">Light</span></label>
+            <label><input type="radio" name="theme" value="dark"><span data-i18n="themeDark">Dark</span></label>
+          </fieldset>
+          <fieldset class="palette-options"><legend data-i18n="paletteLabel">Colour palette</legend>
+            <label class="swatch-option"><input type="radio" name="palette" value="paper" checked><span class="swatch" data-palette="paper" aria-hidden="true"><i></i></span><span data-i18n="palettePaper">Paper &amp; vermilion</span></label>
+            <label class="swatch-option"><input type="radio" name="palette" value="blueprint"><span class="swatch" data-palette="blueprint" aria-hidden="true"><i></i></span><span data-i18n="paletteBlueprint">Blueprint blue</span></label>
+            <label class="swatch-option"><input type="radio" name="palette" value="ledger"><span class="swatch" data-palette="ledger" aria-hidden="true"><i></i></span><span data-i18n="paletteLedger">Ledger green</span></label>
+            <label class="swatch-option"><input type="radio" name="palette" value="plum"><span class="swatch" data-palette="plum" aria-hidden="true"><i></i></span><span data-i18n="palettePlum">Proof plum</span></label>
+          </fieldset>
+        </div>
+      </details>
+      <details class="topbar-update">
+        <summary><svg class="update-indicator" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/></svg><span id="update-state" role="status">Checking for updates...</span></summary>
+        <div class="update-details">
+          <div><span data-i18n="runningBuild">Running build</span>: <output id="running-version"></output></div>
+          <button id="check-update" class="button secondary" type="button" data-i18n="checkUpdates">Check for updates</button>
+        </div>
+      </details>
     </div>
-    <details class="topbar-update">
-      <summary><svg class="update-indicator" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/></svg><span id="update-state" role="status">Checking for updates...</span></summary>
-      <div class="update-details">
-        <div><span data-i18n="runningBuild">Running build</span>: <output id="running-version"></output></div>
-        <button id="check-update" class="button secondary" type="button" data-i18n="checkUpdates">Check for updates</button>
-      </div>
-    </details>
   </header>
   <main>
     <section class="intro">
@@ -41,7 +58,7 @@
       <h1 data-i18n="heading">Forms made for print.</h1>
       <p data-i18n="subheading">Explore live, paginated business documents built with PrintForm.js.</p>
     </section>
-    <section class="controls" aria-label="Gallery filters">
+    <section class="controls" aria-label="Gallery filters" data-i18n-aria="filtersLabel">
       <label class="search"><span data-i18n="searchLabel">Search designs</span><input id="search" type="search" disabled data-i18n-placeholder="searchPlaceholder" placeholder="Search by name or tag"></label>
       <button id="advanced-toggle" class="button secondary" type="button" disabled aria-expanded="false" aria-controls="advanced-filters"><span data-i18n="advancedFilters">Advanced filters</span><svg class="disclosure-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div id="advanced-filters" class="advanced-filters" hidden>
@@ -49,21 +66,21 @@
       <label class="filter-group"><span data-i18n="typeLabel">Document type</span><select id="type-filter" disabled></select></label>
       <label class="filter-group"><span data-i18n="paperLabel">Paper</span><select id="paper-filter" disabled></select></label>
       </div>
-      <div class="filter-summary"><span id="active-filters"></span><button id="clear-filters" class="button secondary" type="button" data-i18n="clearFilters" disabled>Clear filters</button></div>
+      <button id="clear-filters" class="button secondary" type="button" data-i18n="clearFilters" disabled>Clear filters</button>
+      <div class="filter-summary"><p id="result-count" class="result-count" aria-live="polite"></p><span id="active-filters"></span></div>
     </section>
     <div id="load-status" class="load-status" role="status"><span data-i18n="loading">Loading designs…</span> <button id="retry-load" class="button secondary" type="button" data-i18n="retry" hidden>Retry</button></div>
-    <p id="result-count" class="result-count" aria-live="polite"></p>
-    <section id="gallery-grid" class="gallery-grid" aria-label="Print form designs"></section>
+    <section id="gallery-grid" class="gallery-grid" aria-label="Print form designs" data-i18n-aria="gridLabel"></section>
     <p id="empty-state" class="empty-state" hidden data-i18n="empty">No designs match these filters.</p>
   </main>
   <div id="connection-status" class="status-chip" role="status" hidden></div>
   <div id="update-banner" class="update-banner" role="status" hidden><span></span><button id="update-button" type="button"></button></div>
   <div id="update-overlay" class="update-overlay" role="status" aria-live="polite" hidden><svg class="loader" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="42 15"/></svg><span data-i18n="updating">Updating PrintForm Gallery...</span></div>
-  <button id="scroll-top" class="scroll-top" type="button" aria-label="Scroll to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="scroll-top" class="scroll-top" type="button" aria-label="Scroll to top" data-i18n-aria="scrollTop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <dialog id="design-modal" class="pf-dialog" aria-labelledby="modal-title">
-    <div class="modal-header pf-dialog-header"><div><h2 id="modal-title"></h2><p id="modal-meta"></p></div><button type="button" class="icon-button" data-close aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="modal-header pf-dialog-header"><div><h2 id="modal-title"></h2><p id="modal-meta"></p></div><button type="button" class="icon-button" data-close aria-label="Close viewer" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <p class="preview-status" role="status"></p>
-    <div class="frame-wrap pf-dialog-body"><iframe title="Live print form preview"></iframe></div>
+    <div class="frame-wrap pf-dialog-body"><iframe title="Live print form preview" data-i18n-title="previewTitle"></iframe></div>
     <footer class="modal-actions pf-dialog-footer">
       <a class="button secondary" data-open target="_blank" rel="noopener"></a>
       <button type="button" class="button primary" data-print disabled>

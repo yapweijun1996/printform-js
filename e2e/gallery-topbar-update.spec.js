@@ -12,12 +12,14 @@ test("topbar loaded build, languages, responsive controls and long status", asyn
   await expect(page.locator("#running-version")).toHaveText("aaaaaaaaaaaa");
   for (const width of [320, 390, 801, 1440, 1920]) for (const language of ["en", "zh"]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.locator('[data-language="' + language + '"]').click();
+    await page.locator('#language-select').selectOption(language);
     if (!(await page.locator(".topbar-update").evaluate(e => e.open))) await page.locator(".topbar-update summary").click();
     const check = page.locator("#check-update");
     await expect(check).toHaveText(language === "en" ? "Check for updates" : "检查更新");
     await expect(check).toBeEnabled();
-    await page.locator('[data-language="zh"]').focus();
+    await page.locator('#language-select').focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".appearance summary")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.locator(".topbar-update summary")).toBeFocused();
     await page.keyboard.press("Tab");
@@ -25,7 +27,7 @@ test("topbar loaded build, languages, responsive controls and long status", asyn
     expect(await check.evaluate(e => e.matches(":focus-visible"))).toBe(true);
     const metrics = await page.locator(".topbar").evaluate(bar => ({
       rect: bar.getBoundingClientRect().toJSON(),
-      buttons: [...bar.querySelectorAll(".language button")].map(e => e.getBoundingClientRect().toJSON()),
+      buttons: [...bar.querySelectorAll(".language select, .appearance summary")].map(e => e.getBoundingClientRect().toJSON()),
       overflow: document.documentElement.scrollWidth > innerWidth
     }));
     expect(metrics.overflow).toBe(false);

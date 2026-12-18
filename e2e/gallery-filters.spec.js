@@ -10,7 +10,9 @@ test("categories combine with compact filters, keep focus and restore history", 
   await expect(page.locator("#category-filters button")).toHaveCount(9);
   await expect(page.locator(".gallery-card .card-id").first()).toHaveText("PF-068");
   await expect(page.locator(".gallery-card .card-id").last()).toHaveText("PF-001");
-  await page.locator('[data-language="zh"]').focus();
+  await page.locator('#language-select').focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".appearance summary")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".topbar-update summary")).toBeFocused();
   await page.keyboard.press("Tab");
@@ -50,7 +52,7 @@ test("URL state is safe, reloadable and bilingual", async ({ page }) => {
   await expect(page.locator(".gallery-card")).toHaveCount(1);
   await page.reload();
   await expect(page.locator("#search")).toHaveValue("PF-004");
-  await page.locator('[data-language="zh"]').click();
+  await page.locator('#language-select').selectOption('zh');
   await expect(category(page, "sales")).toHaveText("销售 (18)");
   await expect(page.locator("#active-filters")).toContainText("当前筛选");
   await page.locator("#clear-filters").click();
@@ -112,7 +114,7 @@ for (const [name, width, colorScheme, language] of [["desktop-light", 1200, "lig
     await page.emulateMedia({ colorScheme });
     await page.goto("/gallery/index.html");
     await expect(page.locator(".gallery-card")).toHaveCount(catalogueCount);
-    await page.locator(`[data-language="${language}"]`).click();
+    await page.locator('#language-select').selectOption(language);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const collapsedHeight = await page.locator(".controls").evaluate(element => element.offsetHeight);
     await page.locator("#advanced-toggle").click();

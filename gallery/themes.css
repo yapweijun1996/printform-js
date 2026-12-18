@@ -1,0 +1,57 @@
+/* Gallery colour tokens. This is the only file that contains colour values.
+   Each palette is one block of light-dark(light, dark) pairs. data-palette on <html> picks the palette; data-theme picks the
+   mode (system follows prefers-color-scheme). Palette blocks must keep the exact "--name: light-dark(#hex, #hex)" shape
+   because tests/gallery/themes.test.js reads them to enforce WCAG AA contrast. */
+
+/* Shared tokens and values derived from the palette. */
+:root {
+  color-scheme: light dark;
+  --on-accent: #ffffff; --doc-white: #ffffff;
+  --shadow: color-mix(in srgb, var(--ink) 14%, transparent);
+  --shadow-strong: color-mix(in srgb, var(--ink) 26%, transparent);
+  --scrim: color-mix(in srgb, var(--ink) 94%, transparent);
+  --gallery-icon-surface: color-mix(in srgb, var(--paper), var(--ink) 5%);
+  --gallery-icon-hover: color-mix(in srgb, var(--paper), var(--ink) 11%);
+  --gallery-icon-focus: var(--focus);
+  --dialog-border: var(--rule); --dialog-backdrop: color-mix(in srgb, var(--ink) 62%, transparent);
+  --dialog-elevation: 0 16px 64px var(--shadow-strong);
+  --viewer-canvas: color-mix(in srgb, var(--paper), var(--ink) 7%);
+  --viewer-control-surface: var(--sheet);
+  --viewer-paper-shadow: 0 2px 16px var(--shadow-strong);
+  --viewer-active: var(--accent-solid);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Paper & vermilion (default): warm paper on a desk, vermilion stamp. */
+:root, [data-palette="paper"] {
+  --paper: light-dark(#f4f0e8, #14171c); --sheet: light-dark(#fffdf9, #1d2128);
+  --ink: light-dark(#1c2330, #ece7dd); --on-ink: light-dark(#fffdf9, #14171c);
+  --muted: light-dark(#5b6472, #a9b0bc); --rule: light-dark(#ddd5c6, #313743);
+  --accent: light-dark(#b03b25, #f29a78); --accent-solid: light-dark(#b03b25, #b03b25);
+  --focus: light-dark(#1f4fb8, #9bbcff); --ok: light-dark(#2c7a4b, #6fcf97); --bad: light-dark(#b03b25, #f29a78);
+}
+/* Blueprint blue: cool drafting paper, ink navy, cyanotype blue. */
+[data-palette="blueprint"] {
+  --paper: light-dark(#eef2f7, #0f1724); --sheet: light-dark(#fbfcfe, #172131);
+  --ink: light-dark(#16202f, #e6ecf6); --on-ink: light-dark(#fbfcfe, #0f1724);
+  --muted: light-dark(#536075, #a3afc2); --rule: light-dark(#cfd8e6, #27344a);
+  --accent: light-dark(#1f5bb5, #8fb6ff); --accent-solid: light-dark(#1f5bb5, #2c63c0);
+  --focus: light-dark(#0f3d91, #ffd27a); --ok: light-dark(#1f7a4d, #6fcf97); --bad: light-dark(#b3402b, #ff9d85);
+}
+/* Ledger green: bookkeeping paper with a green-ledger accent. */
+[data-palette="ledger"] {
+  --paper: light-dark(#edf1ea, #111a14); --sheet: light-dark(#fafcf8, #1a241d);
+  --ink: light-dark(#1b2a21, #e4eee7); --on-ink: light-dark(#fafcf8, #111a14);
+  --muted: light-dark(#55645a, #a2b2a7); --rule: light-dark(#d3dccf, #2a382e);
+  --accent: light-dark(#2b6a44, #86d3a3); --accent-solid: light-dark(#2b6a44, #2b6a44);
+  --focus: light-dark(#1f4fb8, #9bbcff); --ok: light-dark(#2b6a44, #86d3a3); --bad: light-dark(#b03b25, #f29a78);
+}
+/* Proof plum: lavender proof sheets with a plum accent. */
+[data-palette="plum"] {
+  --paper: light-dark(#f3eff5, #171220); --sheet: light-dark(#fdfbfe, #211a2b);
+  --ink: light-dark(#251e2f, #eee8f4); --on-ink: light-dark(#fdfbfe, #171220);
+  --muted: light-dark(#625a70, #b0a7c0); --rule: light-dark(#ded5e4, #382d47);
+  --accent: light-dark(#7b3a8e, #dba9ee); --accent-solid: light-dark(#7b3a8e, #7b3a8e);
+  --focus: light-dark(#1f4fb8, #9bbcff); --ok: light-dark(#2c7a4b, #6fcf97); --bad: light-dark(#b03b25, #f29a78);
+}

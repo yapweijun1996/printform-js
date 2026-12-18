@@ -4,7 +4,8 @@ import { filterDesigns } from "./filter.js";
 import { normalizeFilters, readFilters, filterURL } from "./filter-state.js";
 import { createFilters } from "./filter-controls.js";
 import { createModal } from "./modal.js";
-import { currentLanguage, pageCount, setLanguage, text, typeName } from "./i18n.js";
+import { languages, localized, normalizeLanguage, pageCount, setLanguage, text, typeName } from "./i18n.js";
+import "./prefs.js";
 import "./pwa.js";
 
 const grid = document.querySelector("#gallery-grid");
@@ -67,7 +68,7 @@ function render() {
     card.dataset.designId = design.id;
     const image = document.createElement("img");
     image.src = design.thumb;
-    image.alt = design.title[currentLanguage()];
+    image.alt = localized(design.title);
     image.width = design.width;
     image.height = design.height;
     image.loading = "lazy";
@@ -75,17 +76,20 @@ function render() {
     info.className = "card-info";
     const labels = document.createElement("div");
     const heading = document.createElement("h2");
-    heading.textContent = design.title[currentLanguage()];
+    heading.textContent = localized(design.title);
     const idLine = document.createElement("p");
     idLine.className = "card-id";
     idLine.textContent = design.no;
     const details = document.createElement("p");
-    details.textContent = `${design.style[currentLanguage()]} · ${design.paper} · ${pageCount(design.pages)}`;
-    labels.append(idLine, heading, details);
+    details.textContent = `${localized(design.style)} · ${design.paper} · ${pageCount(design.pages)}`;
+    const head = document.createElement("div");
+    head.className = "card-head";
     const type = document.createElement("span");
     type.className = "type-tag";
     type.textContent = typeName(design.type);
-    info.append(labels, type);
+    head.append(idLine, type);
+    labels.append(head, heading, details);
+    info.append(labels);
     card.append(image, info);
     card.addEventListener("click", () => modal.show(design, card));
     return card;
@@ -133,12 +137,14 @@ window.addEventListener("popstate", () => {
   filters = readFilters(manifest, location.search);
   update({}, "replaceState");
 });
-document.querySelectorAll("[data-language]").forEach((button) => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.language);
-    showLoadState();
-    if (loadState === "ready") render();
-  });
+const languageSelect = document.querySelector("#language-select");
+languageSelect.replaceChildren(...languages.map(({ code, lang, name }) => Object.assign(new Option(name, code), { lang })));
+languageSelect.addEventListener("change", (event) => {
+  setLanguage(event.target.value);
+  showLoadState();
+  if (loadState === "ready") render();
 });
-setLanguage(localStorage.getItem("printform_lang") || "en");
+let storedLanguage = "en";
+try { storedLanguage = localStorage.getItem("printform_lang") || "en"; } catch { /* storage may be blocked */ }
+setLanguage(normalizeLanguage(storedLanguage));
 start();
