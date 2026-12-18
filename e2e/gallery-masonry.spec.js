@@ -91,7 +91,7 @@ for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/gallery/index.html");
     await expect(page.locator(".gallery-card")).toHaveCount(catalogCount);
-    await page.locator('[data-language="zh"]').click();
+    await page.locator('#language-select').selectOption('zh');
     await page.locator("#search").fill("PF-004");
     await page.locator(".gallery-card").click();
     await expect(page.locator("[data-print]")).toBeEnabled();

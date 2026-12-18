@@ -32,7 +32,7 @@ export function createFilters(manifest, onChange) {
   const fill = (select, values, label) => select.replaceChildren(...["all", ...values].map((value) => new Option(value === "all" ? text("all") : label(value), value)));
   return (filters) => {
     const language = currentLanguage();
-    const label = (id) => id === "all" ? text("all") : categories.find((category) => category.id === id)[language];
+    const label = (id) => id === "all" ? text("all") : text(`category_${id}`);
     buttons.forEach((button, index) => {
       const id = choices[index].id;
       button.textContent = `${label(id)} (${filterDesigns(manifest, { category: id }).length})`;

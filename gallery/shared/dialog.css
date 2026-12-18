@@ -3,14 +3,8 @@
   --dialog-max-width: 1000px;
   --dialog-gutter: 12px;
   --dialog-space: 16px;
-  --dialog-border: #d9dee8;
   --dialog-radius: 12px;
-  --dialog-elevation: 0 16px 64px #14233d40;
-  --dialog-backdrop: #111827a8;
   --dialog-layer: 100;
-  --viewer-canvas: #eef1f5;
-  --viewer-control-surface: #f8f9fb;
-  --viewer-paper-shadow: 0 2px 16px #14233d2e;
 }
 .pf-dialog {
   width: min(var(--dialog-max-width), calc(100% - 2 * var(--dialog-gutter) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
@@ -32,17 +26,9 @@
 .pf-dialog-header > div { min-width: 0; overflow-wrap: anywhere; }
 .pf-dialog-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--dialog-border); }
 .pf-dialog-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-.pf-dialog-body iframe { display: block; width: 100%; height: 100%; border: 0; background: white; }
+.pf-dialog-body iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--doc-white); }
 .preview-status { margin: 0; padding: 8px var(--dialog-space); font-size: 12px; }
 .preview-status[hidden] { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --dialog-border: #424b5d;
-    --viewer-canvas: #252c38;
-    --viewer-control-surface: #202735;
-    --viewer-paper-shadow: 0 2px 16px #0006;
-  }
-}
 @media (max-height: 450px) { .pf-dialog { --dialog-space: 8px; } .modal-header h2 { font-size: 14px; } }
 @media (max-width: 680px), (max-height: 450px) {
   .pf-dialog { --dialog-space: 8px; }
@@ -66,7 +52,7 @@
 .viewer-tools { grid-area: tools; justify-self: center; }
 .viewer-pages { grid-area: pages; justify-self: end; justify-content: flex-end; }
 .viewer-controls button { min-width: 44px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--dialog-border); border-radius: 4px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.viewer-controls button[aria-pressed="true"], .viewer-controls button[aria-expanded="true"] { background: #245fcc; color: white; }
+.viewer-controls button[aria-pressed="true"], .viewer-controls button[aria-expanded="true"] { background: var(--viewer-active); color: var(--on-accent); }
 .viewer-controls label { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .viewer-controls input { box-sizing: border-box; min-height: 44px; width: 58px; padding: 4px 6px; font: inherit; font-size: 16px; color: inherit; background: var(--viewer-control-surface); border: 1px solid var(--dialog-border); border-radius: 4px; }
 .viewer-controls [hidden] { display: none; }
@@ -77,10 +63,10 @@
 .viewer-page { white-space: nowrap; }
 .viewer-page-total { font-variant-numeric: tabular-nums; }
 .viewer-hint { margin: 0; padding: 4px 8px; font-size: 12px; }
-.viewer-reading-hint { position: absolute; z-index: 1; right: 12px; bottom: 64px; margin: 0; padding: 6px 10px; border-radius: 4px; background: #245fcc; color: white; font-size: 12px; pointer-events: none; }
+.viewer-reading-hint { position: absolute; z-index: 1; right: 12px; bottom: 64px; margin: 0; padding: 6px 10px; border-radius: 4px; background: var(--viewer-active); color: var(--on-accent); font-size: 12px; pointer-events: none; }
 .viewer-reading-hint[hidden] { display: none; }
 .viewer-presets { position: relative; }
-.viewer-preset-menu { position: absolute; right: 0; top: 100%; z-index: 3; display: grid; min-width: 140px; padding: 4px; background: Canvas; color: CanvasText; border: 1px solid var(--dialog-border); box-shadow: var(--dialog-elevation); }
+.viewer-preset-menu { position: absolute; right: 0; top: 100%; z-index: 3; display: grid; min-width: 140px; padding: 4px; background: var(--sheet); color: var(--ink); border: 1px solid var(--dialog-border); box-shadow: var(--dialog-elevation); }
 .viewer-preset-menu button { text-align: left; }
 .document-viewport { overflow: auto; overscroll-behavior: contain; position: relative; touch-action: pan-x pan-y pinch-zoom; background: var(--viewer-canvas); }
 .viewer-stage { position: relative; overflow: hidden; margin: 0 auto; background: var(--viewer-canvas); box-shadow: var(--viewer-paper-shadow); }

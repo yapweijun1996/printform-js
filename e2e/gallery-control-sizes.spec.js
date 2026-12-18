@@ -8,7 +8,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator("#search")).toBeEnabled();
     await page.locator("#advanced-toggle").click();
     for (const locale of ["en", "zh"]) {
-      await page.locator(`[data-language="${locale}"]`).click();
+      await page.locator('#language-select').selectOption(locale);
       for (const selector of ["#search", "#type-filter", "#paper-filter"]) {
         const control = page.locator(selector);
         expect(await control.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);

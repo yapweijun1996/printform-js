@@ -5,7 +5,8 @@ import { createHash } from "node:crypto";
 export function buildGalleryPrecache(galleryRoot, siteRoot) {
   const data = JSON.parse(fs.readFileSync(path.join(galleryRoot, "manifest.json"), "utf8"));
   const shell = ["index.html", "gallery.css", "manifest.json", "manifest.webmanifest", "js/main.js", "js/modal.js", "js/embedded-preview.js", "js/filter.js", "js/categories.js", "js/filter-state.js", "js/filter-controls.js", "js/i18n.js", "js/manifest-loader.js", "js/smart-scroll.js", "js/pwa.js", "js/pwa-update.js", "js/order.js", "shared/dialog.js", "shared/dialog.css", "require-build-identity.js", "build-identity-classic.js", "sw.js", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon-180.png"];
-  shell.push("js/document-viewer.js", "js/icons.js");
+  shell.push("js/document-viewer.js", "js/icons.js", "themes.css", "js/prefs.js", "js/prefs-early.js");
+  for (const code of ["en", "zh", "ms", "ja", "ko", "vi"]) shell.push(`js/locales/${code}.js`);
   for (const entry of data) shell.push(entry.file);
   for (const dir of ["designs/shared", "designs/assets"]) {
     const absolute = path.join(galleryRoot, dir);
@@ -38,6 +39,8 @@ export function finalizeGalleryPwa(output, revision = process.env.GITHUB_SHA) {
   const html = fs.readFileSync(index, "utf8")
     .replace("<head>", `<head>\n  <meta name="printform-build" content="${build}">`)
     .replaceAll('href="./gallery.css"', `href="./${release}/gallery/gallery.css"`)
+    .replaceAll('href="./themes.css"', `href="./${release}/gallery/themes.css"`)
+    .replaceAll('src="./js/prefs-early.js"', `src="./${release}/gallery/js/prefs-early.js"`)
     .replaceAll('href="./shared/dialog.css"', `href="./${release}/gallery/shared/dialog.css"`)
     .replaceAll('src="./js/main.js"', `src="./${release}/gallery/js/main.js"`);
   fs.writeFileSync(index, html);

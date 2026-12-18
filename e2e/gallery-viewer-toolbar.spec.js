@@ -120,7 +120,7 @@ for (const language of ['en', 'zh']) for (const colorScheme of ['light', 'dark']
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ colorScheme });
     await page.goto('/gallery/index.html?q=PF-061');
-    if (language === 'zh') await page.locator('[data-language="zh"]').click();
+    if (language === 'zh') await page.locator('#language-select').selectOption('zh');
     await page.locator('.gallery-card').click();
     await expect(page.locator('[data-print]')).toBeEnabled();
     await expect(page.locator('[data-read]')).toHaveAccessibleName(language === 'zh' ? '放大阅读' : 'Read');

@@ -27,7 +27,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(toggle).toBeFocused();
     expect(page.url()).toBe(filteredURL);
     await expect(page.locator("#active-filters")).toContainText("A4");
-    await page.locator('[data-language="zh"]').click();
+    await page.locator('#language-select').selectOption('zh');
     await expect(toggle).toHaveText(/高级筛选/);
     await expect(panel).toBeHidden();
     await page.reload();

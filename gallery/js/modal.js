@@ -1,4 +1,4 @@
-import { currentLanguage, pageCount, text, typeName } from "./i18n.js";
+import { localized, pageCount, text, typeName } from "./i18n.js";
 import { createDialog } from "../shared/dialog.js";
 import { sourceState } from "./embedded-preview.js";
 import { createDocumentViewer } from "./document-viewer.js";
@@ -28,12 +28,12 @@ export function createModal(dialog, manifest) {
   }
   function localize() {
     if (!currentDesign) return;
-    title.textContent = `${currentDesign.no} · ${currentDesign.title[currentLanguage()]}`;
-    meta.textContent = `${typeName(currentDesign.type)} · ${currentDesign.style[currentLanguage()]} · ${currentDesign.paper} · ${pageCount(currentDesign.pages)}`;
+    title.textContent = `${currentDesign.no} · ${localized(currentDesign.title)}`;
+    meta.textContent = `${typeName(currentDesign.type)} · ${localized(currentDesign.style)} · ${currentDesign.paper} · ${pageCount(currentDesign.pages)}`;
     open.textContent = text("openDesign");
     studio.textContent = text("openStudio");
     showStatus(state);
-    viewer.localize(currentLanguage());
+    viewer.localize();
   }
   function bindPreviewFrame(candidate, owner) {
     const active = () => dialog.open && owner === session && frame === candidate;
