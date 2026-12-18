@@ -157,6 +157,15 @@ dialog { background: var(--sheet); color: var(--ink); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
+/* Tablets: a long update status (ja, ko, ms, vi) is cut with an ellipsis so the header never wraps to two rows. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .topbar { flex-wrap: nowrap; }
+  .brand { min-width: 0; white-space: nowrap; }
+  .topbar-tools { flex-shrink: 1; min-width: 0; }
+  .topbar-update summary { min-width: 0; }
+  .topbar-update summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
 /* Phones: search takes a full row, the two buttons share the next; status shrinks to its dot. */
 @media (max-width: 700px) {
   .intro { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
@@ -167,6 +176,22 @@ dialog { background: var(--sheet); color: var(--ink); }
   .filter-group:not(.category-group) { flex: 1; min-width: 0; }
   .modal-actions { flex-wrap: wrap; }
   .modal-actions .button { text-align: center; flex: 1; }
+  /* Header stays on one row: wordmark left, three 44px icon buttons right. */
+  .topbar { flex-wrap: nowrap; gap: 0 8px; }
+  .brand { min-width: 0; gap: 8px; font-size: 18px; white-space: nowrap; }
+  .topbar-tools { gap: 2px; }
+  /* The native select stays the control (picker, keyboard, a11y); only its text and arrow are hidden. The globe and the
+     short code of the active language (from <html lang>) are painted over it and let clicks through; the empty alt text keeps the code out of the accessible name. */
+  .language select { width: var(--gallery-control-min-size); padding: 0; appearance: none; color: transparent; text-overflow: clip; }
+  .language select option { color: var(--ink); background: var(--sheet); }
+  .language svg { left: 13px; top: 6px; }
+  .language::after { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 700 10px/1 var(--sans); color: var(--muted); pointer-events: none; content: var(--lang-code) / ""; }
+  :root:lang(en) { --lang-code: "EN"; }
+  :root:lang(zh) { --lang-code: "中文"; }
+  :root:lang(ms) { --lang-code: "MS"; }
+  :root:lang(ja) { --lang-code: "日本語"; }
+  :root:lang(ko) { --lang-code: "한국어"; }
+  :root:lang(vi) { --lang-code: "VI"; }
   .topbar-update summary { width: 44px; justify-content: center; padding: 0; }
   .topbar-update summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
