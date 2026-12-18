@@ -2,7 +2,7 @@
 
 > Read-only review of the `src/printform` pagination engine: what a Rust WASM port could take over, and what to learn from [chenglou/pretext](https://github.com/chenglou/pretext). This file owns the findings, decisions and proposed ENG tasks; [TASK.md](../TASK.md) links here.
 
-Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). Section 4.6 holds the check of this work on real business documents, plus the root cause of the existing `index021.html` failure (not fixed yet). ENG-03 remains **Proposed**; ENG-05 is **Deferred**.
+Status: ENG-01, ENG-02, ENG-06 and ENG-07 are **done** (see sections 4.1–4.4). ENG-04 is **done locally** (section 4.5). Section 4.6 holds the check of this work on real business documents, plus the root cause and local fix of the existing `index021.html` failure. ENG-03 remains **Proposed**; ENG-05 is **Deferred**.
 
 ---
 
@@ -262,19 +262,20 @@ The system stopped the second run for low memory after 317 runs. The missing run
 - The documents that split rows are demo001, demo002 and index013, 014, 017, 019 and 020.
 - The other documents never split a row, so ENG-04 leaves their work almost unchanged. Their differences (−2% to +4%) are within the noise of a single sample.
 
-**Existing problem found.** `index021.html` (a delivery note) fails to paginate in Chromium and WebKit ("1 print form(s) failed to paginate"). It fails with every bundle tested, including `a68259e` from before this work. Firefox paginates it into 2 pages.
+**Existing problem found (fixed locally, 2026-12-18).** `index021.html` (a delivery note) failed to paginate in Chromium and WebKit ("1 print form(s) failed to paginate"). It failed with every bundle tested, including `a68259e` from before this work. Firefox paginated it into 2 pages. After the fix it gives 2 pages in Chromium, Firefox and WebKit.
 
-*Root cause (confirmed, not fixed yet):*
+*Root cause:*
 - On the last page, dummy-row fill leaves a 1.375px gap, so `finalizePageHeight` inserts the page's custom spacer at that height.
 - The spacer cannot shrink below 5px. The page CSS `td { padding: 2px }` plus a 1px border sets its minimum.
 - So the page grows to 1053.625px, over its 1050px height, and the strict height check added in `adc5f46` throws.
 - In Firefox the gap is 14.333px, so the spacer fits.
 
-*Proof:*
-- The spacer renders 5px for requested heights of 0.5, 1.375 and 3px in all three engines.
-- With `.dummy_spacer td { padding: 0 }` added to a copy of the page, all three engines paginate it.
+*Fix (`finalizePageHeight`, `formatter/pages.js`):* after inserting the spacer the page is measured again. If the page fitted before the spacer and no longer fits after it, the spacer is removed and the small gap stays. A page that already overflowed before the spacer still throws as before. I chose "no spacer" over a plain `div` fallback because it is the smaller change, and the gap is smaller than the spacer's own minimum height. A `div` fallback would add a second filler that differs from the author's template.
 
-*Engine gap:* `finalizePageHeight` never measures the inserted spacer. Any custom spacer with a minimum height fails when the gap is smaller than that minimum.
+*Evidence:*
+- `e2e/dummy-spacer-fit.spec.js` builds a 100px page whose dummy fill leaves a gap of about 1.4px, with a custom spacer of `min-height:5px`. Without the fix the small-gap test throws `RangeError` in Chromium, Firefox and WebKit (3 of 3 fail). With the fix all 6 tests (2 per engine) pass. The second test checks that a larger gap still gets its spacer.
+- `scripts/compare-bundles.mjs` against the bundle before the fix: all 106 documents in three engines (318 runs, `--concurrency=2`): 316 byte-identical, 2 different. The two differences are `index021.html` in Chromium and WebKit, which went from a failed format (0 pages) to 2 pages. In Firefox `index021.html` is identical (2 pages).
+- Earlier proof still holds: the spacer renders 5px for requested heights of 0.5, 1.375 and 3px in all three engines, and `.dummy_spacer td { padding: 0 }` on a copy of the page also made all three engines paginate it.
 
 **Limits.**
 - The gallery documents are designed samples with fictional data, not production ERP output.

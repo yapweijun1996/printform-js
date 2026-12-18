@@ -138,6 +138,13 @@ export function attachPageMethods(FormatterClass) {
           pageContainer.appendChild(spacer);
         }
         appendedSpacerHeight = remaining;
+        // A custom spacer can have a CSS minimum height above the small gap. If it pushed a page that
+        // fitted before over the limit, drop it and keep the gap. A page that already overflowed still throws below.
+        if (currentHeight <= configuredHeight + 0.01
+          && DomHelpers.measureHeightRaw(pageContainer) > configuredHeight + 0.01) {
+          spacer.remove();
+          appendedSpacerHeight = 0;
+        }
       }
     }
     const actualHeight = DomHelpers.measureHeightRaw(pageContainer);
