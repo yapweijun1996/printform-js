@@ -11,7 +11,7 @@ Related notes: [engine research](PAGINATION_ENGINE_RESEARCH_2026-12-08.md) · [S
 | Pagination engine | Two defects fixed and on `main`. No known open defect. Its unit tests had no failures in the baseline run |
 | Release gate | `npm run build:site` fails at a Studio v3 release review gate. Open |
 | Test baseline | 25 Vitest failures in 15 files, none in the engine. Open |
-| Gallery index | Redesign on a local branch, not merged. One data defect found (PF-068) |
+| Gallery index | Redesign, six languages, light/dark/system theme and four palettes are on `main` (merge `7232737`). The PF-068 data defect is fixed |
 | Rust PDF output | The link works end to end. 5 of 24 demos get extra PDF pages; causes found, fix designed, not built |
 
 ## 2. Bugs
@@ -29,7 +29,7 @@ Related notes: [engine research](PAGINATION_ENGINE_RESEARCH_2026-12-08.md) · [S
 | --- | --- | --- | --- | --- |
 | B3 | `npm run build:site` exits with an error | A Studio v3 release review gate fails late in the build, after the Gallery has been copied to `site-dist` | `npm run test:e2e` cannot run through its pretest; the GitHub Pages deploy that uses this build is at risk. The workflow result was **not checked** in this review | Decide whether the gate is still wanted (section 7, D3). Until then run `node scripts/build-site.mjs` and Playwright directly |
 | B4 | 25 Vitest tests fail | Not investigated per test. All are in Studio v3, Gallery, coding-runner and serve-site | A red baseline hides new failures; every change must compare failure lists by hand | Triage in one pass: fix, or delete tests for retired code |
-| B5 | Gallery card PF-068 shows `???` in Chinese | The Chinese strings in `gallery/manifest.json` (near line 1436) are literal question marks: the text was saved through an encoding that cannot hold Chinese. Predates the redesign | One card unreadable in Chinese | Being fixed on `design/gallery-index-redesign`; check that no other entry has the same damage |
+| B5 | Gallery card PF-068 shows `???` in Chinese | The Chinese strings in `gallery/manifest.json` (near line 1436) are literal question marks: the text was saved through an encoding that cannot hold Chinese. Predates the redesign | One card unreadable in Chinese | **Fixed** in `100325a`. The strings were already question marks when PF-068 was first added, so nothing could be recovered; the Chinese is a new translation and needs an owner read. No other entry had the same damage |
 | B6 | Three Gallery offline e2e specs fail in Chromium | Not investigated. `gallery-filters` (precache reload), `gallery-masonry-offline`, `gallery-mobile-offline`. Same list before and after the redesign | The PWA offline path has no passing proof | Investigate together with the `pwa` unit failure in B4 |
 
 ### Checked, not a defect
@@ -59,9 +59,9 @@ Decision D1 of the engine research note stands: the pagination engine is not por
 | ENG-01, 02, 06, 07 | Done (research note 4.1 to 4.4) |
 | ENG-04 line-rect split | Done locally (research note 4.5) |
 | ENG-03 prediction harness, ENG-05 DOM-free core | Not started / deferred |
-| Gallery index redesign | Local branch `design/gallery-index-redesign`. Follow-up in progress: palettes, light and dark switch, six languages |
-| `html-pdf` page-box mode | Designed; implementation in progress on a local branch of Pomelo-Stem-Rust |
-| Font rounding measurement (R1) | In progress; decides whether `html-pdf` changes its rounding |
+| Gallery index redesign, palettes, theme switch, six languages | Done, on `main`. Open: the 68 design titles and style names are English only in the four new languages; the four new UI translations were not read by a native speaker; the header wraps to two rows at 390 px |
+| `html-pdf` page-box mode | Implemented on local branch `feat/html-pdf-page-box-mode` of Pomelo-Stem-Rust (not pushed, not merged). 23 of 24 demos give one PDF page per box; demo002 returns the new error because `display: grid` is not laid out. Four checks were not run (`wasm-render.mjs`, `abi-mutations.mjs`, `check-npm.mjs`, browser smoke test) |
+| Font rounding measurement (R1) | Done. Changing `ceil` to `round` makes the existing Firefox oracle worse (layout 0.99 to 0.56, print words in place 0.97 to 0.75); the oracle was recorded on Firefox Nightly 163, apparently on macOS. Do not change globally; page-box mode absorbs the difference |
 | Database-driven Studio | Seven owner decisions recorded (section 7); no architecture note yet |
 
 ## 5. Improvements
@@ -76,9 +76,13 @@ Decision D1 of the engine research note stands: the pagination engine is not por
 
 Before, at 1920 px wide: the hero and filters filled about half of the first screen before any document; the content column was narrow and not aligned with the header; search, filters, count and clear were spread over several rows; card text was cramped; the update error was prominent.
 
-On the redesign branch (reviewed from screenshots at 1920 px English and 390 px Chinese; test results reported by the delegated run): documents start about 215 px higher, one toolbar groups search, filters, clear and count, header and content share one measure, cards are about 300 px wide, the update status is a quiet dot with text. Gallery unit and Chromium e2e failure lists are the same before and after.
+On `main` (reviewed from screenshots at 1920 px English, 390 px Chinese, 390 px Vietnamese, 1280 px Blueprint dark and the open appearance menu; test results reported by the delegated run): documents start about 215 px higher, one toolbar groups search, filters, clear and count, header and content share one measure, cards are about 300 px wide, the update status is a quiet dot with text. Gallery unit and Chromium e2e failure lists are the same before and after.
 
-Still open: Firefox and WebKit e2e; the owner's follow-up (palette picker, light/dark/system switch, English, Chinese, Malay, Japanese, Korean, Vietnamese); B5.
+Added at the owner's request: a language menu (English, Chinese, Malay, Japanese, Korean, Vietnamese), a theme switch (system, light, dark) and four palettes (Paper & vermilion, Blueprint blue, Ledger green, Proof plum), saved in `printform_lang`, `printform_theme` and `printform_palette`. Colours use `light-dark()`, so a browser from about 2024 or later is needed.
+
+Test lists reported for the merge: Gallery unit tests, the same 7 failures as before; Chromium e2e, the same 3; Firefox, 11 on `main` against 12 on the branch with the extra ones passing alone; WebKit, 19 against 18. The Firefox lists were not compared test by test. The site build stops at the Studio gate before the Gallery PWA step, so e2e ran without that last step; it was run separately on a copy and passed.
+
+Still open: Gallery design titles in the four new languages; native review of the translations; a one-row header on phones.
 
 ## 7. Decisions
 
