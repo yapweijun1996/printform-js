@@ -81,11 +81,14 @@ function render() {
     idLine.textContent = design.no;
     const details = document.createElement("p");
     details.textContent = `${design.style[currentLanguage()]} · ${design.paper} · ${pageCount(design.pages)}`;
-    labels.append(idLine, heading, details);
+    const head = document.createElement("div");
+    head.className = "card-head";
     const type = document.createElement("span");
     type.className = "type-tag";
     type.textContent = typeName(design.type);
-    info.append(labels, type);
+    head.append(idLine, type);
+    labels.append(head, heading, details);
+    info.append(labels);
     card.append(image, info);
     card.addEventListener("click", () => modal.show(design, card));
     return card;
