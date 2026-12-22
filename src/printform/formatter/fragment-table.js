@@ -1,3 +1,5 @@
+import { cloneAuthoredContent } from "../clone-content.js";
+
 // A continuation is a window of the original HTML table grid, not flattened text.
 export function measuredCellLayout(source, width, fail) {
   if (source.tagName !== "TABLE") return {
@@ -57,7 +59,7 @@ export function measuredCellLayout(source, width, fail) {
       fragment.style.width = `${targetWidth}px`;
       fragment.style.boxSizing = "border-box";
       fragment.style.tableLayout = "fixed";
-      if (first && source.caption) fragment.append(source.caption.cloneNode(true));
+      if (first && source.caption) fragment.append(cloneAuthoredContent(source.caption));
       const colgroup = source.ownerDocument.createElement("colgroup");
       widths.forEach(value => {
         const col = source.ownerDocument.createElement("col");

@@ -1,3 +1,5 @@
+import { copyCanvasBitmap } from "./clone-content.js";
+
 // DOM ranges keep markup and Unicode logical order; layout remains the browser's job.
 const ATOMIC_TAGS = new Set(["IMG", "SVG", "CANVAS", "VIDEO", "AUDIO", "IFRAME", "INPUT", "TEXTAREA", "SELECT", "BR", "WBR", "TABLE"]);
 const segmenters = new Map();
@@ -86,6 +88,53 @@ export function contentBoundaries(root) {
   return points;
 }
 
+function listItems(list) {
+  return Array.from(list.children).filter(item => item.localName === "li");
+}
+
+function listStart(list) {
+  const start = Number.parseInt(list.getAttribute("start"), 10);
+  return Number.isNaN(start) ? (list.reversed ? listItems(list).length : 1) : start;
+}
+
+function itemOrdinal(item) {
+  const list = item.parentElement;
+  let ordinal = listStart(list);
+  for (const sibling of listItems(list)) {
+    const value = Number.parseInt(sibling.getAttribute("value"), 10);
+    if (!Number.isNaN(value)) ordinal = value;
+    if (sibling === item) return ordinal;
+    ordinal += list.reversed ? -1 : 1;
+  }
+}
+
+function preserveListItems(root, range, fragment) {
+  const items = fragment.querySelectorAll("li");
+  if (!items.length) return;
+  const originals = Array.from(root.querySelectorAll("li")).filter(item => range.intersectsNode(item));
+  const seenLists = new Set();
+  items.forEach((item, index) => {
+    const original = originals[index];
+    if (original.parentElement?.localName !== "ol") return;
+    const list = item.parentElement;
+    if (list?.localName === "ol" && !seenLists.has(list)) {
+      seenLists.add(list);
+      const sourceList = original.parentElement;
+      const startsAtFirstItem = original === listItems(sourceList)[0];
+      const start = startsAtFirstItem ? listStart(sourceList) : itemOrdinal(original);
+      if (!startsAtFirstItem || start !== listStart(list)) list.start = start;
+    } else if (item.parentNode === fragment && root.localName === "ol" && !seenLists.has(fragment)) {
+      seenLists.add(fragment);
+      // The caller supplies the shallow root wrapper when the row itself is a list.
+      item.value = itemOrdinal(original);
+    }
+    if (original.contains(range.startContainer)) {
+      item.style.listStyleType = "none";
+      item.style.listStyleImage = "none";
+    }
+  });
+}
+
 export function cloneContentRange(root, points, start, end) {
   const range = root.ownerDocument.createRange();
   range.setStart(points[start].node, points[start].offset);
@@ -104,5 +153,11 @@ export function cloneContentRange(root, points, start, end) {
     ancestor = ancestor.parentNode;
   }
   if (content !== fragment) fragment.append(content);
+  const canvases = fragment.querySelectorAll("canvas");
+  if (canvases.length) {
+    const originals = Array.from(root.querySelectorAll("canvas")).filter(canvas => range.intersectsNode(canvas));
+    canvases.forEach((canvas, index) => copyCanvasBitmap(originals[index], canvas));
+  }
+  preserveListItems(root, range, fragment);
   return fragment;
 }

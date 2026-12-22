@@ -125,8 +125,7 @@ export function attachRenderingMethods(FormatterClass) {
     if (!sections.footerPagenum) {
       return;
     }
-    const clone = sections.footerPagenum.cloneNode(true);
-    container.appendChild(clone);
+    const clone = DomHelpers.appendClone(container, sections.footerPagenum);
     this.registerPageNumberClone(clone);
     if (logFn) {
       logFn(`append ${FOOTER_PAGENUM_VARIANT.className} page ${this.currentPage}`);

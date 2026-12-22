@@ -16,6 +16,7 @@ import { attachPaginationFinalizeMethods } from "./pagination-finalize.js";
 import { createPrintformDebugSession } from "../debug.js";
 import { expandMeasuredRows, resetFragmentMetadata } from "./measured-rows.js";
 import { applyNUpGeometry } from "./n-up-geometry.js";
+import { cloneAuthoredContent } from "../clone-content.js";
 
 export class PrintFormFormatter {
   constructor(formEl, config, overrides = {}) {
@@ -61,7 +62,7 @@ export class PrintFormFormatter {
 
     const logFn = this.debug ? this.log.bind(this) : null;
     const source = this.formEl;
-    const workingForm = source.cloneNode(true);
+    const workingForm = cloneAuthoredContent(source);
     let container;
     try {
       resetFragmentMetadata(workingForm);
