@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { newProject, designOf, compileProject } from '../studio-v3/model.js';
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { FOOTER_OVERRIDES, flowFooterFixture, fractionalFooterFixture } from "../tests/fixtures/footer-flow.js";
 
@@ -163,17 +164,17 @@ test("an oversized signature rejects atomically and preserves source listeners",
 for (const supplied of ["(1,234.5600)", "123.450 kg"]) {
   test(`compiled raw financial binding ${supplied} reaches real clipping inspection without coercion`, async ({ page }, info) => {
     await host(page);
-    const result = await page.evaluate(async supplied => {
-      const { newProject, designOf, compileProject } = await import("/studio-v3/model.js");
+    // Compile in Node: studio-v3 sources import engine files that the built site does not publish.
+    const project = newProject(), design = designOf(project);
+    design.columns = design.columns.filter(field => ["description", "amount"].includes(field.id))
+      .map(field => ({ ...field, width: 50, format: "" }));
+    for (const id of ["header", "customer", "totals", "footer"]) design.blocks[id].enabled = false;
+    project.sampleData.items = [{ description: "Fictional source reference", amount: supplied }];
+    const result = await page.evaluate(async compiled => {
       const { bindTemplate } = await import("/document-core/core/binding.js");
       const { inspectMonetaryTokens } = await import("/document-core/core/monetary-inspection.js");
       const { inspectRenderedDocument } = await import("/document-core/core/acceptance.js");
-      const project = newProject(), design = designOf(project);
-      design.columns = design.columns.filter(field => ["description", "amount"].includes(field.id))
-        .map(field => ({ ...field, width: 50, format: "" }));
-      for (const id of ["header", "customer", "totals", "footer"]) design.blocks[id].enabled = false;
-      project.sampleData.items = [{ description: "Fictional source reference", amount: supplied }];
-      const compiled = compileProject(project, design), template = document.createElement("template");
+      const template = document.createElement("template");
       template.innerHTML = compiled.templateHtml;
       const style = document.createElement("style"); style.textContent = compiled.themeCss;
       document.head.append(style);
@@ -193,7 +194,7 @@ for (const supplied of ["(1,234.5600)", "123.450 kg"]) {
       const clipped = inspect();
       if (original === null) node.removeAttribute("style"); else node.setAttribute("style", original);
       return { baseline, clipped, recovered: inspect(), source: compiled.sampleData.items[0].amount };
-    }, supplied);
+    }, compileProject(project, design));
     expect(result).toEqual({
       baseline: { unreadable: false, rejected: false, value: supplied },
       clipped: { unreadable: true, rejected: true, value: supplied },

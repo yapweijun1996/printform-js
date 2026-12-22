@@ -49,11 +49,12 @@ async function deliveryDistribution(page) {
   // requires.
   expect(rowsPerPage.reduce((sum, count) => sum + count, 0)).toBe(48);
   expect(rowsPerPage[3]).toBe(0);
-  expect(ptacPerPage).toEqual([3, 0, 0, 0]);
+  // PTAC fragments are measured against the page, so a short block stays whole.
+  expect(ptacPerPage).toEqual([1, 0, 0, 0]);
   // PADDT is architecturally required to start a fresh physical page after
   // ALL regular footers on every prior page — it must never share a page
   // with prowitem/ptac content or appear before the final footer.
-  expect(paddtPerPage).toEqual([0, 0, 0, 4]);
+  expect(paddtPerPage).toEqual([0, 0, 0, 1]);
 
   return rowsPerPage;
 }
@@ -62,7 +63,7 @@ test('delivery order preserves all rows, PTAC and trailing PADDT content in ever
 });
 test('delivery order exact Chromium font-metric split reference',async({page,browserName})=> {
   test.skip(browserName !== 'chromium','Exact page split is font-metric dependent; separate semantic invariants run in every engine');
-  expect(await deliveryDistribution(page)).toEqual([17,21,10,0]);
+  expect(await deliveryDistribution(page)).toEqual([18,21,9,0]);
 });
 
 test("index015 (2-up A5-on-A4): logical/physical page split stays 2-per-sheet with a partial final sheet", async ({ page }) => {

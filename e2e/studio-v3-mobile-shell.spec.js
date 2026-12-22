@@ -51,10 +51,14 @@ for (const [width,height] of [[390,844],[360,640],[320,568]]) {
     await more.click();
     const menuRect=await menu.boundingBox(), backdrop=page.locator('#mobile-menu-backdrop'), backdropRect=await backdrop.boundingBox();
     if (width===320 && height===568) {
+      // The menu fits at 568px, so shorten the viewport to exercise scrolling.
+      await page.setViewportSize({width,height:420});
       const geometry=await menu.evaluate(node=>({bottom:node.getBoundingClientRect().bottom,viewportHeight:innerHeight,height:node.clientHeight,scrollHeight:node.scrollHeight,overflowY:getComputedStyle(node).overflowY}));
       expect(geometry.bottom).toBeLessThanOrEqual(geometry.viewportHeight);
       expect(geometry.overflowY).toBe('auto'); expect(geometry.scrollHeight).toBeGreaterThan(geometry.height);
       await menu.evaluate(node=>{ node.scrollTop=44; }); expect(await menu.evaluate(node=>node.scrollTop)).toBeGreaterThan(0);
+      await menu.evaluate(node=>{ node.scrollTop=0; });
+      await page.setViewportSize({width,height});
     }
     const point={x:(backdropRect.x+menuRect.x)/2,y:menuRect.y+menuRect.height/2};
     expect(point.x).toBeLessThan(menuRect.x); expect(point.x).toBeGreaterThan(backdropRect.x);

@@ -44,7 +44,8 @@ export async function upgradeServer() {
     let file = path.resolve(root,`.${decodeURIComponent(url.pathname)}`);
     if (!file.startsWith(root+path.sep)) { response.writeHead(404); response.end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file,'index.html');
-    if (fail && file.includes(`/releases/${NEXT}/styles.css`)) { response.writeHead(200,{'Content-Type':'text/css'}); response.end('/* partial deployment */'); return; }
+    // Match the URL, not the file path: Windows paths use backslashes and would never match.
+    if (fail && url.pathname.endsWith(`/releases/${NEXT}/styles.css`)) { response.writeHead(200,{'Content-Type':'text/css'}); response.end('/* partial deployment */'); return; }
     if (!fs.existsSync(file)) { response.writeHead(404); response.end(); return; }
     response.writeHead(200,{'Content-Type':types[path.extname(file)] || 'application/octet-stream','Cache-Control':'no-store'});
     response.end(fs.readFileSync(file));
