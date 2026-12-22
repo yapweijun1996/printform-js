@@ -1,4 +1,5 @@
 import { DomHelpers } from "../dom.js";
+import { cloneAuthoredContent } from "../clone-content.js";
 
 // Opt-in prose flow. Direct children are semantic, indivisible clauses; the
 // engine chooses physical column/page boundaries, never the document author.
@@ -51,7 +52,7 @@ export function packColumnFragment(row, children, start, page, limit, gap) {
   let end = start;
   for (const lane of fragment.children) {
     while (end < children.length) {
-      const clone = children[end].cloneNode(true);
+      const clone = cloneAuthoredContent(children[end]);
       lane.append(clone);
       if (!fits()) { clone.remove(); break; }
       end += 1;
@@ -65,13 +66,13 @@ export function packColumnFragment(row, children, start, page, limit, gap) {
     const count = end - start;
     let best = count, bestHeight = Infinity;
     for (let split = 1; split <= count; split += 1) {
-      left.replaceChildren(...children.slice(start, start + split).map(node => node.cloneNode(true)));
-      right.replaceChildren(...children.slice(start + split, end).map(node => node.cloneNode(true)));
+      left.replaceChildren(...children.slice(start, start + split).map(cloneAuthoredContent));
+      right.replaceChildren(...children.slice(start + split, end).map(cloneAuthoredContent));
       const height = DomHelpers.measureHeightRaw(fragment);
       if (fits() && height < bestHeight) { best = split; bestHeight = height; }
     }
-    left.replaceChildren(...children.slice(start, start + best).map(node => node.cloneNode(true)));
-    right.replaceChildren(...children.slice(start + best, end).map(node => node.cloneNode(true)));
+    left.replaceChildren(...children.slice(start, start + best).map(cloneAuthoredContent));
+    right.replaceChildren(...children.slice(start + best, end).map(cloneAuthoredContent));
   }
   return { fragment, end };
 }

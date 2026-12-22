@@ -1,4 +1,5 @@
 import { DomHelpers } from "../dom.js";
+import { cloneAuthoredContent } from "../clone-content.js";
 import { cloneContentRange, contentBoundaries, hasGeneratedContent, isKeepTogetherContent } from "../text-ranges.js";
 import { wordCeilingEnd } from "../text.js";
 import { measuredCellLayout } from "./fragment-table.js";
@@ -114,7 +115,7 @@ export function fragmentMeasuredRow(row, { height, firstHeight = height, width, 
             target.append(cloneContentRange(cell.source, flow.points, flow.cursor, selected));
           } else if (flow.policy === "repeat" || (flow.policy === "first" && !flow.emitted) ||
             (flow.policy === "last" && cell.end <= endRow)) {
-            target.append(...Array.from(cell.source.childNodes, node => node.cloneNode(true)));
+            target.append(...Array.from(cell.source.childNodes, cloneAuthoredContent));
           }
         });
         if (!fits(fragment, budget, width)) {
