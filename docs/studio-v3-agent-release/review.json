@@ -185,15 +185,19 @@
   },
   {
    "entries": {
-    "printform.agent.retrieve_page": "ad80f0c60183c3cbed3a9e428ddb4f68844e4dc7f798d08cb04d030de984fd04"
+    "printform.agent.retrieve_page": "9334674b2ebbbe22195afb01709e85ad100176745aeff1cb24766f2a81f87026"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Observation composer and pixel observation browser tests passed under that policy, and the related unit tests pass.",
    "evidence": [
-    "e2e/studio-v3-observation-composer.spec.js"
+    "e2e/studio-v3-observation-composer.spec.js",
+    "e2e/studio-v3-pixel-observation.spec.js",
+    "tests/studio-v3-pixel-observation.test.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -383,15 +387,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_list": "0a679106b027459e35e7946ba4a35146e6165c450cf51dd2f23c0ae38692b452"
+    "printform.agent.workspace_list": "e6411e97a7309bfd825254803703226afef850d1fac01dfdbebe7d1119f3e57e"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -426,15 +435,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_read": "af0a6bd8d278fc0a7395ab5ed23d633c078ee7da1147c01626347dcb1434a402"
+    "printform.agent.workspace_read": "df5bf1fd8a5312896fad1a65e069350d9db923d611e7d63dbe7b829f2c82c65a"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -469,15 +483,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_search": "0ff7a2831aba29c585a865ebf97c6636e5ba085ee71a0b9dd01314718acc2e10"
+    "printform.agent.workspace_search": "8896786759a128510a5e80cf7f66f4c337405ec2d90320177ac37cab23168a36"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -512,15 +531,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_write": "2d80d70381ec4ac7b768cd5840e0c12742ee80c00ebb53ce84f5c656c318eaa6"
+    "printform.agent.workspace_write": "518aeafad26ccabb619319c82166cdad3d82157f1e5861af4994750b09878503"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -555,15 +579,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_patch": "f03c0a08807aec4a160aa2ee2e543c0f55e772d07edbbc35fb6ceca685da3c2b"
+    "printform.agent.workspace_patch": "d9c6641769a2627e3d1f666fd4a194477c071ab4235aeea9b62ab9e6a0a23a05"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -598,15 +627,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_run": "39031e220fa695ec381a65a39e9cd37a6d32badbd1bb6688dfa290138f99a7f7"
+    "printform.agent.workspace_run": "601f56fb09568f01b880fc9890a61fa5afa72081f23e5066e2219fd3ef421f21"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -641,15 +675,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_diff": "cc436e3a50f2b85ee33b8d87b2ccbc0db4d69d750b816022ac1d15ed21041874"
+    "printform.agent.workspace_diff": "8365f909fefee5b7e56edeb7aa7da3dda07c61cdf377a54cfdc0a0ead7d4d7d5"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -684,15 +723,20 @@
   },
   {
    "entries": {
-    "printform.agent.workspace_artifacts": "1364cc5e145a3ef16be11f2903314b57dc8d147980b3fbf6edb9194aea36476a"
+    "printform.agent.workspace_artifacts": "6826c0f650424a658f4c289990d4ebe2642545d5baf8ac6c3b23414a839b5298"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -727,15 +771,20 @@
   },
   {
    "entries": {
-    "printform.agent.import_artifact": "4b10d12b867727f63574bcf85c8dfce5da2ba9f2e14f481b65097553a81b43f5"
+    "printform.agent.import_artifact": "c2bc6aacc67e5f2048948b38c03e3f0d4769b62c4064bc8dba81c6431663cb37"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
@@ -1145,15 +1194,20 @@
   },
   {
    "entries": {
-    "printform.knowledge.source-workspace": "bc656f5cefed2366e789641f4111c772e3a17894354755721a607d2ffc112323"
+    "printform.knowledge.source-workspace": "98409943c1ed85e63a763f542fc6061d1a8c5e44e75fa3b212b2272d6a75bec0"
    },
    "disposition": "no-impact",
-   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path in the five reference files that this tool depends on. The tool contract and its guide do not mention PDF visual previews, and agent-knowledge.js already states that PDF text and positions reveal no colors; the cited evaluation passes.",
+   "justification": "Security fix fbbfa73 (2026-11-24) moved PDF references onto a text-only path; the contract and guide do not mention PDF visual previews. Merge 87e8c6e (2026-12-22) added a Content-Security-Policy to studio-v3/index.html and an allowlist sanitizer for preview thumbnails; neither changes this contract or guide. Source companion browser tests passed with the policy enforced on runner port 4317 against a synthetic companion, and the cited unit tests pass. Docker-sealed runner evaluations were not run.",
    "evidence": [
-    "coding-runner/docker.integration.test.mjs"
+    "tests/studio-v3-source-network-permission.test.js",
+    "tests/studio-v3-source-authority.test.js",
+    "tests/studio-v3-source-lifecycle.test.js",
+    "e2e/studio-v3-source-update.spec.js"
    ],
    "causes": [
     "studio-v3/ai-reference-files.js",
+    "studio-v3/index.html",
+    "studio-v3/preview.js",
     "studio-v3/reference-files.js",
     "studio-v3/reference-limits.js",
     "studio-v3/reference-pdf-errors.js",
