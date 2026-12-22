@@ -76,8 +76,9 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       currentHeight = this.measureContentHeight(this.getCurrentPageContainer(outputContainer), pageContext.repeatingHeight);
     }
     const delegatedBreak = explicitBreak && (hasFooterCombo || isSubtotal || isFooter || row.dataset.pfColumns === "2");
-    const moveForBreak = breakBeforeRow && Boolean(this.getCurrentPageContainer(outputContainer)
-      .querySelector(".prowitem_processed, .ptac-rowitem_processed, .paddt-rowitem_processed"));
+    // Real rows may explicitly start on page two; empty markers need preceding rows.
+    const moveForBreak = explicitBreak || (breakBeforeRow && Boolean(this.getCurrentPageContainer(outputContainer)
+      .querySelector(".prowitem_processed, .ptac-rowitem_processed, .paddt-rowitem_processed")));
     // Resolve explicit breaks before inserting the destination table header.
     if ((moveForBreak && !delegatedBreak) ||
         (!breakBeforeRow && shouldMoveKeepWithNextGroup(this, this.getCurrentPageContainer(outputContainer), sections, index))) {

@@ -68,7 +68,7 @@ for (const kind of ["ancestor", "stylesheet"]) {
   });
 }
 
-async function render(page, html, rootStyle = "") {
+async function render(page, html, rootStyle = "", formatOverrides = {}) {
   await openFixture(page);
   return page.evaluate(({ html, rootStyle, overrides }) => {
     const form = document.createElement("div");
@@ -79,7 +79,7 @@ async function render(page, html, rootStyle = "") {
     const output = window.PrintForm.format(form, overrides);
     return Array.from(output.querySelectorAll(".printform_page"), page =>
       Array.from(page.querySelectorAll(".prowheader_processed, .prowitem_processed"), node => node.textContent));
-  }, { html, rootStyle, overrides });
+  }, { html, rootStyle, overrides: { ...overrides, ...formatOverrides } });
 }
 
 for (const style of ["visibility:hidden", "position:absolute;left:-10000px"]) {
@@ -107,7 +107,16 @@ test("leading, consecutive and trailing break markers do not add blank pages", a
     .toEqual([["ROW1"], ["AFTER"]]);
 });
 
-test("a break before the first nonempty row does not add a blank page", async ({ page }) => {
+test("honors an explicit break on the first nonempty row", async ({ page }) => {
   expect(await render(page, row("FIRST", "", "tb_page_break_before") + row("SECOND")))
-    .toEqual([["FIRST", "SECOND"]]);
+    .toEqual([[], ["FIRST", "SECOND"]]);
+});
+
+test("keeps the document header on page one when the first body row has an explicit break", async ({ page }) => {
+  const html = '<div class="pheader" style="height:40px">HDR</div>' +
+    row("FOOTER", "", "tb_page_break_before");
+  expect(await render(page, html, "", { repeatHeader: false })).toEqual([[], ["FOOTER"]]);
+  const pages = page.locator(".printform_page");
+  await expect(pages.nth(0)).toHaveText("HDR");
+  await expect(pages.nth(1)).toHaveText("FOOTER");
 });

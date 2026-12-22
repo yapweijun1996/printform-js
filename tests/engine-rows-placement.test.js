@@ -130,8 +130,16 @@ describe("bug 6: zero-height break markers", () => {
     expect(pageContents(api.format(form, overrides))).toEqual([["ROW1"], ["AFTER"]]);
   });
 
-  it("does not add a blank page before the first nonempty row with an explicit break", () => {
+  it("honors an explicit break on the first nonempty row", () => {
     const form = formWith(row("FIRST", "", "tb_page_break_before") + row("SECOND"));
-    expect(pageContents(api.format(form, overrides))).toEqual([["FIRST", "SECOND"]]);
+    expect(pageContents(api.format(form, overrides))).toEqual([[], ["FIRST", "SECOND"]]);
+  });
+
+  it("keeps the document header on page one when the first body row has an explicit break", () => {
+    const form = formWith('<div class="pheader" style="height:40px">HDR</div>' +
+      row("FOOTER", "", "tb_page_break_before"));
+    const output = api.format(form, { ...overrides, repeatHeader: false });
+    expect(Array.from(output.querySelectorAll(".printform_page"), page => page.textContent))
+      .toEqual(["HDR", "FOOTER"]);
   });
 });
