@@ -12,7 +12,7 @@
 - `src/printform/` owns the browser-based pagination engine and its public behavior.
 - `document-core/` owns shared document contracts; `gallery/` and `studio-v3/` own their respective applications; `coding-runner/` owns isolated source execution.
 - Studio v3 is the active Production Pilot. Studio v1 and v2 are retired editors; their documents and acceptance records are historical.
-- Start task investigation with [TASK.md](TASK.md) and the relevant current documents:
+- Start task investigation with [CONTEXT.md](CONTEXT.md), [FEATURE_MAP.md](FEATURE_MAP.md), [TASK.md](TASK.md) and the relevant current documents:
   - [Studio v3](docs/STUDIO_V3.md), [sequential backlog](docs/SEQUENTIAL_BACKLOG_2026-11-17.md) and [coding-agent acceptance](docs/STUDIO_V3_CODING_AGENT_ACCEPTANCE.md) for Studio work.
   - [Pagination engine research](docs/PAGINATION_ENGINE_RESEARCH_2026-12-08.md) and [configuration reference](docs/CONFIGURATION.md) for engine work.
   - [Codebase review, 2026-12-18](docs/CODEBASE_REVIEW_2026-12-18.md) for recorded defects, outstanding decisions and follow-up work. Verify dated findings against current evidence.

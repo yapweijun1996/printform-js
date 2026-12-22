@@ -5,6 +5,8 @@ const MAIN_CONFIG_METADATA = [
   { key: "orientation", category: "纸张尺寸", categoryEn: "Paper Size", description: "纸张方向", descriptionEn: "Paper orientation", options: ["portrait", "landscape"] },
   { key: "dpi", category: "纸张尺寸", categoryEn: "Paper Size", description: "DPI 设置,用于从预设纸张大小计算像素尺寸", descriptionEn: "DPI used to derive pixel dimensions from the preset paper size" },
   { key: "nUp", category: "N-Up 打印", categoryEn: "N-Up Printing", description: "每个物理页面包含的逻辑页面数量", descriptionEn: "Number of logical pages packed into one physical sheet" },
+  { key: "amountDecimals", category: "金额累计", categoryEn: "Amount Totals", description: "本页小计与承前页/转下页金额的小数位 (0-6)", descriptionEn: "Decimal places of page subtotal and brought/carried forward amounts (0-6)" },
+  { key: "amountLocale", category: "金额累计", categoryEn: "Amount Totals", description: "打印金额的语言区域,决定千分位与小数分隔符", descriptionEn: "Locale that sets the thousands and decimal separators of printed amounts" },
   { key: "showLogicalPageNumber", category: "N-Up 打印", categoryEn: "N-Up Printing", description: "显示逻辑页码 (Page 1 of 3)", descriptionEn: "Show logical page numbers (Page 1 of 3)" },
   { key: "showPhysicalPageNumber", category: "N-Up 打印", categoryEn: "N-Up Printing", description: "显示物理页码 (Sheet 1 of 2)", descriptionEn: "Show physical page numbers (Sheet 1 of 2)" },
   { key: "heightOfDummyRowItem", category: "虚拟行填充", categoryEn: "Dummy Row Filling", description: "虚拟行项目的高度(像素)", descriptionEn: "Height of each dummy row item in pixels" },

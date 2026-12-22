@@ -40,3 +40,19 @@ Two first attempts were rejected during review. The E5 fix first moved splittabl
 2. Maintainability, not started: about 43 source files would exceed 300 lines at a 120-column format (`studio-v3/agent-registry.js` has a 1,963-character line); `CODE_STRUCTURE.md` and `DESIGN.md` still describe retired `studio/` and `studio-v2/`.
 3. `CHANGELOG.md` and `TASK.md` are at the 300-line limit; the changelog needs a split.
 4. Follow-up the same day: eight of the nine long-failing Chromium specs were test-side faults and are fixed. The ninth (`golden-pagination` demo001) exposed blank space and a split sentence from 200-word terms chunks; long terms now fill the page remainder (demo001 8 to 6 pages; demo002, index013, index014 and index017 also lose pages, with identical text).
+
+## Later the same day: purchase order layout and per-page amounts
+
+- `demo002.html` was redesigned as a four-page purchase order with the sign-off as a `prowitem_footer` row.
+- The engine gained opt-in page subtotal and brought / carried forward lines (`src/printform/formatter/carry-forward.js`). Labels come from the template; `data-amount-decimals` and `data-amount-locale` set the number format.
+- The filler paragraphs in `demo002.html` were replaced with sample terms marked as demonstration only.
+- Pushed and deployed at `e98a33b`; the live page showed subtotals 88,075.00 and 68,190.00.
+
+| Check | Result |
+| --- | --- |
+| Chromium, full suite in 8 shards | 701 passed, 3 skipped. Shards 1 to 6 ran before the subtotal and locale edit, which only affects forms with amount lines |
+| `carry-forward` spec, three browsers, final code | 30 passed |
+| Vitest | The 17 files with failures were rerun on `main` and on the branch: no failure was new |
+| Full Firefox and WebKit suites, real printer, ERP documents | Not run |
+
+Open: the ERP must output `data-pf-amount` to use the amount lines; print one sample with long terms before upgrading its bundle.

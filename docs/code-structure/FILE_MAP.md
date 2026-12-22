@@ -31,6 +31,8 @@ src/
         ├── row-header-policy.js         # Row-header repeat policy + max repeating header height
         ├── segments-ptac.js             # PTAC registration only
         ├── segments-paddt.js            # PADDT registration only
+        ├── carry-forward.js             # [DOM] Opt-in page subtotal and brought/carried forward amounts
+        ├── column-flow.js               # [DOM] Two-column terms
         ├── measured-rows.js             # [mixed] continuationBudget + pre-fragment oversized rows
         ├── fragment-row.js              # [DOM] Measured row fragmentation (cut search with fits())
         ├── split-search.js              # [mixed] ENG-04 cut search [pure]; line-geometry estimate [DOM]

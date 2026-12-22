@@ -1,6 +1,6 @@
 # PrintForm.js 配置参考
 
-> 自动生成于: 2026-07-19T03:19:30.822Z
+> 自动生成于: 2026-12-22T10:19:38.859Z
 > 来源: src/printform/config.js
 
 ## 使用说明
@@ -84,6 +84,13 @@
 | `data-repeat-footer005` | Boolean | false | 每页重复 .pfooter005 页脚 |
 | `data-repeat-footer-logo` | Boolean | false | 每页重复 .pfooter_logo 页脚 Logo |
 | `data-repeat-footer-pagenum` | Boolean | false | 每页重复 .pfooter_pagenum 页码区域 |
+
+### 金额累计
+
+| HTML 属性 | 类型 | 默认值 | 说明 |
+|-----------|------|--------|------|
+| `data-amount-decimals` | Number | 2 | 本页小计与承前页/转下页金额的小数位 (0-6) |
+| `data-amount-locale` | String | en-US | 打印金额的语言区域,决定千分位与小数分隔符 |
 
 ---
 

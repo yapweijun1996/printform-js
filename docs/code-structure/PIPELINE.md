@@ -80,6 +80,8 @@ Every verdict comes from real browser layout. See the
 - updates logical/physical page numbers
 - sets final page heights without forcing `min-height`
 
+Order of the last steps in `PrintFormFormatter.format()`: page totals, then per-page amounts (`carry-forward.js`, only when the form has amount lines), then deferred filler rows, then page heights. Amounts are filled before the filler so that a hidden line's space is refilled; on such a page the filler goes above a `prowitem_footer` sign-off.
+
 Output:
 - original `.printform` is removed
 - new `.printform_formatter_processed` container is inserted
