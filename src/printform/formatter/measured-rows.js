@@ -14,22 +14,38 @@ export function resetFragmentMetadata(form) {
 
 // Body height available to one row on a fresh continuation page.
 export function continuationBudget(formatter, sections, heights, footerState, row) {
-  const headerHeight = heights.header || 0;
-  const docInfoHeight = sections.docInfos.reduce((sum, info) => sum + (heights.docInfos[info.key] || 0), 0);
+  const headerHeight = formatter.config.repeatHeader ? heights.header || 0 : 0;
+  const docInfoHeight = sections.docInfos.reduce((sum, info) =>
+    sum + (formatter.config[info.repeatFlag] ? heights.docInfos[info.key] || 0 : 0), 0);
   const tableId = formatter.getRowTableId(row);
   const rowHeaderHeight = formatter.shouldSkipRowHeaderForRow(row) || !formatter.getSectionRowHeader(sections, tableId)
     ? 0 : (heights.rowHeaders?.[tableId] ?? heights.rowHeader ?? 0);
-  // An indivisible group inside splittable notes needs the continuation
-  // window too; the surrounding prose still uses ordinary Range splitting.
-  const atomic = isKeepTogetherContent(row, true);
-  const headerReservation = atomic && !formatter.config.repeatHeader ? 0 : headerHeight;
-  const docInfoReservation = atomic ? sections.docInfos.reduce((sum, info) =>
-    sum + (formatter.config[info.repeatFlag] ? heights.docInfos[info.key] || 0 : 0), 0) : docInfoHeight;
-  return formatter.config.papersizeHeight - headerReservation - docInfoReservation - rowHeaderHeight - footerState.repeating;
+  // A first-only table header may still move with its first business row.
+  return formatter.config.papersizeHeight - headerHeight - docInfoHeight - rowHeaderHeight - footerState.repeating;
+}
+
+function fragmentWithFirstPageBudget(row, options, firstHeight) {
+  const { height } = options;
+  if (firstHeight > 0 && firstHeight < height) {
+    // Preserve existing fragment boundaries when the original budget works.
+    // If it fails, let later fragments use the full continuation window.
+    for (const budget of [{ height: firstHeight }, { height, firstHeight }]) {
+      try {
+        return fragmentMeasuredRow(row, { ...options, ...budget });
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+      }
+    }
+  }
+  // Content that cannot start on the first page may fit on a continuation.
+  return fragmentMeasuredRow(row, options);
 }
 
 export function expandMeasuredRows(formatter, sections, heights, footerState) {
   const documentId = ++documentSequence;
+  const firstHeaderHeight = formatter.config.repeatHeader ? 0 : heights.header || 0;
+  const firstDocInfoHeight = sections.docInfos.reduce((sum, info) =>
+    sum + (formatter.config[info.repeatFlag] ? 0 : heights.docInfos[info.key] || 0), 0);
   return sections.rows.flatMap((row, index) => {
     if (row.hasAttribute("data-pf-columns")) {
       columnFlowChildren(row);
@@ -41,11 +57,12 @@ export function expandMeasuredRows(formatter, sections, heights, footerState) {
     // Totals/subtotal combinations retain their atomic business semantics.
     if (formatter.isSubtotalRow(row) || formatter.isFooterRow(row)) return [row];
     const height = continuationBudget(formatter, sections, heights, footerState, row);
-    const fragments = fragmentMeasuredRow(row, {
+    const firstHeight = isKeepTogetherContent(row, true) ? height : height - firstHeaderHeight - firstDocInfoHeight;
+    const fragments = fragmentWithFirstPageBudget(row, {
       height, width: formatter.config.papersizeWidth, sourceId: `pf-${documentId}-${index}`,
       maxWords: formatter.isPaddtRow(row) ? formatter.paddtConfig.paddtMaxWordsPerSegment
         : formatter.isPtacRow(row) ? DEFAULT_READABILITY_WORD_LIMIT : Infinity
-    });
+    }, firstHeight);
     if (fragments.length > 1 || fragments[0] !== row) row.replaceWith(...fragments);
     return fragments;
   });
