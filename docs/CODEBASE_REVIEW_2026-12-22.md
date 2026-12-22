@@ -31,7 +31,7 @@ Two first attempts were rejected during review. The E5 fix first moved splittabl
 | --- | --- |
 | Vitest, three shards | 19 failures against 22 before the work. The only two names not in the earlier list are in `studio-v3-agent-knowledge-sync`, which failed as a whole file before; run alone it has one known CRLF failure |
 | Chromium, engine specs and OBS-05 | 206 passed, 7 failed. The same 7 fail before the fixes (footer-flow 2, golden 3, pf057 2) |
-| Chromium, Studio and Gallery specs | Two specs fail before and after (`studio-v3-mobile-shell` 320x568, `studio-v3-upgrade` line 100). The others passed across batched runs; no single full run |
+| Chromium, Studio and Gallery specs | Two specs fail before and after (`studio-v3-mobile-shell` 320x568, `studio-v3-upgrade` line 100). The others passed across batched runs; no single full run. These batches ran before the last first-row break fix; after it only the engine specs and OBS-05 were rerun |
 | Firefox, WebKit, real devices, deployed site | Not run |
 
 ## Open items
