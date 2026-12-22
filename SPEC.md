@@ -101,7 +101,7 @@ E13-SERVER 接受测试位于 `tests/studio-v2/server-transaction.test.js`，覆
 | 行头跳过 | `without_prowheader`/`tb_without_rowheader` 行级豁免；PTAC/PADDT 有独立 `repeat_*_rowheader` 开关 |
 | PADDT 后置 | PADDT 行在全部常规页脚之后另起物理页渲染，仅带 logo 与页码页脚，docinfo 按 `repeat_paddt_docinfo*` 过滤 |
 | 纸张预设 | `data-paper-size`（A4/A5/LETTER/LEGAL）+ `data-orientation` + `data-dpi` 可代替手工宽高；手工值优先 |
-| 长文切分 | PTAC/PADDT 段落按 `*_max_words_per_segment`（默认 200 词）切成多段 |
+| 长文切分 | PTAC/PADDT 段落按 `*_max_words_per_segment`（默认 200 词）切成多段；超过 200 词的 PTAC 段落按行填满页面剩余空间，`data-pf-split-row="false"` 保持按段切分 |
 
 ### 1.3 交付物
 

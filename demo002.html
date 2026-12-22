@@ -84,7 +84,7 @@
     <div class="printform paper_width" data-papersize-width="750" data-papersize-height="1120"
         data-repeat-header="y" data-repeat-rowheader="y" data-repeat-footer="y" data-repeat-footer-logo="y"
         data-repeat-footer-pagenum="y" data-repeat-docinfo="y" data-repeat-docinfo002="n" data-repeat-docinfo003="n"
-        data-repeat-ptac-rowheader="n" data-insert-dummy-row-item-while-format-table="n"
+        data-repeat-ptac-rowheader="n" data-insert-dummy-row-item-while-format-table="y" data-height-of-dummy-row-item="4"
         data-insert-dummy-row-while-format-table="y">
 
         <div class="pheader">
@@ -164,10 +164,16 @@
         <div class="prowitem"><div class="po-wrap"><table class="po-table"><tr><td class="c-no">33</td><td class="c-desc">Dumpster Rental (20 Yard)</td><td class="c-unit">Load</td><td class="c-qty">5</td><td class="c-rate">450.00</td><td class="c-amt">2,250.00</td></tr></table></div></div>
         <div class="prowitem"><div class="po-wrap"><table class="po-table alt"><tr><td class="c-no">34</td><td class="c-desc">Site Cleaning Services</td><td class="c-unit">Hrs</td><td class="c-qty">100</td><td class="c-rate">25.00</td><td class="c-amt">2,500.00</td></tr></table></div></div>
 
-        <!-- Order total and sign-off follow the last item and appear once. -->
+        <!-- The total follows the last item. -->
         <div class="prowitem" data-pf-keep-together="true">
             <div class="po-wrap">
                 <div class="po-total"><span>34 line items</span><div><em>Order Total ($)</em><strong>156,265.00</strong></div></div>
+            </div>
+        </div>
+
+        <!-- Sign-off appears once; a footer row is pushed to the bottom of its page by filler rows. -->
+        <div class="prowitem prowitem_footer signature-block">
+            <div class="po-wrap">
                 <div class="po-sign">
                     <div><span class="label">Authorized Signature</span><div class="rule"></div>John Doe, Project Manager<br>Apex Construction Ltd.</div>
                     <div><span class="label">Accepted By Vendor</span><div class="rule"></div>MegaSteel Supplies Inc.<br>Date:</div>
