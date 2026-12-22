@@ -1,6 +1,6 @@
 # Codebase review and fixes — 2026-12-22
 
-Scope: a follow-up to the [2026-12-18 review](CODEBASE_REVIEW_2026-12-18.md) covering the pagination engine, Studio v3 and coding-runner security, dependencies and maintainability. Fixes are on branch `fix/review-20261222`; they are not merged to `main` or deployed.
+Scope: a follow-up to the [2026-12-18 review](CODEBASE_REVIEW_2026-12-18.md) covering the pagination engine, Studio v3 and coding-runner security, dependencies and maintainability. Fixes were made on branch `fix/review-20261222` and merged to `main`.
 
 ## Engine defects (fixed)
 
@@ -31,7 +31,7 @@ Two first attempts were rejected during review. The E5 fix first moved splittabl
 | --- | --- |
 | Vitest, three shards | 19 failures against 22 before the work. The only two names not in the earlier list are in `studio-v3-agent-knowledge-sync`, which failed as a whole file before; run alone it has one known CRLF failure |
 | Chromium, engine specs and OBS-05 | 206 passed, 7 failed. The same 7 fail before the fixes (footer-flow 2, golden 3, pf057 2) |
-| Chromium, Studio and Gallery specs | Two specs fail before and after (`studio-v3-mobile-shell` 320x568, `studio-v3-upgrade` line 100). The others passed across batched runs; no single full run. These batches ran before the last first-row break fix; after it only the engine specs and OBS-05 were rerun |
+| Chromium, Studio and Gallery specs, final build | 476 run in batches: 474 passed, 2 failed. Both fail before the fixes too (`studio-v3-mobile-shell` 320x568, `studio-v3-upgrade` line 100) |
 | Firefox, WebKit, real devices, deployed site | Not run |
 
 ## Open items
