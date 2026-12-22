@@ -114,7 +114,8 @@ function savedPrompt(page) {
   return page.evaluate(key=>JSON.parse(sessionStorage.getItem(key) || 'null')?.ai?.prompt,RECOVERY);
 }
 
-test.use({viewport:{width:1440,height:900},launchOptions:{chromiumSandbox:true}});
+// The synthetic companion uses an ephemeral port outside Studio's fixed runner CSP.
+test.use({viewport:{width:1440,height:900},launchOptions:{chromiumSandbox:true},bypassCSP:true});
 
 for (const wrongId of [false,true]) {
   test(`Studio update with owned source cleanup ${wrongId ? 'rejects an unrelated receipt and supports retry' : 'waits for confirmation and preserves Stay'}`,async({page,browserName})=> {
