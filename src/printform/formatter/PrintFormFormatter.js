@@ -17,6 +17,7 @@ import { createPrintformDebugSession } from "../debug.js";
 import { expandMeasuredRows, resetFragmentMetadata } from "./measured-rows.js";
 import { applyNUpGeometry } from "./n-up-geometry.js";
 import { cloneAuthoredContent } from "../clone-content.js";
+import { applyCarryForward, prepareCarryForward } from "./carry-forward.js";
 
 function hasLayoutBox(form) {
   if (!form.isConnected) return false;
@@ -87,6 +88,7 @@ export class PrintFormFormatter {
       workingForm.style.width = `${this.config.papersizeWidth}px`;
       if (!hasLayoutBox(workingForm)) throw new Error("Printform working copy has no layout box; make it visible before formatting");
       this.formEl = workingForm;
+      const carriesForward = prepareCarryForward(workingForm, this.config);
       container = this.initializeOutputContainer();
       this.ensureCurrentPageContainer(container);
       const sections = this.collectSections();
@@ -187,6 +189,7 @@ export class PrintFormFormatter {
       }
 
       this.updatePageNumberTotals();
+      this.pagesWithFreedSpace = carriesForward ? applyCarryForward(container, this.config) : null;
       this.applyDeferredRemainderSpacing();
 
       // Finalize all page heights with precise calculations instead of min-height

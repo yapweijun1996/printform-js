@@ -19,6 +19,8 @@ import { parseBooleanFlag, parseNumber, parseString, resolvePaperDimensions } fr
     { key: "orientation", datasetKey: "orientation", legacyKey: "orientation", defaultValue: "portrait", parser: parseString },
     { key: "dpi", datasetKey: "dpi", legacyKey: "dpi", defaultValue: 96, parser: parseNumber },
     { key: "nUp", datasetKey: "nUp", legacyKey: "n_up", defaultValue: 1, parser: parseNumber },
+    { key: "amountDecimals", datasetKey: "amountDecimals", legacyKey: "amount_decimals", defaultValue: 2, parser: parseNumber },
+    { key: "amountLocale", datasetKey: "amountLocale", legacyKey: "amount_locale", defaultValue: "en-US", parser: parseString },
     {
       key: "showLogicalPageNumber",
       datasetKey: "showLogicalPageNumber",

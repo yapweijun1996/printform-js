@@ -58,7 +58,12 @@ export function attachPaginationSpacingMethods(FormatterClass) {
   FormatterClass.prototype.applyDeferredRemainderSpacing = function applyDeferredRemainderSpacing() {
     for (const [container, { spacerTemplate, skipDummyRowItems }] of this.pendingRemainderSpacing || []) {
       const limit = this.config.papersizeHeight;
-      const before = Array.from(container.children).find(node =>
+      const children = Array.from(container.children);
+      // Space freed after rendering goes above a sign-off (and its subtotal), so it stays at the bottom.
+      let signOff = this.pagesWithFreedSpace?.has(container)
+        ? children.find(node => node.classList.contains("prowitem_footer")) : null;
+      if (signOff?.previousElementSibling?.classList.contains("prowitem_subtotal")) signOff = signOff.previousElementSibling;
+      const before = signOff || children.find(node =>
         /(?:^|\s)pfooter(?:00[2-5]|_logo|_pagenum)?_processed(?:\s|$)/.test(node.className));
       let currentHeight = DomHelpers.measureHeightRaw(container);
       if (!skipDummyRowItems) {

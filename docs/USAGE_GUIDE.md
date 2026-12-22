@@ -103,6 +103,30 @@ N-up:
 - For `nUp > 1`, named `@page` rules scope the configured paper size to that output; host padding/borders reduce usable space. `nUp=1` leaves paper styling to the host.
 - See [measured pagination, cell policies, and explicit limits](ERP_COMPLEX_PAGINATION.zh-CN.md); browser PDF proof is not printer certification.
 
+### Page subtotal and brought / carried forward amounts
+
+Give each item row its number and mark where each line prints. The engine adds the rows after pagination. All wording is your own HTML, in any language:
+
+```html
+<div class="prowitem" data-pf-amount="4250.00">...</div>
+
+<div class="prowheader">...
+  <div data-pf-brought-forward>Brought Forward <span data-pf-carry-value></span></div>
+</div>
+
+<div class="pfooter">
+  <div data-pf-page-subtotal>Page Subtotal <span data-pf-carry-value></span></div>
+  <div data-pf-carried-forward>Carried Forward <span data-pf-carry-value></span></div>
+</div>
+```
+
+- `data-pf-amount` goes on a `.prowitem` only (not subtotal or footer rows): a plain number such as `-1234.50`, without separators. Anything else fails the format.
+- Set `data-amount-decimals` on `.printform` for other than 2 decimals. Set `data-amount-locale` for other separators (default `en-US` prints `1,234.50`; `de-DE` prints `1.234,50`).
+- The brought line is hidden on the first item page, the carried line on the last one, and all three lines on pages without item rows. Each line reserves height on every page that has it.
+- Only the first page-subtotal line on a page shows. Put a second one in your total block to print the last page's subtotal above the total.
+- A split row counts once, on the page that prints its amount. Each `data-pf-table-id` keeps its own sum.
+- The engine does not print the grand total; supply it as before.
+
 ---
 
 ## 5) PTAC and PADDT content

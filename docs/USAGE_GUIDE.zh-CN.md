@@ -103,6 +103,30 @@ N-up：
 - `nUp > 1` 使用输出专属命名 `@page` 规则；宿主 padding/border 从可用纸面扣除。`nUp=1` 保留宿主的纸张样式。
 - 参见[测量分页、单元格策略与明确限制](ERP_COMPLEX_PAGINATION.zh-CN.md)；浏览器 PDF 验证不等于打印机认证。
 
+### 本页小计与承前页 / 转下页金额
+
+每个明细行写上数字，再标出金额行的位置，引擎分页后自己累加。文字全部是模板自己的 HTML，任何语言都可以：
+
+```html
+<div class="prowitem" data-pf-amount="4250.00">...</div>
+
+<div class="prowheader">...
+  <div data-pf-brought-forward>承前页 <span data-pf-carry-value></span></div>
+</div>
+
+<div class="pfooter">
+  <div data-pf-page-subtotal>本页小计 <span data-pf-carry-value></span></div>
+  <div data-pf-carried-forward>转下页 <span data-pf-carry-value></span></div>
+</div>
+```
+
+- `data-pf-amount` 只能写在 `.prowitem` 明细行（不含小计与页脚行）：纯数字如 `-1234.50`，不带千分位；写错会让排版失败。
+- 小数位不是 2 时，在 `.printform` 上设置 `data-amount-decimals`。分隔符用 `data-amount-locale` 设置（默认 `en-US` 打印 `1,234.50`，`de-DE` 打印 `1.234,50`）。
+- 第一张明细页隐藏“承前页”，最后一张隐藏“转下页”，没有明细行的页面三条都隐藏。每条行在所在区块的每一页都预留高度。
+- 同一页只显示第一条本页小计。想让末页小计排在总计上方，就在总计区块里再放一条。
+- 被拆开的行只计一次（计在打印出金额的那页）。每个 `data-pf-table-id` 单独累计。
+- 引擎不负责打印总计，总计照旧由数据提供。
+
 ---
 
 ## 5) PTAC 与 PADDT

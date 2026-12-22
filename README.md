@@ -232,7 +232,7 @@ For the full list, see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 ## Advanced Features
 
 ### 1. Dummy Rows (Filling Empty Space)
-If a page is not full, PrintForm automatically inserts empty rows to push the footer to the bottom.
+If a page is not full, PrintForm automatically inserts empty rows to push the footer to the bottom. For page subtotals and brought / carried forward amounts, see the [usage guide](docs/USAGE_GUIDE.md#page-subtotal-and-brought--carried-forward-amounts).
 - You can customize the dummy row style:
 ```html
 <template class="custom-dummy-row-item-content">
