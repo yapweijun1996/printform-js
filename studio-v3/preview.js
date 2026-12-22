@@ -9,7 +9,49 @@ import { fail } from './ai-edits.js';
 import { REFERENCE_LIMITS } from './reference-limits.js';
 
 const SOURCE = 'printform-studio-v3-preview';
+// Srcdoc inherits the static policy in index.html as well as its own network-disabled policy.
 const NONCE = 'cHJpbnRmb3JtLXN0dWRpby12Mw==';
+const HTML_NS = 'http://www.w3.org/1999/xhtml';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const HTML_ELEMENTS = new Set('a article aside b blockquote br caption code col colgroup dd div dl dt em figcaption figure footer h1 h2 h3 h4 h5 h6 header hr i img li main ol p pre s section small span strong sub sup table tbody td tfoot th thead tr u ul'.split(' '));
+const SVG_ELEMENTS = new Set('a svg g defs symbol use image title desc path rect circle ellipse line polyline polygon text tspan clipPath mask pattern linearGradient radialGradient stop'.split(' '));
+const COMMON_ATTRIBUTES = new Set('id class style title role lang dir width height'.split(' '));
+const HTML_ATTRIBUTES = new Set('alt align valign colspan rowspan scope span border cellpadding cellspacing'.split(' '));
+const SVG_ATTRIBUTES = new Set(('xmlns xmlns:xlink xml:space viewBox preserveAspectRatio x y x1 y1 x2 y2 cx cy r rx ry d points ' +
+  'transform fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset ' +
+  'opacity display visibility overflow shape-rendering text-rendering vector-effect clip-path clip-rule clipPathUnits mask maskUnits maskContentUnits ' +
+  'patternUnits patternContentUnits patternTransform gradientUnits gradientTransform spreadMethod fx fy fr offset stop-color stop-opacity ' +
+  'font-family font-size font-style font-weight text-anchor dominant-baseline alignment-baseline baseline-shift dx dy rotate textLength lengthAdjust').split(' '));
+const EMBEDDED_IMAGE = /^data:image\/(?:png|jpeg|gif|webp|svg\+xml)(?:;[^,]*)?,/i;
+
+function thumbnailAttribute(node, {name,value}) {
+  if (COMMON_ATTRIBUTES.has(name) || /^(?:aria|data)-[a-z0-9-]+$/.test(name)) return true;
+  if (node.namespaceURI === HTML_NS) {
+    return HTML_ATTRIBUTES.has(name) || (node.localName === 'img' && name === 'src' && EMBEDDED_IMAGE.test(value));
+  }
+  if (name === 'href' || name === 'xlink:href') {
+    if (node.localName === 'use') return /^#[^\s]+$/.test(value);
+    return node.localName === 'image' && EMBEDDED_IMAGE.test(value);
+  }
+  return SVG_ATTRIBUTES.has(name);
+}
+
+function sanitizeThumbnail(content, target) {
+  for (const node of content.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) { target.append(document.createTextNode(node.textContent)); continue; }
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const allowed = node.namespaceURI === HTML_NS ? HTML_ELEMENTS : node.namespaceURI === SVG_NS ? SVG_ELEMENTS : null;
+    if (!allowed?.has(node.localName)) continue;
+    // Recreate elements so a parsed custom built-in's internal `is` value cannot survive adoption.
+    const clean = document.createElementNS(node.namespaceURI,node.localName);
+    for (const attribute of node.attributes) {
+      if (thumbnailAttribute(node,attribute)) clean.setAttributeNS(attribute.namespaceURI,attribute.name,attribute.value);
+    }
+    sanitizeThumbnail(node,clean);
+    target.append(clean);
+  }
+}
+
 function bridge(token) {
   return `<script nonce="${NONCE}">(() => {
     const token = ${token};
@@ -129,9 +171,7 @@ export class PaperPreview {
       style.textContent = styles + '\n#pf-mount {width:794px;transform:scale(.09);transform-origin:top left;} #pf-mount .printform_page {margin:0;box-shadow:none;}';
       const mount = document.createElement('div'); mount.id = 'pf-mount';
       const template = document.createElement('template'); template.innerHTML = page.html;
-      template.content.querySelectorAll('script,iframe,object,embed,link,style').forEach(n => n.remove());
-      template.content.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => { if (/^on|^(src|href)$/i.test(a.name)) n.removeAttribute(a.name); }));
-      mount.append(template.content); shadow.append(style, mount);
+      sanitizeThumbnail(template.content,mount); shadow.append(style, mount);
       const number = document.createElement('span'); number.textContent = i + 1;
       button.append(scene, number); button.onclick = () => onPage(i); container.append(button);
     });
