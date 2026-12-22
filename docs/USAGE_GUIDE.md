@@ -110,7 +110,7 @@ N-up:
 PTAC (`.ptac`):
 - Intended for long terms/clauses.
 - DOM Range measurement splits parallel cells within the actual page budget, preserving inline markup and Unicode grapheme clusters.
-- The 200-word PTAC ceiling can shorten a fragment but never overrides width/height checks; unsplittable content fails without clipping.
+- Terms over 200 words fill the current page remainder; `data-pf-split-row="false"` keeps 200-word chunks (also the fallback when a block cannot be split that way). Unsplittable content fails without clipping.
 - Use `data-repeat-ptac-rowheader="n"` to hide `.prowheader` on PTAC pages.
 - Use `data-insert-ptac-dummy-row-items="n"` to disable dummy rows on PTAC pages.
 

@@ -141,11 +141,11 @@ Note: Do not rely on `data-*` attributes for styling. During formatting, the eng
 | `.ptac` | **Terms/Text** | Measured rich-text and table-cell continuations; preserves graphemes and authored inline content. |
 | `.paddt` | **Audit/Addendum** | PADDT rows rendered after main pages. |
 
-For terms that should begin in the remaining space on the current page, set
-`data-pf-split-row="true"` on the `.ptac` section. The formatter measures the
-first fragment against that space and continues the remaining text on following
-pages. This opt-in uses available page height rather than the default PTAC word
-limit; content marked to stay together still has to fit intact.
+Terms (`.ptac`) longer than 200 words fill the space left on the current page and
+continue on following pages; set `data-pf-split-row="false"` for 200-word chunks.
+Set `data-pf-split-row="true"` to fill the remainder with shorter terms too.
+If a long block cannot be split that way, the chunks are used as a fallback.
+Content marked to stay together still has to fit intact.
 Measured text fragments also account for preserved wrap spaces that browsers
 may position slightly beyond a cell, while retaining checks for visible glyphs.
 Inline `white-space: nowrap` content stays together when rows split. If an

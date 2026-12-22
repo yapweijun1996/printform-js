@@ -131,3 +131,53 @@ test("preserved wrapping spaces do not cause premature term fragmentation", asyn
   expect(result.actual).toBe(result.original);
   expect(result.remaining).toBeLessThan(25);
 });
+
+// Long terms without the opt-in attribute must fill the page too (demo001 page 8 showed a
+// sentence cut in two with a blank band between the halves).
+async function formatPlainTerms(page, attributes, rowClass = "") {
+  await page.setContent('<!doctype html><html><body style="margin:0"></body></html>');
+  await page.addScriptTag({ path: path.resolve(process.env.PF_TEST_RUNTIME || "dist/printform.js") });
+  return page.evaluate(({ attributes, rowClass }) => {
+    const form = document.createElement("div");
+    form.className = "printform";
+    form.style.cssText = "font:12px/16px Arial;width:420px";
+    const text = Array.from({ length: 600 }, (_, index) => `word${index}`).join(" ");
+    form.innerHTML = '<table class="prowitem" style="height:100px;width:420px"><tr><td>Item</td></tr></table>' +
+      `<table class="ptac ${rowClass}" ${attributes} style="width:420px;table-layout:fixed"><tr><td>${text}</td></tr></table>`;
+    document.body.append(form);
+    const output = window.PrintForm.format(form, { papersizeWidth: 420, papersizeHeight: 900,
+      repeatHeader: false, repeatRowheader: false, repeatFooter: false, insertDummyRowItemWhileFormatTable: false });
+    const pages = [...output.querySelectorAll(".printform_page")];
+    const terms = [...output.querySelectorAll(".ptac-rowitem_processed")];
+    return { text, actual: terms.map((node) => node.textContent).join(""), fragments: terms.length,
+      perPage: pages.map((node) => node.querySelectorAll(".ptac-rowitem_processed").length),
+      firstWords: terms[0].textContent.split(" ").length,
+      overflows: terms.some((node) => node.getBoundingClientRect().bottom > node.closest(".printform_page").getBoundingClientRect().bottom + 1) };
+  }, { attributes, rowClass });
+}
+
+test("long terms fill the page remainder without the opt-in attribute", async ({ page }) => {
+  const result = await formatPlainTerms(page, "");
+  expect(result.actual).toBe(result.text);
+  expect(result.overflows).toBe(false);
+  expect(result.firstWords).toBeGreaterThan(250);
+  expect(Math.max(...result.perPage)).toBe(1);
+  expect(result.perPage[0]).toBe(1);
+});
+
+test("long terms after an explicit page break fill the new page without overflowing", async ({ page }) => {
+  const result = await formatPlainTerms(page, "", "tb_page_break_before");
+  expect(result.actual).toBe(result.text);
+  expect(result.overflows).toBe(false);
+  expect(result.perPage[0]).toBe(0);
+  expect(result.perPage[1]).toBe(1);
+  expect(Math.max(...result.perPage)).toBe(1);
+  expect(result.firstWords).toBeGreaterThan(250);
+});
+
+test('data-pf-split-row="false" keeps the 200-word chunks', async ({ page }) => {
+  const result = await formatPlainTerms(page, 'data-pf-split-row="false"');
+  expect(result.actual).toBe(result.text);
+  expect(result.fragments).toBeGreaterThanOrEqual(3);
+  expect(result.firstWords).toBeLessThanOrEqual(201);
+});

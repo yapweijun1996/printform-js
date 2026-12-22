@@ -2,15 +2,23 @@ import { DomHelpers } from "../dom.js";
 import { fragmentMeasuredRow } from "./fragment-row.js";
 import { continuationBudget } from "./measured-rows.js";
 import { fitsWithinHeight } from "./pagination-fit.js";
-import { DEFAULT_READABILITY_WORD_LIMIT } from "../text.js";
 
 let remainderSequence = 0;
 
-// Opt-in: <table class="prowitem" data-pf-split-row="true"> may be split so that its first
-// fragment fills the space left on the current page. Without the attribute a row that does
-// not fit moves to the next page whole (the original behaviour).
+// A row with data-pf-split-row="true", or a long terms block (see expandMeasuredRows), may be
+// split so that its first fragment fills the space left on the current page. Other rows that
+// do not fit move to the next page whole.
 export function wantsRemainderSplit(row) {
-  return row?.dataset?.pfSplitRow === "true" && !row.hasAttribute("data-pf-fragment-index");
+  return (row?.dataset?.pfSplitRow === "true" || Boolean(row?.pfFallbackFragments)) &&
+    !row.hasAttribute("data-pf-fragment-index");
+}
+
+// Swaps a long terms block for its pre-cut chunks when it cannot be split against the page.
+export function useFallbackFragments(sections, rowHeightCache, index, row) {
+  const fragments = row.pfFallbackFragments;
+  row.replaceWith(...fragments);
+  sections.rows.splice(index, 1, ...fragments);
+  rowHeightCache.splice(index, 1, ...fragments.map((fragment) => DomHelpers.measureHeight(fragment)));
 }
 
 const hasContent = (cell) => cell.textContent.trim() !== "" || Boolean(cell.querySelector("svg,img,canvas"));
@@ -40,7 +48,7 @@ export function trySplitIntoPageRemainder(formatter, ctx) {
       height: fullBudget, firstHeight: formatter.isPtacRow(row) ? remainder : Math.min(remainder, fullBudget),
       width: formatter.config.papersizeWidth,
       sourceId: `pf-rem-${++remainderSequence}`,
-      maxWords: formatter.isPtacRow(row) && row.dataset.pfSplitRow !== "true" ? DEFAULT_READABILITY_WORD_LIMIT : Infinity
+      maxWords: Infinity
     });
   } catch (error) {
     if (error instanceof RangeError) return null; // does not fit intact: keep legacy behaviour

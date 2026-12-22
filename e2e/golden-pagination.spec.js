@@ -21,18 +21,18 @@ import { expect, test } from "@playwright/test";
 // Chromium reference and assert engine-independent invariants (totals,
 // placement) everywhere — see delivery_order_test below.
 
-test("demo001 (45-row ERP sales invoice + PTAC): fixed page count, item rows on pages 1-2, PTAC terms on pages 3-7", async ({ page }) => {
+test("demo001 (45-row ERP sales invoice + PTAC): fixed page count, item rows on pages 1-2, PTAC terms on pages 3-6", async ({ page }) => {
   await page.goto("/demo001.html");
   const pages = page.locator(".printform_page");
-  await expect(pages).toHaveCount(8, { timeout: 15_000 });
+  await expect(pages).toHaveCount(6, { timeout: 15_000 });
   const perPage = await pages.evaluateAll((nodes) => nodes.map((node) => ({
     prowitem: node.querySelectorAll(".prowitem_processed").length,
     ptac: node.querySelectorAll(".ptac-rowitem_processed").length
   })));
-  expect(perPage.map((entry) => entry.prowitem)).toEqual([23, 22, 0, 0, 0, 0, 0, 0]);
-  expect(perPage.map((entry) => entry.ptac)).toEqual([0, 0, 4, 3, 3, 3, 4, 0]);
+  expect(perPage.map((entry) => entry.prowitem)).toEqual([23, 22, 0, 0, 0, 0]);
+  expect(perPage.map((entry) => entry.ptac)).toEqual([0, 0, 1, 1, 1, 1]);
   expect(perPage.reduce((sum, entry) => sum + entry.prowitem, 0)).toBe(45);
-  expect(perPage.reduce((sum, entry) => sum + entry.ptac, 0)).toBe(17);
+  expect(perPage.reduce((sum, entry) => sum + entry.ptac, 0)).toBe(4);
 });
 
 async function deliveryDistribution(page) {

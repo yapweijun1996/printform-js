@@ -11,8 +11,8 @@ import { expect, test } from "@playwright/test";
 test("renders a full ERP document across multiple real pages with the header repeated on every page", async ({ page }) => {
   await page.goto("/demo001.html");
   const pages = page.locator(".printform_page");
-  await expect(pages).toHaveCount(8, { timeout: 15_000 });
-  expect(await page.locator(".pheader_processed").count()).toBe(8);
+  await expect(pages).toHaveCount(6, { timeout: 15_000 });
+  expect(await page.locator(".pheader_processed").count()).toBe(6);
   // The source .printform container is removed once formatting completes
   // (PrintFormFormatter.format()); its presence would mean auto-init never
   // ran or bailed out early.

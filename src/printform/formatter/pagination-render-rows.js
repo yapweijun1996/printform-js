@@ -5,7 +5,7 @@ import { renderSpecialRow } from "./pagination-render-special.js";
 import { fitsWithinHeight } from "./pagination-fit.js";
 import { shouldMoveKeepWithNextGroup } from "./pagination-keep-next.js";
 import { renderColumnFlow } from "./column-flow.js";
-import { trySplitIntoPageRemainder, wantsRemainderSplit } from "./pagination-split-remainder.js";
+import { trySplitIntoPageRemainder, useFallbackFragments, wantsRemainderSplit } from "./pagination-split-remainder.js";
 
 const ROW_HEIGHT_PREDICTION_SAFETY_MARGIN_PX = 50;
 
@@ -141,7 +141,8 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       continue;
     }
 
-    if (moveForBreak) {
+    // A splittable terms block still needs the fit checks below after an explicit break.
+    if (moveForBreak && !(isPtacRow && wantsRemainderSplit(row))) {
       const container = this.getCurrentPageContainer(outputContainer);
       DomHelpers.appendRowItem(container, row, null, index, baseClass);
       if (logFn) logFn(`append ${baseClass || "prowitem"} ${index}`);
@@ -196,6 +197,13 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
         continue;
       }
     }
+    // An explicit break already gave this block a fresh page; do not add another.
+    if (moveForBreak && row.pfFallbackFragments) {
+      useFallbackFragments(sections, rowHeightCache, index, row);
+      sections.rows[index].classList.remove("tb_page_break_before");
+      index -= 1;
+      continue;
+    }
     if (this.debug) console.log(`[printform]   >> PAGE BREAK (overflow) at row[${index}]`);
     currentHeight = this.prepareNextPage(
       outputContainer, sections, logFn, pageContext.limit, priorHeight, footerState,
@@ -224,7 +232,10 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
         continue;
       }
       if (!fitsWithinHeight(currentHeight + rowHeight, pageContext.limit)) {
-        throw new RangeError("Printform terms cannot fit or split on a fresh page");
+        if (!row.pfFallbackFragments) throw new RangeError("Printform terms cannot fit or split on a fresh page");
+        useFallbackFragments(sections, rowHeightCache, index, row);
+        index -= 1;
+        continue;
       }
     }
     DomHelpers.appendRowItem(nextContainer, row, null, index, baseClass);

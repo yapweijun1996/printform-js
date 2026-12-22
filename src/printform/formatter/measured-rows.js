@@ -63,6 +63,13 @@ export function expandMeasuredRows(formatter, sections, heights, footerState) {
       maxWords: formatter.isPaddtRow(row) ? formatter.paddtConfig.paddtMaxWordsPerSegment
         : formatter.isPtacRow(row) ? DEFAULT_READABILITY_WORD_LIMIT : Infinity
     }, firstHeight);
+    // Terms longer than the word ceiling fill the real page remainder instead of being cut
+    // in advance; data-pf-split-row="false" keeps the old chunks. They remain the fallback.
+    if (formatter.isPtacRow(row) && fragments.length > 1 && row.dataset.pfSplitRow !== "false" &&
+        (row.textContent.match(/\S+/g) || []).length > DEFAULT_READABILITY_WORD_LIMIT) {
+      row.pfFallbackFragments = fragments;
+      return [row];
+    }
     if (fragments.length > 1 || fragments[0] !== row) row.replaceWith(...fragments);
     return fragments;
   });
