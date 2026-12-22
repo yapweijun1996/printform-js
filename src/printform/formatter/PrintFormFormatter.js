@@ -17,6 +17,22 @@ import { createPrintformDebugSession } from "../debug.js";
 import { expandMeasuredRows, resetFragmentMetadata } from "./measured-rows.js";
 import { applyNUpGeometry } from "./n-up-geometry.js";
 
+function hasLayoutBox(form) {
+  if (!form.isConnected) return false;
+  if (typeof form.checkVisibility === "function") return form.checkVisibility();
+  if (form.getClientRects().length) return true;
+  if (form.ownerDocument.documentElement.getClientRects().length) return false;
+
+  // When document geometry is unavailable, still detect CSS box suppression.
+  const view = form.ownerDocument.defaultView;
+  if (view.getComputedStyle(form).display === "contents") return false;
+  for (let node = form; node; node = node.parentElement) {
+    const style = view.getComputedStyle(node);
+    if (style.display === "none" || style.contentVisibility === "hidden") return false;
+  }
+  return true;
+}
+
 export class PrintFormFormatter {
   constructor(formEl, config, overrides = {}) {
     this.formEl = formEl;
@@ -64,9 +80,11 @@ export class PrintFormFormatter {
     const workingForm = source.cloneNode(true);
     let container;
     try {
+      if (!hasLayoutBox(source)) throw new Error("Printform has no layout box; make it visible before formatting");
       resetFragmentMetadata(workingForm);
       source.parentNode.insertBefore(workingForm, source);
       workingForm.style.width = `${this.config.papersizeWidth}px`;
+      if (!hasLayoutBox(workingForm)) throw new Error("Printform working copy has no layout box; make it visible before formatting");
       this.formEl = workingForm;
       container = this.initializeOutputContainer();
       this.ensureCurrentPageContainer(container);

@@ -12,6 +12,7 @@ const ROW_HEIGHT_PREDICTION_SAFETY_MARGIN_PX = 50;
 export function renderRows(outputContainer, sections, heights, footerState, heightPerPage, footerSpacerTemplate, logFn) {
   let currentHeight = 0;
   let firstPageInitialized = false;
+  let pendingPageBreak = false;
   const pageContext = this.initializePageContext(heightPerPage);
   if (this.debug) {
     console.log(`[printform] ===== renderRows START =====`);
@@ -36,8 +37,10 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
     const footerRow = hasFooterCombo ? nextRow : null;
     const footerBaseClass = footerRow ? this.getRowBaseClass(footerRow) : null;
     const footerHeight = footerRow ? rowHeightCache[index + 1] : 0;
+    const explicitBreak = row.classList.contains("tb_page_break_before");
 
     if (!rowHeight && (!hasFooterCombo || !footerHeight)) {
+      pendingPageBreak ||= explicitBreak || Boolean(footerRow?.classList.contains("tb_page_break_before"));
       DomHelpers.markAsProcessed(row, baseClass);
       if (hasFooterCombo) {
         DomHelpers.markAsProcessed(footerRow, footerBaseClass);
@@ -45,6 +48,8 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       }
       continue;
     }
+    const breakBeforeRow = pendingPageBreak || explicitBreak;
+    pendingPageBreak = false;
 
     // Body height may clamp to zero after chrome subtraction. It is not
     // lifecycle state: continuation pages already receive chrome in prepareNextPage.
@@ -70,7 +75,13 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       );
       currentHeight = this.measureContentHeight(this.getCurrentPageContainer(outputContainer), pageContext.repeatingHeight);
     }
-    if (shouldMoveKeepWithNextGroup(this, this.getCurrentPageContainer(outputContainer), sections, index)) {
+    const delegatedBreak = explicitBreak && (hasFooterCombo || isSubtotal || isFooter || row.dataset.pfColumns === "2");
+    const moveForBreak = breakBeforeRow && Boolean(this.getCurrentPageContainer(outputContainer)
+      .querySelector(".prowitem_processed, .ptac-rowitem_processed, .paddt-rowitem_processed"));
+    // Resolve explicit breaks before inserting the destination table header.
+    if ((moveForBreak && !delegatedBreak) ||
+        (!breakBeforeRow && shouldMoveKeepWithNextGroup(this, this.getCurrentPageContainer(outputContainer), sections, index))) {
+      if (moveForBreak && this.debug) console.log(`[printform]   >> PAGE BREAK (tb_page_break_before) at row[${index}]`);
       this.prepareNextPage(
         outputContainer, sections, logFn, pageContext.limit, currentHeight, footerState,
         footerSpacerTemplate, pageContext.skipRowHeader,
@@ -81,7 +92,7 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       );
       currentHeight = this.measureContentHeight(this.getCurrentPageContainer(outputContainer), pageContext.repeatingHeight);
     }
-    const activeHeader = this.ensureActiveTableHeader(
+    const activeHeader = moveForBreak && delegatedBreak ? null : this.ensureActiveTableHeader(
       this.getCurrentPageContainer(outputContainer), sections, logFn, activeTableId,
       this.shouldSkipRowHeaderForRow(row)
     );
@@ -129,20 +140,8 @@ export function renderRows(outputContainer, sections, heights, footerState, heig
       continue;
     }
 
-    if (row.classList.contains("tb_page_break_before")) {
-      if (this.debug) console.log(`[printform]   >> PAGE BREAK (tb_page_break_before) at row[${index}]`);
-      currentHeight = this.prepareNextPage(
-        outputContainer, sections, logFn, pageContext.limit, currentHeight, footerState,
-        footerSpacerTemplate, this.shouldSkipRowHeaderForRow(row),
-        this.shouldSkipDummyRowItemsForContext(pageContext), pageContext.repeatingHeight,
-        this.getRowTableId(row)
-      );
-      this.refreshPageContextForRow(pageContext, row, heights, sections);
+    if (moveForBreak) {
       const container = this.getCurrentPageContainer(outputContainer);
-      pageContext.repeatingHeight = this.computeRepeatingHeightForPage(
-        sections, heights, pageContext.skipRowHeader, pageContext.tableId
-      );
-      currentHeight = this.measureContentHeight(container, pageContext.repeatingHeight);
       DomHelpers.appendRowItem(container, row, null, index, baseClass);
       if (logFn) logFn(`append ${baseClass || "prowitem"} ${index}`);
       currentHeight = this.measureContentHeight(container, pageContext.repeatingHeight);
