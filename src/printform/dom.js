@@ -2,6 +2,7 @@
 
 import { normalizeHeight } from "./helpers.js";
 import { appendMeasuredDummyRows } from "./dummy.js";
+import { cloneAuthoredContent } from "./clone-content.js";
 
   function applyTableSizingReset(table) {
     if (!table) return;
@@ -212,7 +213,7 @@ function createPageBreakDivider(extraClassNames) {
 
 function appendClone(target, element, logFn, label) {
   if (!element) return null;
-  const clone = element.cloneNode(true);
+  const clone = cloneAuthoredContent(element);
   target.appendChild(clone);
   if (logFn) logFn(`append ${label}`);
   return clone;
@@ -220,7 +221,7 @@ function appendClone(target, element, logFn, label) {
 
 function appendRowItem(target, element, logFn, index, label) {
   if (!element) return null;
-  const clone = element.cloneNode(true);
+  const clone = cloneAuthoredContent(element);
   target.appendChild(clone);
   if (logFn) {
     const resolvedLabel = label || "prowitem";
